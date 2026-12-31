@@ -23,13 +23,13 @@
    PICTURE: the home tally strip and the "Capture a Lead" list, with the raised blue capture button.
    COLOUR/TYPE: white and soft grey surfaces, blue gradient accent, tinted icon tiles; Lexend.
    LAYOUT: one 480px phone column: header with event, screens, bottom bar (Home, My Leads, Capture, Events, My Profile). */
-:root{color-scheme:light;
+:root{color-scheme:only light;
 --bg:light-dark(#f9fafc,#0b1220);--panel:light-dark(#fff,#131c2e);--ink:light-dark(#111827,#e8edf7);--muted:light-dark(#6b7280,#9aa6bd);
 --line:light-dark(#e6eaf1,#243149);--blue:light-dark(#1e6fe8,#5b9bff);--grad:linear-gradient(135deg,#1ab3e6,#1e63e9);
 --tint:light-dark(#eaf2ff,#16264a);--purple:#7c5cff;--ptint:light-dark(#f1ecff,#251f45);--pink:#e5487a;--pktint:light-dark(#fdeef3,#3a1d2a);--green:#16a34a;--gtint:light-dark(#e9f8ef,#13301f);
 --hot:#e53935;--hottint:light-dark(#fdecec,#3a1b1b);--warm:#e07b0a;--warmtint:light-dark(#fff2e2,#3a2a14);--cold:#2f7be8;--coldtint:light-dark(#e8f1ff,#16264a);
 --nav:calc(70px + env(safe-area-inset-bottom));--outside:light-dark(#f9fafc,#05080f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=auto]{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:only light}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=auto]{color-scheme:light dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--outside);overscroll-behavior-y:contain}
 body{color:var(--ink);font:15px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
