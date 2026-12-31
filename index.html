@@ -428,7 +428,7 @@ details.raw{margin-top:10px;font-size:13px;color:var(--muted)}details.raw pre{wh
 {
 // ====================================================================== configuration
 // Paste the deployed Google Apps Script URL here so every phone connects without typing it.
-const DEFAULT_API = "";
+const DEFAULT_API = "https://script.google.com/macros/s/AKfycbwdzPfYgzLbJZ396hD72FiST58212Ls6oDFcALAw6TIsHCL7FMFf6fNSxgX5H368NnL/exec";
 // Product brochure links for every phone (key: product, value: https link). Each phone can add more in Settings.
 const BROCHURES = {};
 // Fields shown in Quick mode
@@ -660,6 +660,7 @@ function renderHome(){
   if(!actsOf(S.mode).length)b+=`<div class="notice blue"><span>Create your first ${S.mode==="trade"?"trade fair":"event"} to start capturing leads.</span><button data-act="new-activity">Create</button></div>`;
   if(!S.set.name)b+=`<div class="notice blue"><span>Add your name so every lead shows who met them.</span><button data-act="settings">Add name</button></div>`;
   if(MS()&&HLM365.configured(S.set)&&!HLM365.signedIn())b+=`<div class="notice"><span>Sign in with your Office 365 account to share leads with the team.</span><button data-act="ms-signin">Sign in</button></div>`;
+  else if(!syncOn()&&!MS()&&S.set.api&&!S.set.code)b+=`<div class="notice"><span>Enter the team code to share leads with the team.</span><button data-act="settings">Enter code</button></div>`;
   else if(!syncOn())b+=`<div class="notice"><span>Leads are saved on this phone only. Set up team sync to share them.</span><button data-act="settings">Set up</button></div>`;
   if(!standalone()&&(installEvt||isIOS)&&!LS.get("hl2.noinstall",false))b+=`<div class="notice blue"><span>Install the app for full-screen, one-tap access.</span><button data-act="settings">How</button></div>`;
   $("#banners").innerHTML=b;
