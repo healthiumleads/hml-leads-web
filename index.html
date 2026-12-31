@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
+<script>try{var t=localStorage.getItem("hl2.theme")||"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
+
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -21,13 +23,13 @@
    PICTURE: the home tally strip and the "Capture a Lead" list, with the raised blue capture button.
    COLOUR/TYPE: white and soft grey surfaces, blue gradient accent, tinted icon tiles; Lexend.
    LAYOUT: one 480px phone column: header with event, screens, bottom bar (Home, My Leads, Capture, Events, My Profile). */
-:root{color-scheme:light dark;
---bg:light-dark(#f6f8fc,#0b1220);--panel:light-dark(#fff,#131c2e);--ink:light-dark(#111827,#e8edf7);--muted:light-dark(#6b7280,#9aa6bd);
+:root{color-scheme:light;
+--bg:light-dark(#f9fafc,#0b1220);--panel:light-dark(#fff,#131c2e);--ink:light-dark(#111827,#e8edf7);--muted:light-dark(#6b7280,#9aa6bd);
 --line:light-dark(#e6eaf1,#243149);--blue:light-dark(#1e6fe8,#5b9bff);--grad:linear-gradient(135deg,#1ab3e6,#1e63e9);
 --tint:light-dark(#eaf2ff,#16264a);--purple:#7c5cff;--ptint:light-dark(#f1ecff,#251f45);--pink:#e5487a;--pktint:light-dark(#fdeef3,#3a1d2a);--green:#16a34a;--gtint:light-dark(#e9f8ef,#13301f);
 --hot:#e53935;--hottint:light-dark(#fdecec,#3a1b1b);--warm:#e07b0a;--warmtint:light-dark(#fff2e2,#3a2a14);--cold:#2f7be8;--coldtint:light-dark(#e8f1ff,#16264a);
---nav:calc(70px + env(safe-area-inset-bottom));--outside:light-dark(#dde3ee,#05080f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--nav:calc(70px + env(safe-area-inset-bottom));--outside:light-dark(#f9fafc,#05080f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=auto]{color-scheme:light dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--outside);overscroll-behavior-y:contain}
 body{color:var(--ink);font:15px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
@@ -37,6 +39,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .hide{display:none!important}
 .shell{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative;box-shadow:0 0 40px rgba(10,20,50,.1)}
 .fixedcol{position:fixed;left:0;right:0;max-width:480px;margin:0 auto}
+.themeseg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;margin-top:4px}.themeseg button{border:0;background:transparent;border-radius:9px;min-height:44px;font:inherit;font-weight:500;color:var(--muted)}.themeseg button[aria-pressed=true]{background:var(--panel);color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.1)}
 </style>
 </head>
 <body>
@@ -306,6 +309,7 @@ details.raw{margin-top:10px;font-size:13px;color:var(--muted)}details.raw pre{wh
   <div class="shead"><button class="x" data-act="close-modal" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>My Profile<small>Saved on this phone</small></h2></div>
   <div class="sbody">
     <div class="sec-card hide" id="install-card"><h3>Install the app</h3><div id="install-text" class="hint" style="margin-top:0"></div><button class="btn pri wide hide" id="b-install" data-act="install" style="margin-top:10px">Install Healthium Leads</button></div>
+    <div class="sec-card"><h3>Appearance</h3><div class="seg themeseg" role="group" aria-label="Theme"><button data-theme-set="light">☀︎ Light</button><button data-theme-set="dark">☾ Dark</button><button data-theme-set="auto">Auto</button></div><div class="hint">Auto follows your phone's light or dark setting.</div></div>
     <div class="sec-card"><h3>You</h3>
       <label for="s-name">Your name (Attended by)</label><input class="f" id="s-name">
       <label for="s-region">Default region / country</label><input class="f" id="s-region">
@@ -1341,6 +1345,16 @@ flush().then(pull);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window.top===window)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch{}
 
 }
+
+/* ---- theme: light (default, like the screenshots), dark, or follow the device ---- */
+function applyTheme(t){t=t||"light";document.documentElement.dataset.theme=t;try{localStorage.setItem("hl2.theme",t)}catch(e){}
+  const dark=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?"#0b1220":"#ffffff";
+  document.querySelectorAll("[data-theme-set]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeSet===t)));}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-set]");if(b)applyTheme(b.dataset.themeSet)});
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>applyTheme(document.documentElement.dataset.theme))}catch(e){}
+addEventListener("storage",e=>{if(e.key==="hl2.theme")applyTheme(e.newValue)});
+applyTheme(document.documentElement.dataset.theme);
 </script>
 </body>
 </html>

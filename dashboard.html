@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#13285f">
+<meta name="theme-color" content="#ffffff">
+<script>try{var t=localStorage.getItem("hl2.theme")||"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
+
 <title>Healthium Leads – Dashboard</title>
 <meta name="claude:search" content="A web dashboard for a medical devices sales team's conference and trade fair leads. Managers see lead counts, charts by activity, priority, product and team member, a searchable table of all leads with filters and bulk status updates, and pages for activities, team and settings. It looks like a clean navy and orange CRM console with a sidebar.">
 <link rel="icon" href="logo.svg">
@@ -15,18 +17,19 @@
    PICTURE: the KPI row and the leads-per-day chart; then the full lead table.
    COLOUR/TYPE: Healthium navy sidebar, white or deep-navy work surface, orange as the single accent; Plus Jakarta Sans.
    LAYOUT: sidebar | top filter bar | views (Dashboard, All leads, Activities, Team, Settings) | lead drawer on the right. */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#f6f8fc,#0b1220);--panel:light-dark(#fff,#131c2e);--ink:light-dark(#111827,#e8edf7);--muted:light-dark(#66708a,#9aa4bf);
 --line:light-dark(#e6eaf1,#243149);--navy:light-dark(#1e6fe8,#5b9bff);--side:#1b2440;--orange:#ee7d2b;--grad:linear-gradient(135deg,#1ab3e6,#1e63e9);--head:light-dark(#f3f5f9,#18223a);
 --tint:light-dark(#e8effb,#1b2747);--peach:light-dark(#fdeee2,#3a2616);--peach-ink:light-dark(#8a4310,#f5b483);
 --hot:#e5484d;--warm:#e8961f;--cold:#3e7bd8;--ok:#1a8a4e}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=auto]{color-scheme:light dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .hide{display:none!important}.muted{color:var(--muted)}
+.themebtn{display:none;place-items:center;width:52px;height:48px;border:0;border-radius:10px;background:rgba(255,255,255,.07);color:#d9e0f2}.themeseg{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.07);border-radius:10px;padding:3px}.themeseg button{border:0;background:transparent;color:#b8c4e6;border-radius:8px;min-height:36px;font:inherit;font-size:12.5px;font-weight:500}.themeseg button[aria-pressed=true]{background:#1d3e8f;color:#fff}
 </style>
 </head>
 <body>
@@ -51,7 +54,7 @@ main{padding:0 0 48px;min-width:0}
 .top h1{font-size:24px;margin:0;font-weight:600;letter-spacing:-.2px}.top small{color:var(--muted);font-size:13.5px}
 .wrap{padding:22px clamp(16px,2.5vw,32px) 0}
 .filtercard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
-.filtercard .fld{flex:1 1 320px}.filtercard label{display:block;font-size:13.5px;font-weight:500;color:var(--ink);margin:0 0 8px}
+.filtercard .fld{flex:1 1 220px}.filtercard label{display:block;font-size:13.5px;font-weight:500;color:var(--ink);margin:0 0 8px}
 .seg{display:inline-grid;grid-auto-flow:column;background:var(--head);border-radius:11px;padding:3px}
 .seg button{border:0;background:transparent;border-radius:9px;padding:0 14px;min-height:40px;font-weight:500;color:var(--muted)}
 .seg button[aria-pressed=true]{background:var(--panel);color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.08)}
@@ -59,17 +62,18 @@ main{padding:0 0 48px;min-width:0}
 .filtercard .sel.big{width:100%;font-size:15px}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:0 16px;min-height:46px;font-weight:500;display:inline-flex;align-items:center;gap:6px;justify-content:center;text-decoration:none;color:inherit}
 .btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}.btn.or{background:var(--grad);border:0;color:#fff}.btn.danger{color:var(--hot)}
-@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding:12px}.brand{padding:0 8px 0 0}.nlabel{display:none}.nav{display:flex;flex-wrap:wrap;gap:4px}.nav button{width:auto;min-height:40px}.sfoot{margin:0;border:0;padding:0;flex-direction:row}}
+@media(max-width:1180px) and (min-width:700px){.app{grid-template-columns:84px minmax(0,1fr)}.side{padding:18px 10px 14px;align-items:center}.brand{padding:0 0 18px}.brand b,.nlabel,.sync span,.applink,.themeseg{display:none}.themebtn{display:grid!important}.nav button{font-size:0;justify-content:center;padding:0;width:56px;min-height:52px;gap:0}.nav button svg{width:23px;height:23px}.sfoot{border:0;padding:0}}
+@media(max-width:699px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding:12px}.brand{padding:0 8px 0 0}.nlabel{display:none}.nav{display:flex;flex-wrap:wrap;gap:4px}.nav button{width:auto;min-height:40px}.sfoot{margin:0;border:0;padding:0;flex-direction:row}}
 </style>
 <div class="app">
 <aside class="side">
   <div class="brand"><span class="logo"><svg viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><circle cx="46" cy="54" r="30" fill="none" stroke="#1f3c88" stroke-width="6"/><g fill="#1f3c88"><rect x="43" y="16" width="6" height="14"/><rect x="43" y="78" width="6" height="14"/><rect x="8" y="51" width="14" height="6"/><rect x="70" y="51" width="14" height="6"/></g><g fill="#ee7d2b"><circle cx="46" cy="44" r="8.5"/><path d="M33 72v-3a11 11 0 0 1 11-11h4a11 11 0 0 1 11 11v3a3 3 0 0 1-3 3H36a3 3 0 0 1-3-3z"/><path d="M77 4h10v11h11v10H87v11H77V25H66V15h11z"/></g></svg></span><b>Healthium<br>Leads</b></div>
   <nav class="nav" aria-label="Views">
-    <div class="nlabel">OVERVIEW</div><button data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Dashboard</button><button data-view="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>Leads</button><button data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 20V12M12 20V4M18 20v-6"/></svg>Reports</button>
-    <div class="nlabel">MANAGEMENT</div><button data-view="activities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Events</button><button data-view="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/></svg>Team</button>
-    <div class="nlabel">ACCOUNT</div><button data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M8 7h4M8 11h4M8 15h4M3 21h18"/></svg>Settings</button>
+    <div class="nlabel">OVERVIEW</div><button data-view="dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Dashboard</button><button data-view="leads" title="Leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>Leads</button><button data-view="reports" title="Reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 20V12M12 20V4M18 20v-6"/></svg>Reports</button>
+    <div class="nlabel">MANAGEMENT</div><button data-view="activities" title="Events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Events</button><button data-view="team" title="Team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/></svg>Team</button>
+    <div class="nlabel">ACCOUNT</div><button data-view="settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M8 7h4M8 11h4M8 15h4M3 21h18"/></svg>Settings</button>
   </nav>
-  <div class="sfoot"><div class="sync" id="sync"><i></i><span>Starting…</span></div><a class="applink" href="./">Open phone app</a></div>
+  <div class="sfoot"><button class="themebtn" data-act="theme-toggle" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><div class="themeseg" role="group" aria-label="Theme"><button data-theme-set="light">☀︎ Light</button><button data-theme-set="dark">☾ Dark</button><button data-theme-set="auto">Auto</button></div><div class="sync" id="sync"><i></i><span>Starting…</span></div><a class="applink" href="./">Open phone app</a></div>
 </aside>
 
 <main>
@@ -108,7 +112,7 @@ main{padding:0 0 48px;min-width:0}
 .kc b{display:block;font-size:34px;font-weight:600;margin:14px 0 8px;line-height:1}
 .kc .tr{font-size:13px;font-weight:600;display:flex;align-items:center;gap:4px}.tr.up{color:#16a34a}.tr.dn{color:var(--hot)}.tr.fl{color:var(--muted)}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:20px}
-@media(max-width:1100px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}}
+@media(max-width:1100px){.g2{grid-template-columns:1fr}}@media(max-width:820px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 26px}
 .pc h2{font-size:18px;font-weight:600;margin:0 0 18px;display:flex;align-items:center}.pc h2 a,.pc h2 button.link{margin-left:auto;font-size:15px;color:var(--navy);font-weight:500;text-decoration:none;border:0;background:none}
 .week{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;gap:14px;height:190px;padding-top:20px}
@@ -121,7 +125,7 @@ main{padding:0 0 48px;min-width:0}
 .rt th{background:var(--head);font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:600;padding:14px 16px}
 .rt td{padding:16px}.rt .who b{font-weight:600}.eye{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;color:var(--ink)}
 .qp{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:3px 12px;font-size:13px;font-weight:600}
-.qp.Hot{background:#fdecec;color:#e53935}.qp.Warm{background:#fff2e2;color:#e07b0a}.qp.Cold{background:#e8f1ff;color:#2f7be8}
+.qp.Hot{background:#fdecec;color:#e53935}.qp.Warm{background:#fff2e2;color:#e07b0a}.qp.Cold{background:#e8f1ff;color:#2f7be8}:root[data-theme=dark] .qp{background:rgba(255,255,255,.08)!important}
 </style>
   <section id="v-dashboard"></section>
   <section id="v-reports" class="hide"></section>
@@ -151,13 +155,13 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--tint)}tbody tr:last-chil
       <select class="sel" id="f-rep" aria-label="Team member"></select>
     </div>
     <div class="bulk hide" id="bulk"><b id="bulk-n"></b><select class="sel" id="bulk-status" aria-label="Set status for selected"></select><button class="btn" data-act="bulk-apply">Apply</button><button class="btn" data-act="bulk-export">Export selected</button><button class="btn" data-act="bulk-clear">Clear selection</button></div>
-    <div class="tablewrap"><table><thead><tr><th><input type="checkbox" id="chk-all" aria-label="Select all shown"></th><th data-sort="name">Lead</th><th data-sort="activity">Activity</th><th data-sort="temperature">Priority</th><th data-sort="status">Status</th><th>Interested in</th><th data-sort="date">Captured</th><th data-sort="source">Method</th><th data-sort="due">Follow-up due</th></tr></thead><tbody id="rows"></tbody></table><div id="lempty"></div></div>
+    <div class="tablewrap"><table><thead><tr><th><input type="checkbox" id="chk-all" aria-label="Select all shown"></th><th data-sort="name">Lead</th><th data-sort="activity">Event</th><th data-sort="temperature">Priority</th><th data-sort="status">Status</th><th>Interested in</th><th data-sort="date">Captured</th><th data-sort="source">Method</th><th data-sort="due">Follow-up due</th></tr></thead><tbody id="rows"></tbody></table><div id="lempty"></div></div>
     <div style="text-align:center;margin-top:12px"><button class="btn hide" id="more" data-act="more">Show more</button></div>
   </section>
 
   <section id="v-activities" class="hide">
-    <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn pri" data-act="new-activity">+ New activity</button></div>
-    <div class="tablewrap"><table><thead><tr><th>Activity</th><th>Type</th><th>Dates</th><th>Venue / booth</th><th>Team</th><th class="num">Leads</th><th class="num">Hot</th><th class="num">Won</th><th class="num">Due</th><th></th></tr></thead><tbody id="arows"></tbody></table><div id="aempty"></div></div>
+    <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn pri" data-act="new-activity">+ New event</button></div>
+    <div class="tablewrap"><table><thead><tr><th>Event</th><th>Type</th><th>Dates</th><th>Venue / booth</th><th>Team</th><th class="num">Leads</th><th class="num">Hot</th><th class="num">Won</th><th class="num">Due</th><th></th></tr></thead><tbody id="arows"></tbody></table><div id="aempty"></div></div>
   </section>
 
   <section id="v-team" class="hide">
@@ -776,6 +780,16 @@ window.addEventListener("storage",e=>{if(e.key==="hl2.data"){loadLocal();render(
 // ---------------------------------------------------------------------- start
 loadLocal();render();flush().then(pull);
 }
+
+/* ---- theme: light (default, like the screenshots), dark, or follow the device ---- */
+function applyTheme(t){t=t||"light";document.documentElement.dataset.theme=t;try{localStorage.setItem("hl2.theme",t)}catch(e){}
+  const dark=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?"#0b1220":"#ffffff";
+  document.querySelectorAll("[data-theme-set]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeSet===t)));}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-set]");if(b)applyTheme(b.dataset.themeSet);if(e.target.closest("[data-act=theme-toggle]")){const r=document.documentElement.dataset.theme,isDark=r==="dark"||(r==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);applyTheme(isDark?"light":"dark")}});
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>applyTheme(document.documentElement.dataset.theme))}catch(e){}
+addEventListener("storage",e=>{if(e.key==="hl2.theme")applyTheme(e.newValue)});
+applyTheme(document.documentElement.dataset.theme);
 </script>
 </body>
 </html>
