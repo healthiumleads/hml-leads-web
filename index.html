@@ -13,7 +13,7 @@
 <title>Healthium Leads</title>
 <meta name="claude:search" content="A phone app for a medical devices sales team to capture leads at conferences and trade fairs. A home screen shows lead counts and capture options (scan, manual entry, voice), with tabs for leads, events and profile around a raised blue capture button. It looks like a clean white app with blue gradient accents, coloured icon tiles and Hot, Warm and Cold tags.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="logo.svg">
+<link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -49,7 +49,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .hdr{background:var(--panel);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .hrow{display:flex;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:8px;flex:none}
-.brand .lg{width:40px;height:40px;border-radius:10px;background:var(--tint);display:grid;place-items:center}
+.brand .lg{width:40px;height:40px;border-radius:10px;overflow:hidden;display:grid;place-items:center}
 .brand b{display:block;color:var(--blue);font-weight:700;font-size:15px;line-height:1.05}
 .ev{flex:1;text-align:right;border:0;background:transparent;padding:4px 0;min-height:44px}
 .ev b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -64,7 +64,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 </style>
 <header class="hdr">
   <div class="hrow">
-    <div class="brand"><span class="lg"><svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true"><circle cx="46" cy="54" r="30" fill="none" stroke="#1f3c88" stroke-width="6"/><g fill="#1f3c88"><rect x="43" y="16" width="6" height="14"/><rect x="43" y="78" width="6" height="14"/><rect x="8" y="51" width="14" height="6"/><rect x="70" y="51" width="14" height="6"/></g><g fill="#ee7d2b"><circle cx="46" cy="44" r="8.5"/><path d="M33 72v-3a11 11 0 0 1 11-11h4a11 11 0 0 1 11 11v3a3 3 0 0 1-3 3H36a3 3 0 0 1-3-3z"/><path d="M77 4h10v11h11v10H87v11H77V25H66V15h11z"/></g></svg></span><b>Healthium<br>Leads</b></div>
+    <div class="brand"><span class="lg"><img src="logo.png" width="40" height="40" alt="" style="display:block;width:100%;height:100%;border-radius:inherit"></span><b>Healthium<br>Leads</b></div>
     <button class="ev" data-tab="acts" id="hdr-ev"></button>
   </div>
   <div class="syncline" id="sync"><i></i><span>Starting…</span><div class="modes" role="group" aria-label="Lead type"><button data-mode="surgeon">Surgeons</button><button data-mode="trade">Trade fair</button></div></div>

@@ -8,7 +8,8 @@
 
 <title>Healthium Leads – Dashboard</title>
 <meta name="claude:search" content="A web dashboard for a medical devices sales team's conference and trade fair leads. Managers see lead counts, charts by activity, priority, product and team member, a searchable table of all leads with filters and bulk status updates, and pages for activities, team and settings. It looks like a clean navy and orange CRM console with a sidebar.">
-<link rel="icon" href="logo.svg">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +39,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
 .side{background:var(--side);color:#fff;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px 16px;overflow:auto}
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px 22px}
-.logo{width:48px;height:48px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.logo{width:48px;height:48px;border-radius:12px;overflow:hidden;display:grid;place-items:center;flex:none}
 .brand b{display:block;font-size:19px;line-height:1.1;font-weight:600}
 .nlabel{font-size:11.5px;font-weight:600;letter-spacing:1px;color:#8e9bbd;margin:18px 10px 8px}
 .nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#d9e0f2;padding:10px 14px;border-radius:10px;font-weight:500;min-height:46px;text-align:left;font-size:15px}
@@ -67,7 +68,7 @@ main{padding:0 0 48px;min-width:0}
 </style>
 <div class="app">
 <aside class="side">
-  <div class="brand"><span class="logo"><svg viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><circle cx="46" cy="54" r="30" fill="none" stroke="#1f3c88" stroke-width="6"/><g fill="#1f3c88"><rect x="43" y="16" width="6" height="14"/><rect x="43" y="78" width="6" height="14"/><rect x="8" y="51" width="14" height="6"/><rect x="70" y="51" width="14" height="6"/></g><g fill="#ee7d2b"><circle cx="46" cy="44" r="8.5"/><path d="M33 72v-3a11 11 0 0 1 11-11h4a11 11 0 0 1 11 11v3a3 3 0 0 1-3 3H36a3 3 0 0 1-3-3z"/><path d="M77 4h10v11h11v10H87v11H77V25H66V15h11z"/></g></svg></span><b>Healthium<br>Leads</b></div>
+  <div class="brand"><span class="logo"><img src="logo.png" width="48" height="48" alt="" style="display:block;width:100%;height:100%;border-radius:inherit"></span><b>Healthium<br>Leads</b></div>
   <nav class="nav" aria-label="Views">
     <div class="nlabel">OVERVIEW</div><button data-view="dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Dashboard</button><button data-view="leads" title="Leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>Leads</button><button data-view="reports" title="Reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 20V12M12 20V4M18 20v-6"/></svg>Reports</button>
     <div class="nlabel">MANAGEMENT</div><button data-view="activities" title="Events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Events</button><button data-view="team" title="Team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/></svg>Team</button>
