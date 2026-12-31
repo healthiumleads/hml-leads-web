@@ -30,7 +30,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .hide{display:none!important}.muted{color:var(--muted)}
-.themebtn{display:none;place-items:center;width:52px;height:48px;border:0;border-radius:10px;background:rgba(255,255,255,.07);color:#d9e0f2}.themeseg{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.07);border-radius:10px;padding:3px}.themeseg button{border:0;background:transparent;color:#b8c4e6;border-radius:8px;min-height:36px;font:inherit;font-size:12.5px;font-weight:500}.themeseg button[aria-pressed=true]{background:#1d3e8f;color:#fff}
+.themebtn{display:none;place-items:center;width:52px;height:48px;border:0;border-radius:10px;background:rgba(255,255,255,.07);color:#d9e0f2}.bseg{display:grid;grid-template-columns:1fr 1fr;background:var(--head);border-radius:11px;padding:3px;margin-bottom:4px}.bseg button{border:0;background:transparent;border-radius:9px;min-height:42px;font:inherit;font-weight:500;color:var(--muted)}.bseg button[aria-pressed=true]{background:var(--panel);color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.themeseg{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.07);border-radius:10px;padding:3px}.themeseg button{border:0;background:transparent;color:#b8c4e6;border-radius:8px;min-height:36px;font:inherit;font-size:12.5px;font-weight:500}.themeseg button[aria-pressed=true]{background:#1d3e8f;color:#fff}
 </style>
 </head>
 <body>
@@ -180,9 +181,22 @@ textarea.f{min-height:90px;resize:vertical}
   <section id="v-settings" class="hide">
     <div class="sgrid">
       <div class="card"><h2>Team sync</h2>
+        <label style="margin-top:0">Sync with</label><div class="bseg" role="group" aria-label="Sync with"><button data-backend="m365">Microsoft 365</button><button data-backend="sheet">Google Sheet</button></div>
+      <div id="sync-m365">
+        <div class="hint" id="ms-who"></div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn pri" data-act="ms-signin" id="b-ms-in">Sign in with Microsoft</button><button class="btn hide" data-act="ms-signout" id="b-ms-out">Sign out</button></div>
+        <details id="ms-adv" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;min-height:32px">Microsoft 365 details (from IT)</summary>
+          <label for="s-mstenant">Directory (tenant) ID or company domain</label><input class="f" id="s-mstenant" autocapitalize="off" spellcheck="false">
+          <label for="s-msclient">Application (client) ID</label><input class="f" id="s-msclient" autocapitalize="off" spellcheck="false">
+          <label for="s-mssite">SharePoint site link</label><input class="f" id="s-mssite" autocapitalize="off" spellcheck="false" inputmode="url">
+          <button class="btn" data-act="ms-setup" style="width:100%;margin-top:12px">Set up SharePoint lists (site owner, once)</button>
+          <div class="hint">Creates the "Healthium Leads" and "Healthium Events" lists on the site. Only needed the first time.</div>
+        </details>
+      </div>
+      <div id="sync-sheet">
         <label for="s-api">Server link (Google Apps Script web app URL)</label><input class="f" id="s-api" placeholder="https://script.google.com/macros/s/…/exec" spellcheck="false">
-        <label for="s-code">Team access code</label><input class="f" id="s-code" spellcheck="false">
-        <div class="hint" id="s-test">The same link and code the phones use. With them set, this dashboard shows every phone's leads.</div></div>
+        <label for="s-code">Team access code</label><input class="f" id="s-code" spellcheck="false"></div>
+        <div class="hint" id="s-test">Use the same sync as the phones. Once connected, this dashboard shows every phone's leads.</div></div>
       <div class="card"><h2>You and messages</h2>
         <label for="s-name">Your name</label><input class="f" id="s-name">
         <label for="s-cc">Country calling code for WhatsApp</label><input class="f" id="s-cc" inputmode="numeric">
@@ -244,6 +258,7 @@ dl.pf dt{color:var(--muted);width:8.5em;flex:none;font-size:13px}dl.pf dd{margin
 <div class="toast hide" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="m365.js"></script>
 <script>
 {
 // ====================================================================== configuration
@@ -345,7 +360,7 @@ const optLabel=(f,k)=>(f.options.find(o=>o.k===k)||{l:k}).l;
 
 // ---------------------------------------------------------------------- state
 const S={mode:LS.get("hl2.mode","surgeon"),acts:[],leads:[],sel:LS.get("hl2.sel",{}),q:"",filter:"",
-  set:Object.assign({name:"",region:"",cc:"",api:DEFAULT_API,code:"",tpl1:SCHEMAS.surgeon.tpl,tpl2:SCHEMAS.trade.tpl},LS.get("hl2.settings",{})),
+  set:Object.assign({name:"",region:"",cc:"",api:DEFAULT_API,code:"",backend:(window.HLM365&&HLM365.hasDefaults())?"m365":"sheet",tpl1:SCHEMAS.surgeon.tpl,tpl2:SCHEMAS.trade.tpl},LS.get("hl2.settings",{})),
   outbox:LS.get("hl2.outbox",[]),since:LS.get("hl2.since",0),online:null};
 if(!S.set.api&&DEFAULT_API)S.set.api=DEFAULT_API;
 
@@ -359,39 +374,49 @@ function upsertLocal(key,r){const i=S[key].findIndex(x=>x.id===r.id);if(i<0)S[ke
 
 // ---------------------------------------------------------------------- sync with the Google Sheet
 function syncStatus(kind,text){const s=$("#sync");s.className="sync "+kind;s.querySelector("span").textContent=text}
+const MS=()=>S.set.backend==="m365"&&!!window.HLM365;
+const syncOn=()=>MS()?HLM365.configured(S.set)&&HLM365.signedIn():!!(S.set.api&&S.set.code);
+const syncErr=e=>e==="bad_code"?"Wrong team access code":MS()?HLM365.message(e):"Sync error: "+e;
+const evName=id=>{const a=S.acts.find(x=>x.id===id);return a?a.name:""};
 function showSync(){
-  if(!S.set.api||!S.set.code){syncStatus("wait","This browser only · not synced");return}
+  if(MS()&&!HLM365.configured(S.set)){syncStatus("wait","This browser only · Microsoft 365 not set up");return}
+  if(MS()&&!HLM365.signedIn()){syncStatus("err","Sign in with Microsoft to sync");return}
+  if(!syncOn()){syncStatus("wait","This browser only · not synced");return}
   if(S.outbox.length)syncStatus(S.online===false?"err":"wait",(S.online===false?"Offline · ":"Saving · ")+S.outbox.length+" waiting");
   else if(S.online===false)syncStatus("err","Offline · will sync when back");
-  else if(S.online)syncStatus("ok","Synced with team");else syncStatus("wait","Connecting…");
+  else if(S.online)syncStatus("ok",MS()?"Synced with SharePoint":"Synced with team");else syncStatus("wait","Connecting…");
 }
 const ser=r=>{const o={};for(const[k,v]of Object.entries(r)){if(v===undefined||v===null)continue;o[k]=Array.isArray(v)?v.join("|"):v}return o};
 const deser=r=>{const o={};for(const[k,v]of Object.entries(r)){if(ARRAY_KEYS.has(k))o[k]=String(v).split("|").filter(Boolean);else if(NUM_KEYS.has(k))o[k]=Number(v)||0;else o[k]=String(v)}return o};
 let flushing=false;
 async function flush(){
-  if(flushing||!S.set.api||!S.set.code||!S.outbox.length){showSync();return}
+  if(flushing||!syncOn()||!S.outbox.length){showSync();return}
   flushing=true;
   try{
     while(S.outbox.length){
       const batch=S.outbox.slice(0,20),c=batch[0].c,same=batch.filter(b=>b.c===c);
-      const res=await fetch(S.set.api,{method:"POST",body:JSON.stringify({code:S.set.code,collection:c,records:same.map(b=>ser(b.r))})});
-      const j=await res.json();
-      if(!j.ok){S.online=true;syncStatus("err",j.error==="bad_code"?"Wrong team access code":"Sync error: "+j.error);flushing=false;return}
+      let j;
+      if(MS()){j=await HLM365.push(S.set,c,same.map(b=>b.r),{actName:evName});if(j.offline)throw new Error("offline")}
+      else{const res=await fetch(S.set.api,{method:"POST",body:JSON.stringify({code:S.set.code,collection:c,records:same.map(b=>ser(b.r))})});j=await res.json()}
+      if(!j.ok){S.online=true;syncStatus("err",syncErr(j.error));flushing=false;return}
       const sent=new Set(same);S.outbox=S.outbox.filter(b=>!sent.has(b));S.online=true;saveLocal();showSync();
     }
   }catch(e){S.online=false;showSync();setTimeout(flush,10000)}
   flushing=false;
 }
-let pulling=false;
+let pulling=false,fullPull=true;
 async function pull(){
-  if(pulling||!S.set.api||!S.set.code){showSync();return}
+  if(pulling||!syncOn()){showSync();return}
   pulling=true;
   try{
-    const res=await fetch(S.set.api+(S.set.api.includes("?")?"&":"?")+"code="+encodeURIComponent(S.set.code)+"&since="+Math.max(0,S.since-5000));
-    const j=await res.json();
-    if(!j.ok){syncStatus("err",j.error==="bad_code"?"Wrong team access code":"Sync error: "+j.error);pulling=false;return}
+    let j;const ms=MS();
+    // Microsoft 365: a full refresh when the app opens, then changes since the last check (10 min overlap for phone clock differences)
+    if(ms){j=await HLM365.pull(S.set,fullPull?0:Math.max(0,S.since-600000));if(j.offline)throw new Error("offline")}
+    else{const res=await fetch(S.set.api+(S.set.api.includes("?")?"&":"?")+"code="+encodeURIComponent(S.set.code)+"&since="+Math.max(0,S.since-5000));j=await res.json()}
+    if(!j.ok){syncStatus("err",syncErr(j.error));pulling=false;return}
+    if(ms)fullPull=false;
     const pending=new Set(S.outbox.map(b=>b.r.id));let changed=false;
-    [["activities","acts"],["leads","leads"]].forEach(([c,key])=>(j[c]||[]).forEach(raw=>{const r=deser(raw);if(pending.has(r.id))return;
+    [["activities","acts"],["leads","leads"]].forEach(([c,key])=>(j[c]||[]).forEach(raw=>{const r=ms?raw:deser(raw);if(pending.has(r.id))return;
       const cur=S[key].find(x=>x.id===r.id);if(cur&&(cur.updatedAt||0)>(r.updatedAt||0))return;upsertLocal(key,r);changed=true}));
     S.since=j.now||Date.now();S.online=true;saveLocal();if(changed)render();
   }catch(e){S.online=false}
@@ -440,7 +465,7 @@ function renderTop(){
   $("#f-range").value=D.range;
   $("#filtercard").classList.toggle("hide",D.view==="settings");
   let b="";
-  if(!S.set.api||!S.set.code)b+=`<div class="banner"><span>This dashboard only shows leads saved in this browser. Add the team sync link and code in Settings to see every phone's leads.</span><button class="btn" data-view="settings">Open Settings</button></div>`;
+  if(!syncOn())b+=`<div class="banner"><span>This dashboard only shows leads saved in this browser. Set up team sync in Settings to see every phone's leads.</span><button class="btn" data-view="settings">Open Settings</button></div>`;
   if(S.leads.some(l=>String(l.id).startsWith("sample-")))b+=`<div class="banner" style="background:var(--tint);color:var(--navy)"><span>Showing sample data so you can explore the dashboard. Remove it before real use.</span><button class="btn" data-act="sample-remove">Remove sample data</button></div>`;
   $("#banners").innerHTML=b;
   ["dashboard","leads","reports","activities","team","settings"].forEach(v=>$("#v-"+v).classList.toggle("hide",v!==D.view));
@@ -568,7 +593,7 @@ function renderTeam(){
   $("#tempty").innerHTML=rows.length?"":`<div class="empty"><b>No leads in this view</b>Change the filters above.</div>`;
 }
 function renderSettings(){
-  $("#s-api").value=S.set.api||"";$("#s-code").value=S.set.code||"";$("#s-name").value=S.set.name||"";$("#s-cc").value=S.set.cc||"";$("#s-tpl1").value=S.set.tpl1||"";$("#s-tpl2").value=S.set.tpl2||"";
+  $("#s-api").value=S.set.api||"";$("#s-code").value=S.set.code||"";fillSync();$("#s-name").value=S.set.name||"";$("#s-cc").value=S.set.cc||"";$("#s-tpl1").value=S.set.tpl1||"";$("#s-tpl2").value=S.set.tpl2||"";
   const br=Object.assign({},BROCHURES,S.set.brochures||{});
   $("#s-br").innerHTML=PRODUCTS.map(p=>`<div><label for="br-${p.k}">${esc(p.g)} · ${esc(p.l)}</label><input class="f" id="br-${p.k}" data-br="${p.k}" value="${esc(br[p.k]||"")}" placeholder="https://…" spellcheck="false"></div>`).join("");
   const hasSample=S.leads.some(l=>String(l.id).startsWith("sample-"));
@@ -765,21 +790,64 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
 $("#scrim").addEventListener("click",closeAll);
 $("#file").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{await importFile(f);render()}catch(err){toast("Couldn't read that file: "+err.message)}});
 async function saveDashSettings(){
-  const s=Object.assign({},S.set,{api:$("#s-api").value.trim(),code:$("#s-code").value.trim(),name:$("#s-name").value.trim(),cc:digits($("#s-cc").value),tpl1:$("#s-tpl1").value.trim()||SCHEMAS.surgeon.tpl,tpl2:$("#s-tpl2").value.trim()||SCHEMAS.trade.tpl});
+  const s=readMs(Object.assign({},S.set,{api:$("#s-api").value.trim(),code:$("#s-code").value.trim(),name:$("#s-name").value.trim(),cc:digits($("#s-cc").value),tpl1:$("#s-tpl1").value.trim()||SCHEMAS.surgeon.tpl,tpl2:$("#s-tpl2").value.trim()||SCHEMAS.trade.tpl}));
   s.brochures={};let bad="";$$("[data-br]").forEach(i=>{const v=i.value.trim();if(!v)return;if(!/^https:\/\//.test(v))bad=v;else if(v!==BROCHURES[i.dataset.br])s.brochures[i.dataset.br]=v});
   if(bad){toast("Brochure links must start with https://");return}
-  if(s.api&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(s.api)){$("#s-test").textContent="The server link should start with https://script.google.com/";return}
-  if(s.api&&s.code){$("#s-test").textContent="Checking the connection…";
-    try{const r=await fetch(s.api+(s.api.includes("?")?"&":"?")+"action=ping&code="+encodeURIComponent(s.code));const j=await r.json();if(!j.ok){$("#s-test").textContent=j.error==="bad_code"?"That access code isn't right.":"Server answered: "+j.error;return}}
-    catch(err){$("#s-test").textContent="Couldn't reach the server. Check the link and your internet connection.";return}}
-  const changed=s.api!==S.set.api;S.set=s;LS.set("hl2.settings",s);if(changed){S.since=0;saveLocal()}
-  toast(s.api&&s.code?"Connected to team sync":"Settings saved");flush().then(pull);render();
+  let warn="";
+  if(s.backend==="sheet"){
+    if(s.api&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(s.api)){$("#s-test").textContent="The server link should start with https://script.google.com/";return}
+    if(s.api&&s.code){$("#s-test").textContent="Checking the connection…";
+      try{const r=await fetch(s.api+(s.api.includes("?")?"&":"?")+"action=ping&code="+encodeURIComponent(s.code));const j=await r.json();if(!j.ok){$("#s-test").textContent=j.error==="bad_code"?"That access code isn't right.":"Server answered: "+j.error;return}}
+      catch(err){$("#s-test").textContent="Couldn't reach the server. Check the link and your internet connection.";return}}
+  }else if(window.HLM365&&HLM365.configured(s)&&HLM365.signedIn()){$("#s-test").textContent="Checking SharePoint…";const p=await HLM365.ping(s);if(!p.ok&&!p.offline)warn=HLM365.message(p.error)+({nolists:". A site owner taps \"Set up SharePoint lists\" once.",site:". Check the site link.",denied:". Ask IT to add you to the site."}[p.error]||"")}
+  const changed=s.backend!==S.set.backend||(s.backend==="sheet"?s.api!==S.set.api:s.msSite!==S.set.msSite);
+  S.set=s;if(changed){S.since=0;fullPull=true;S.online=null;queueAll();if(s.backend==="m365")S.set.msSeeded=window.HLM365?HLM365.cfg(s).site:""}
+  LS.set("hl2.settings",S.set);saveLocal();
+  $("#s-test").textContent=warn;toast(warn||(syncOn()?(MS()?"Connected to SharePoint":"Connected to team sync"):MS()?"Saved. Now tap Sign in with Microsoft":"Settings saved"));flush().then(pull);render();
 }
 // Reflect changes made in the phone app open in another tab of this browser
 window.addEventListener("storage",e=>{if(e.key==="hl2.data"){loadLocal();render()}});
 
 // ---------------------------------------------------------------------- start
 loadLocal();render();flush().then(pull);
+
+// ---------------------------------------------------------------------- Microsoft 365 settings and sign-in
+var uiBackend=null;
+function fillSync(){uiBackend=S.set.backend||"sheet";
+  $("#s-mstenant").value=S.set.msTenant||"";$("#s-msclient").value=S.set.msClient||"";$("#s-mssite").value=S.set.msSite||"";
+  if(window.HLM365){const D=HLM365.DEFAULTS;$("#s-mstenant").placeholder=D.tenant||"e.g. healthium.com";$("#s-msclient").placeholder=D.clientId||"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx";$("#s-mssite").placeholder=D.site||"https://yourcompany.sharepoint.com/sites/Sales";
+    $("#ms-adv").open=!HLM365.hasDefaults()&&!HLM365.configured(S.set)}
+  showBackend()}
+function showBackend(){$$("[data-backend]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.backend===uiBackend)));
+  $("#sync-m365").classList.toggle("hide",uiBackend!=="m365");$("#sync-sheet").classList.toggle("hide",uiBackend!=="sheet");
+  if(!window.HLM365){$("#ms-who").textContent="Microsoft sign-in couldn't load. Check your internet connection.";return}
+  const u=HLM365.user(),inn=HLM365.signedIn();
+  $("#ms-who").textContent=inn?"Signed in as "+((u&&u.name)||"Microsoft account")+(u&&u.email?" · "+u.email:""):"Not signed in. Each person signs in once with their Office 365 account.";
+  $("#b-ms-in").classList.toggle("hide",inn);$("#b-ms-out").classList.toggle("hide",!inn)}
+function readMs(s){return Object.assign(s,{backend:uiBackend||s.backend||"sheet",msTenant:$("#s-mstenant").value.trim(),msClient:$("#s-msclient").value.trim(),msSite:$("#s-mssite").value.trim().replace(/\/+$/,"")})}
+function queueAll(){S.acts.concat(S.leads).forEach(r=>{if(String(r.id).startsWith("sample-"))return;if(!S.outbox.some(b=>b.r.id===r.id))S.outbox.push({c:S.acts.includes(r)?"activities":"leads",r})});saveLocal()}
+async function msAction(kind){
+  if(!window.HLM365){toast("Microsoft sign-in couldn't load. Check your connection.");return}
+  if(uiBackend===null)fillSync();
+  if(kind==="out"){HLM365.signOut();showBackend();showSync();render();toast("Signed out of Microsoft");return}
+  const s=readMs(Object.assign({},S.set));
+  if(!HLM365.configured(s)){$("#ms-adv").open=true;$("#s-test").textContent="Fill in the three Microsoft 365 details from IT first. The site link looks like https://yourcompany.sharepoint.com/sites/…";return}
+  Object.assign(S.set,{backend:"m365",msTenant:s.msTenant,msClient:s.msClient,msSite:s.msSite});LS.set("hl2.settings",S.set);
+  $("#s-test").textContent="Opening Microsoft sign-in…";
+  try{if(kind==="setup"){const r=await HLM365.setupLists(S.set);if(r.ok){$("#s-test").textContent="SharePoint lists are ready on "+(r.siteName||"the site")+".";flush().then(pull)}else if(!r.redirecting)$("#s-test").textContent=HLM365.message(r.error)+({site:". Check the site link.",denied:". Ask IT to add you to the site as an owner.",signin:"."}[r.error]||"")}
+    else await HLM365.signIn(S.set)}catch(e){$("#s-test").textContent=e.message||String(e)}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-backend]");if(b){uiBackend=b.dataset.backend;showBackend();$("#s-test").textContent=""}
+  const a=e.target.closest("[data-act=ms-signin],[data-act=ms-signout],[data-act=ms-setup]");if(a)msAction({"ms-signin":"in","ms-signout":"out","ms-setup":"setup"}[a.dataset.act])});
+// Coming back from Microsoft sign-in
+(async()=>{if(!window.HLM365)return;const r=await HLM365.handleRedirect();if(!r)return;
+  if(!r.ok){toast("Microsoft sign-in: "+r.error);showSync();return}
+  const site=HLM365.cfg(S.set).site,first=S.set.msSeeded!==site;
+  S.set.backend="m365";if(!S.set.name&&r.user&&r.user.name)S.set.name=r.user.name;
+  if(first)queueAll();S.set.msSeeded=site;LS.set("hl2.settings",S.set);
+  if(r.setup){const s=await HLM365.setupLists(S.set);toast(s.ok?"SharePoint lists are ready":HLM365.message(s.error))}
+  else toast("Signed in as "+((r.user&&(r.user.email||r.user.name))||"Microsoft account"));
+  fullPull=true;S.online=null;render();flush().then(pull)})();
 }
 
 /* ---- theme: light (default, like the screenshots), dark, or follow the device ---- */
