@@ -162,7 +162,19 @@ textarea.f{min-height:100px;resize:vertical}
 .pri button{border:0;border-radius:12px;min-height:48px;font-weight:700}
 .quick{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px;scrollbar-width:none}
 .quick button{border:0;background:var(--tint);color:var(--navy);border-radius:22px;padding:0 14px;min-height:40px;font-size:13px;font-weight:500;white-space:nowrap;flex:none}
-.capture{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.capture{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin-top:12px}
+.capture button.main{border-color:var(--orange);background:var(--peach);color:var(--peach-ink)}.capture button.main svg{color:var(--orange)}
+.qtoggle{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:13px;padding:4px;margin-top:12px}
+.qtoggle button{border:0;background:transparent;border-radius:10px;min-height:44px;font-weight:600;color:var(--muted)}
+.qtoggle button[aria-pressed=true]{background:var(--panel);color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tawrap{position:relative}.tawrap textarea{padding-right:60px}
+.mic{position:absolute;right:8px;bottom:8px;width:46px;height:46px;border-radius:50%;border:0;background:var(--tint);color:var(--navy);display:grid;place-items:center}
+.mic.on{background:var(--hot);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--hot) 25%,transparent)}}
+.busy{position:fixed;inset:0;z-index:36;background:rgba(8,14,30,.6);display:grid;place-items:center}
+.busy div{background:var(--panel);border-radius:18px;padding:22px 26px;text-align:center;min-width:240px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.busy b{display:block;font-size:16px;margin-bottom:10px}.bar{height:8px;border-radius:6px;background:var(--tint);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .2s}
+.blinks{display:grid;gap:0 10px;grid-template-columns:minmax(0,1fr)}
 .capture button{border:1px solid var(--line);background:var(--panel);border-radius:14px;min-height:64px;font-weight:600;font-size:12.5px;display:grid;place-items:center;gap:2px;padding:6px}
 .capture svg{color:var(--navy)}
 .sugg{border:1px solid var(--line);border-radius:11px;margin-top:4px;background:var(--panel);overflow:hidden}
@@ -182,10 +194,12 @@ textarea.f{min-height:100px;resize:vertical}
 <section class="sheet fixedcol hide" id="sheet" aria-label="Lead form">
   <div class="shead"><button class="x" data-act="close-lead" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="s-title">New lead<small id="s-sub"></small></h2></div>
   <div class="sbody" id="sbody">
+    <div class="qtoggle" id="qtoggle" role="group" aria-label="Form length"><button data-quickmode="1">Quick</button><button data-quickmode="0">Full form</button></div>
     <div class="capture" id="capture">
-      <button data-act="nfc" id="b-nfc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.3a6 6 0 0 1 0 7.4M9.5 6a10 10 0 0 1 0 12M13 4a14 14 0 0 1 0 16"/></svg>Tap NFC card</button>
-      <button data-act="qr" id="b-qr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2"/></svg>Scan QR / badge</button>
-      <button data-act="paste-open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>Paste contact</button>
+      <button data-act="scan-card" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1"/></svg>Scan card</button>
+      <button data-act="nfc" id="b-nfc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.3a6 6 0 0 1 0 7.4M9.5 6a10 10 0 0 1 0 12M13 4a14 14 0 0 1 0 16"/></svg>NFC card</button>
+      <button data-act="qr" id="b-qr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2"/></svg>QR / badge</button>
+      <button data-act="paste-open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>Paste</button>
     </div>
     <div class="sec-card hide" id="pastebox"><label for="f-paste" style="margin-top:0">Contact text</label><textarea class="f" id="f-paste" placeholder="Paste a WhatsApp contact, vCard, email signature or message" style="min-height:70px"></textarea>
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn sec" data-act="parse-paste">Fill from text</button><button class="btn" data-act="pick-vcf">.vcf file</button></div></div>
@@ -229,6 +243,7 @@ textarea.f{min-height:100px;resize:vertical}
       <label for="s-tpl1">Surgeons</label><textarea class="f" id="s-tpl1"></textarea>
       <label for="s-tpl2">Trade fair</label><textarea class="f" id="s-tpl2"></textarea>
       <div class="hint">Placeholders: {name} {company} {activity} {rep}</div></div>
+    <div class="sec-card"><h3><i class="or"></i>Product brochure links</h3><div class="hint" style="margin-top:0">Links added to the WhatsApp thank-you message for the products a lead picked.</div><div class="blinks" id="s-brochures"></div></div>
     <div class="sec-card"><h3><i></i>Data</h3><button class="btn wide" data-act="import">Import Excel or contact file</button>
       <div class="hint">Imports Excel files exported from the Android app or this app. Leads already in the list are skipped.</div></div>
   </div>
@@ -238,6 +253,8 @@ textarea.f{min-height:100px;resize:vertical}
 <div class="scrim hide" id="scrim"></div>
 <div class="dialog hide" id="m-confirm" role="dialog"><div style="padding:22px 18px 8px"><p id="c-msg" style="margin:0;font-size:16px"></p></div><div class="sfoot"><button class="btn sec" data-c="no">Cancel</button><button class="btn pri" data-c="yes" id="c-yes">OK</button></div></div>
 <div class="scan hide" id="scan"><video id="video" playsinline muted></video><div>Point the camera at a QR code or badge</div><button class="btn" data-act="close-scan">Cancel</button></div>
+<input type="file" id="cardfile" class="hide" accept="image/*" capture="environment">
+<div class="busy hide" id="busy"><div><b id="busy-t">Reading card…</b><div class="bar"><i id="busy-bar"></i></div></div></div>
 <input type="file" id="file" class="hide" accept=".xlsx,.xls,.csv,.vcf,text/vcard,text/x-vcard">
 <div class="toast hide" id="toast" role="status"></div>
 </div>
@@ -248,6 +265,10 @@ textarea.f{min-height:100px;resize:vertical}
 // ====================================================================== configuration
 // Paste the deployed Google Apps Script URL here so every phone connects without typing it.
 const DEFAULT_API = "";
+// Product brochure links for every phone (key: product, value: https link). Each phone can add more in Settings.
+const BROCHURES = {};
+// Fields shown in Quick mode
+const QUICK = {surgeon:["name","hospital","mobile","temperature"], trade:["name","company","mobile","temperature"]};
 
 // ---------------------------------------------------------------------- shared option lists
 const PRODUCTS=[
@@ -309,7 +330,7 @@ Object.values(SCHEMAS).forEach(s=>s.sections.push({t:"Visit details",fields:[
  {k:"date",l:"Date",type:"date",half:1},{k:"attendedBy",l:"Attended by",x:"Attended By",type:"text",half:1},{k:"region",l:"Region",type:"text"}]}));
 const fieldsOf=m=>SCHEMAS[m].sections.flatMap(s=>s.fields);
 const ARRAY_KEYS=new Set(Object.keys(SCHEMAS).flatMap(m=>fieldsOf(m).filter(f=>f.type==="multi").map(f=>f.k)));
-const NUM_KEYS=new Set(["createdAt","updatedAt","serverTs","deleted"]);
+const NUM_KEYS=new Set(["createdAt","updatedAt","serverTs","deleted","quick"]);
 const PCOL={Hot:"var(--hot)",Warm:"var(--warm)",Cold:"var(--cold)"};
 
 // ---------------------------------------------------------------------- helpers
@@ -407,7 +428,7 @@ function ensureSel(){
 }
 function visible(){
   const q=S.q.trim().toLowerCase();
-  return leadsOf(S.sel[S.mode]||"all").filter(l=>(!S.filter||(S.filter==="__now"?timingLabel(l)==="Immediate":l.temperature===S.filter))&&
+  return leadsOf(S.sel[S.mode]||"all").filter(l=>(!S.filter||(S.filter==="__now"?timingLabel(l)==="Immediate":S.filter==="__quick"?l.quick===1:l.temperature===S.filter))&&
     (!q||Object.values(l).some(v=>typeof v==="string"&&v.toLowerCase().includes(q))))
     .sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0));
 }
@@ -417,7 +438,14 @@ function waLink(l){
   const a=S.acts.find(x=>x.id===l.activityId);
   const tpl=(l.mode==="trade"?S.set.tpl2:S.set.tpl1)||SCHEMAS[l.mode||"surgeon"].tpl;
   const text=tpl.replaceAll("{name}",l.name||"Sir/Madam").replaceAll("{company}",l.company||l.hospital||"your").replaceAll("{activity}",(a&&a.name)||l.event||"our meeting").replaceAll("{rep}",S.set.name||l.attendedBy||"");
-  return"https://wa.me/"+d+"?text="+encodeURIComponent(text);
+  const links=brochureLinks(l);let msg=text;
+  if(links){msg=msg.includes("{brochures}")?msg.replaceAll("{brochures}",links):msg+"\n\n"+links}else msg=msg.replaceAll("{brochures}","");
+  return"https://wa.me/"+d+"?text="+encodeURIComponent(msg);
+}
+function brochureLinks(l){
+  const all=Object.assign({},BROCHURES,S.set.brochures||{}),f=fieldsOf(l.mode||"surgeon").find(x=>x.k==="products");
+  const rows=(l.products||[]).filter(k=>/^https:\/\//.test(all[k]||"")).map(k=>`• ${optLabel(f,k)}: ${all[k]}`);
+  return rows.length?"Product brochures:\n"+rows.join("\n"):"";
 }
 const WA_ICON='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>';
 let installEvt=null;const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
@@ -431,14 +459,15 @@ function renderLeads(){
   $("#actchip").innerHTML=`<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
     <span style="flex:1"><b>${esc(a?a.name:`All ${sch.list}`)}</b><small>${esc(a?[actStatus(a)==="live"?"Live now":"",actDates(a),a.city].filter(Boolean).join(" · "):`${actsOf(S.mode).length} activities`)}</small></span><span class="chev">Change ›</span>`;
   $("#stats").innerHTML=`<button class="tile" data-filter=""><b>${all.length}</b><small>Leads</small></button><button class="tile hot" data-filter="Hot"><b>${all.filter(l=>l.temperature==="Hot").length}</b><small>Hot</small></button><div class="tile"><b>${all.filter(l=>l.date===t).length}</b><small>Today</small></div><button class="tile now" data-filter="__now"><b>${all.filter(l=>timingLabel(l)==="Immediate").length}</b><small>Act now</small></button>`;
-  $("#fchips").innerHTML=[["","All"],["Hot","Hot"],["Warm","Warm"],["Cold","Cold"],["__now","Follow up now"]].map(([v,l])=>`<button class="chip p-${v}" data-filter="${v}" aria-pressed="${S.filter===v}">${l}</button>`).join("");
+  const nq=all.filter(l=>l.quick===1).length;
+  $("#fchips").innerHTML=[["","All"],...(nq?[["__quick",`Incomplete (${nq})`]]:[]),["Hot","Hot"],["Warm","Warm"],["Cold","Cold"],["__now","Follow up now"]].map(([v,l])=>`<button class="chip p-${v}" data-filter="${v}" aria-pressed="${S.filter===v}">${l}</button>`).join("");
   const prodField=fieldsOf(S.mode).find(f=>f.k==="products"),v=visible();
   $("#cards").innerHTML=v.map(l=>{
     const c=PCOL[l.temperature]||"var(--muted)",d=due(l),wa=waLink(l);
     const prods=(l.products||[]).map(k=>optLabel(prodField,k));
     const sub=sch.sub.map(k=>{const f=fieldsOf(S.mode).find(x=>x.k===k);return f&&f.type==="single"?optLabel(f,l[k]):l[k]}).filter(Boolean).join(" · ");
     return`<div class="card" data-lead="${esc(l.id)}" role="button" tabindex="0"><div class="crow"><span class="av" style="background:color-mix(in srgb,${c} 15%,transparent);color:${c}">${esc(initials(l.name||l.mobile))}</span>
-      <div style="flex:1"><div class="cname">${esc(l.name||"(no name)")}${l.temperature?`<span class="pill" style="background:color-mix(in srgb,${c} 14%,transparent);color:${c}">${esc(l.temperature)}</span>`:""}</div>
+      <div style="flex:1"><div class="cname">${esc(l.name||"(no name)")}${l.temperature?`<span class="pill" style="background:color-mix(in srgb,${c} 14%,transparent);color:${c}">${esc(l.temperature)}</span>`:""}${l.quick===1?`<span class="pill or">Incomplete</span>`:""}</div>
       <div class="csub">${esc(sub)}</div><div class="csub">${esc([l.mobile,l.attendedBy&&("by "+l.attendedBy)].filter(Boolean).join("  ·  "))}</div></div>
       ${wa?`<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener" data-stop="1" aria-label="WhatsApp">${WA_ICON}</a>`:""}</div>
       ${prods.length||d?`<div class="cfoot">${prods.slice(0,3).map(p=>`<span class="pill or">${esc(p)}</span>`).join("")}${prods.length>3?`<span class="pill">+${prods.length-3}</span>`:""}<span class="sp"></span>${d?`<span class="due" style="color:${timingLabel(l)==="Immediate"?"var(--orange)":"var(--muted)"}">Due ${esc(pretty(d))}</span>`:""}</div>`:""}</div>`}).join("");
@@ -511,7 +540,7 @@ function fieldHTML(f){
   const v=F[f.k];const id="f-"+f.k;
   const lab=`<label for="${id}">${esc(f.l)}</label>`;
   switch(f.type){
-   case"textarea":return lab+`<textarea class="f" id="${id}" data-k="${f.k}">${esc(v||"")}</textarea>`;
+   case"textarea":return lab+`<div class="tawrap"><textarea class="f" id="${id}" data-k="${f.k}">${esc(v||"")}</textarea>${SR?`<button class="mic${micKey===f.k?" on":""}" data-mic="${f.k}" aria-label="Dictate notes" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>`:""}</div>`;
    case"priority":return`<div class="pri">${["Hot","Warm","Cold"].map(t=>{const on=v===t,c=PCOL[t];return`<button data-pick="${f.k}|${t}" aria-pressed="${on}" style="background:${on?c:`color-mix(in srgb,${c} 12%,transparent)`};color:${on?"#fff":c}">${t}</button>`}).join("")}</div>`;
    case"multi":case"single":{let h="",g=null;const sel=f.type==="multi"?(v||[]):[v];
      const chip=o=>`<button class="chip" data-pick="${f.k}|${esc(o.k)}" aria-pressed="${sel.includes(o.k)}">${esc(o.l)}</button>`;
@@ -526,10 +555,14 @@ function fieldHTML(f){
 }
 function renderForm(){
   const sch=SCHEMAS[F.mode];
+  $("#qtoggle").classList.toggle("hide",!!F.id&&F.quick!==1);
+  $$("[data-quickmode]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.quickmode==="1")===!!F.quickView)));
   $("#fields").innerHTML=sch.sections.map(s=>{
     let inner="",half=[];
-    const flushHalf=()=>{if(half.length){inner+=`<div class="grid2">${half.map(x=>`<div>${x}</div>`).join("")}</div>`;half=[]}};
-    curSection=s.t;s.fields.filter(shown).forEach(f=>{const h=fieldHTML(f);if(f.half){half.push(h);if(half.length===2)flushHalf()}else{flushHalf();inner+=h}});flushHalf();
+    const flushHalf=()=>{if(half.length===1)inner+=half[0];else if(half.length)inner+=`<div class="grid2">${half.map(x=>`<div>${x}</div>`).join("")}</div>`;half=[]};
+    if(F.quickView&&s.t==="Visit details")return"";
+    const fl=s.fields.filter(f=>shown(f)&&(!F.quickView||QUICK[F.mode].includes(f.k)));if(!fl.length)return"";
+    curSection=s.t;fl.forEach(f=>{const h=fieldHTML(f);if(f.half){half.push(h);if(half.length===2)flushHalf()}else{flushHalf();inner+=h}});flushHalf();
     if(s.t==="Visit details"){inner+=`<label for="f-activity">Activity</label><select class="f" id="f-activity">${actsOf(F.mode).map(a=>`<option value="${esc(a.id)}"${a.id===F.activityId?" selected":""}>${esc(a.name)}</option>`).join("")}</select>`;
       if(F.id)inner+=`<div class="hint">Captured ${esc(stamp(F.createdAt))} · ${esc(F.source||"")}${F.cardLink?` · <a href="${esc(/^https:\/\//.test(F.cardLink)?F.cardLink:"#")}" target="_blank" rel="noopener">card link</a>`:""}</div>`}
     if(s.fields.some(f=>f.k==="timing")){const d=due(F);if(d)inner+=`<div class="hint">Follow-up due ${esc(pretty(d))}</div>`}
@@ -538,7 +571,7 @@ function renderForm(){
 }
 function readForm(){if(!F)return;$$("#fields [data-k]").forEach(el=>F[el.dataset.k]=el.value);const a=$("#f-activity");if(a&&a.value)F.activityId=a.value}
 function openLead(l){
-  F=JSON.parse(JSON.stringify(l));orig=JSON.stringify(F);force=false;
+  F=JSON.parse(JSON.stringify(l));F.quickView=!F.id&&LS.get("hl2.quick",false);orig=JSON.stringify(F);force=false;stopMic();
   const a=S.acts.find(x=>x.id===F.activityId);
   $("#s-title").firstChild.textContent=F.id?(F.name||"Edit lead"):(F.mode==="trade"?"New trade fair lead":"New surgeon lead");
   $("#s-sub").textContent=a?a.name:"";
@@ -550,7 +583,7 @@ function openLead(l){
 function closeLead(skip){
   if(!F)return;readForm();
   if(!skip&&JSON.stringify(F)!==orig&&(F.name||F.mobile||F.email||F.company||F.hospital)){confirmBox("Discard this lead's unsaved changes?","Discard",()=>closeLead(true));return}
-  F=null;LS.del("hl2.draft");stopNfc();$("#sheet").classList.add("hide");document.body.style.overflow="";
+  F=null;LS.del("hl2.draft");stopNfc();stopMic();$("#sheet").classList.add("hide");document.body.style.overflow="";
 }
 function fillContact(c,src){
   if(!c||(!c.name&&!c.phones.length&&!c.emails.length&&!c.org&&!c.urls.length&&!c.note)){toast("No contact details found");return}
@@ -575,7 +608,7 @@ function saveLead(next){
   const dup=force?null:findDupe(F);
   if(dup){$("#dupe").innerHTML=`<div class="warn"><b>Possible duplicate.</b> ${esc(dup.name||"A lead")} (${esc(dup.mobile||dup.email)}) was already saved${dup.event?" at "+esc(dup.event):""}${dup.date?" on "+esc(pretty(dup.date)):""}${dup.attendedBy?" by "+esc(dup.attendedBy):""}. Tap Save again to keep both.</div>`;$("#sbody").scrollTop=0;force=true;return}
   const a=S.acts.find(x=>x.id===F.activityId),now=Date.now();
-  const lead=Object.assign({},F,{id:F.id||uid("l"),event:a?a.name:F.event||"",createdAt:F.createdAt||now});
+  const lead=Object.assign({},F,{id:F.id||uid("l"),event:a?a.name:F.event||"",createdAt:F.createdAt||now,quick:F.quickView?1:0});delete lead.quickView;stopMic();
   ["name","mobile","email","company","hospital"].forEach(k=>{if(typeof lead[k]==="string")lead[k]=lead[k].trim()});
   put("leads",lead);
   if(lead.attendedBy&&lead.attendedBy!==S.set.name){S.set.name=lead.attendedBy;LS.set("hl2.settings",S.set)}
@@ -643,6 +676,8 @@ let cfn=null;
 function confirmBox(msg,yes,fn){$("#c-msg").textContent=msg;$("#c-yes").textContent=yes;cfn=fn;$("#m-confirm").classList.remove("hide");$("#scrim").classList.remove("hide")}
 $("#m-confirm").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;$("#m-confirm").classList.add("hide");$("#scrim").classList.add("hide");if(b.dataset.c==="yes"&&cfn)cfn();cfn=null});
 function openSettings(){
+  const br=Object.assign({},BROCHURES,S.set.brochures||{});
+  $("#s-brochures").innerHTML=PRODUCTS.map(p=>`<div><label for="br-${p.k}">${esc(p.g)} · ${esc(p.l)}</label><input class="f" id="br-${p.k}" data-br="${p.k}" value="${esc(br[p.k]||"")}" placeholder="https://…" autocapitalize="off" spellcheck="false" inputmode="url"></div>`).join("");
   $("#s-name").value=S.set.name;$("#s-region").value=S.set.region;$("#s-cc").value=S.set.cc;$("#s-api").value=S.set.api;$("#s-code").value=S.set.code;$("#s-tpl1").value=S.set.tpl1;$("#s-tpl2").value=S.set.tpl2;$("#s-test").textContent="";
   const showInstall=!standalone();$("#install-card").classList.toggle("hide",!showInstall);
   $("#b-install").classList.toggle("hide",!installEvt);
@@ -653,6 +688,8 @@ function openSettings(){
 }
 async function saveSettings(){
   const s=Object.assign({},S.set,{name:$("#s-name").value.trim(),region:$("#s-region").value.trim(),cc:digits($("#s-cc").value),api:$("#s-api").value.trim(),code:$("#s-code").value.trim(),tpl1:$("#s-tpl1").value.trim()||SCHEMAS.surgeon.tpl,tpl2:$("#s-tpl2").value.trim()||SCHEMAS.trade.tpl});
+  s.brochures={};let badLink="";$$("[data-br]").forEach(i=>{const v=i.value.trim();if(!v)return;if(!/^https:\/\//.test(v))badLink=v;else if(v!==BROCHURES[i.dataset.br])s.brochures[i.dataset.br]=v});
+  if(badLink){$("#s-test").textContent="";toast("Brochure links must start with https://");return}
   if(s.api&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(s.api)){$("#s-test").textContent="The server link should start with https://script.google.com/";return}
   if(s.api&&s.code){$("#s-test").textContent="Checking the connection…";
     try{const r=await fetch(s.api+(s.api.includes("?")?"&":"?")+"action=ping&code="+encodeURIComponent(s.code));const j=await r.json();
@@ -730,6 +767,65 @@ async function importFile(file){
 }
 
 
+// ---------------------------------------------------------------------- visiting card scanning (on-device text recognition)
+let tessLoading=null;
+function loadTess(){
+  if(window.Tesseract)return Promise.resolve();
+  if(!tessLoading)tessLoading=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+    sc.onload=res;sc.onerror=()=>{tessLoading=null;rej(new Error("Couldn't load the card reader. Check the internet connection and try again."))};document.head.appendChild(sc)});
+  return tessLoading;
+}
+async function prepImage(file){
+  const img=await createImageBitmap(file);const k=Math.min(1,1800/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  const x=c.getContext("2d");x.filter="grayscale(1) contrast(1.35)";x.drawImage(img,0,0,c.width,c.height);return c;
+}
+const busy=(t,p)=>{$("#busy").classList.toggle("hide",t===null);if(t!==null){$("#busy-t").textContent=t;$("#busy-bar").style.width=(p||0)+"%"}};
+async function scanCard(file){
+  busy("Opening card reader…",5);
+  try{
+    await loadTess();busy("Reading card…",15);
+    const canvas=await prepImage(file);
+    const {data}=await Tesseract.recognize(canvas,"eng",{logger:m=>{if(m.status==="recognizing text")busy("Reading card…",15+Math.round(m.progress*85))}});
+    const text=(data&&data.text||"").trim();
+    if(text.length<8){toast("Couldn't read the card. Try again in good light, holding the phone flat above it.");return}
+    fillContact(parseCard(text),"Visiting card");
+    $("#f-paste").value=text;$("#pastebox").classList.remove("hide");
+    toast("Card read. Check the details, and copy anything missed from the card text.");
+  }catch(e){toast(e.message||"Card reading failed")}
+  finally{busy(null)}
+}
+function parseCard(t){
+  const lines=t.split(/\n/).map(x=>x.replace(/[|_~`•·©®]+/g," ").replace(/\s+/g," ").trim()).filter(x=>x.length>1);
+  const base=freeText(t);
+  const COMP=/\b(pvt|private|ltd|limited|llp|llc|inc|corp|corporation|company|co\.|group|enterprises?|industries|trading|traders|distributors?|agenc(y|ies)|health ?care|medical|medicals|hospitals?|clinic|pharma|pharmaceuticals?|surgicals?|scientific|systems|solutions|life ?sciences?|labs?|laboratories|international|exports?|imports?|fze|fzco|gmbh|sdn bhd)\b/i;
+  const DESIG=/\b(manager|director|head|officer|ceo|cfo|coo|cto|founder|owner|proprietor|partner|president|vice|vp|executive|engineer|specialist|consultant|surgeon|physician|purchase|procurement|sales|marketing|business development|administrator|coordinator|chairman|md|gm|agm|dgm|associate|representative|in-?charge|professor|hod)\b/i;
+  const contact=l=>/@|www\.|https?:|\d{5,}|\+\d/.test(l)||/\b(tel|ph|phone|mob|mobile|cell|fax|email|e-mail|web|website|address|road|rd\.|street|st\.|floor|nagar|sector|block|plot|near|opp|p\.?o\.? box|po box)\b/i.test(l);
+  const company=lines.find(l=>COMP.test(l)&&!contact(l))||"";
+  const title=lines.find(l=>DESIG.test(l)&&!contact(l)&&l!==company)||"";
+  const nameRe=/^(dr\.?|mr\.?|ms\.?|mrs\.?|prof\.?)?\s*[A-Za-z][A-Za-z.'-]*(\s+[A-Za-z][A-Za-z.'-]*){1,3}$/;
+  let name=lines.find(l=>nameRe.test(l)&&!COMP.test(l)&&!DESIG.test(l)&&!contact(l)&&l.length<=40)||"";
+  if(name&&name===name.toUpperCase())name=name.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase());
+  const web=(t.match(/\b(?:https?:\/\/)?(?:www\.)[^\s,;]+/i)||[])[0];
+  return C({name,org:company,title,phones:base.phones,emails:base.emails,urls:base.urls.length?base.urls:(web?[web]:[])});
+}
+
+// ---------------------------------------------------------------------- voice notes (speech to text)
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,micKey="";
+function stopMic(){if(rec){try{rec.stop()}catch{}}rec=null;micKey="";$$(".mic.on").forEach(b=>b.classList.remove("on"))}
+function toggleMic(k){
+  if(!SR){toast("Voice typing isn't available in this browser");return}
+  if(micKey===k){stopMic();return}
+  stopMic();readForm();
+  try{rec=new SR();rec.lang="en-IN";rec.continuous=true;rec.interimResults=false;micKey=k;
+    rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal){const t=e.results[i][0].transcript.trim();if(!t||!F)continue;
+      F[k]=[F[k],t.charAt(0).toUpperCase()+t.slice(1)].filter(Boolean).join(F[k]&&!/[.!?]$/.test(F[k])?". ":" ");const el=$("#f-"+k);if(el)el.value=F[k];LS.set("hl2.draft",F)}};
+    rec.onerror=e=>{toast(e.error==="not-allowed"?"Allow the microphone for this site to dictate":"Voice typing stopped");stopMic()};
+    rec.onend=()=>{if(micKey===k)stopMic()};
+    rec.start();const b=$(`[data-mic="${k}"]`);if(b)b.classList.add("on");toast("Listening… tap the mic again to stop");
+  }catch(e){stopMic();toast("Voice typing couldn't start")}
+}
+
 // ---------------------------------------------------------------------- events
 document.addEventListener("click",e=>{
   const t=e.target;if(t.closest("[data-stop]"))return;
@@ -745,6 +841,8 @@ document.addEventListener("click",e=>{
     const qv=t.closest("[data-qv]");if(qv){readForm();const[k,v]=qv.dataset.qv.split("|");F[k]=v;renderForm();return}
     const h=t.closest("[data-hosp]");if(h){readForm();F.hospital=h.dataset.hosp;F.hospitalAddress=h.dataset.addr;renderForm();return}
   }
+  const qm=t.closest("[data-quickmode]");if(qm&&F){readForm();F.quickView=qm.dataset.quickmode==="1";if(!F.id)LS.set("hl2.quick",F.quickView);renderForm();return}
+  const mic=t.closest("[data-mic]");if(mic&&F){toggleMic(mic.dataset.mic);return}
   const at=t.closest("[data-atype]");if(at&&A){A.type=at.dataset.atype;$$("[data-atype]").forEach(b=>b.setAttribute("aria-pressed",String(b===at)));return}
   const b=t.closest("[data-act]");if(!b)return;
   switch(b.dataset.act){
@@ -762,6 +860,7 @@ document.addEventListener("click",e=>{
    case"pick-vcf":case"import":$("#file").click();break;
    case"nfc":startNfc();break;
    case"qr":startQr();break;
+   case"scan-card":$("#cardfile").click();break;
    case"close-scan":stopQr();break;
    case"export":exportExcel();break;
    case"settings":openSettings();break;
@@ -778,6 +877,7 @@ $("#fields").addEventListener("input",e=>{if(!F)return;readForm();LS.set("hl2.dr
   const qk=e.target.dataset&&e.target.dataset.k&&$(`[data-quick="${e.target.dataset.k}"]`);if(qk)qk.classList.toggle("hide",!!e.target.value)});
 $("#fields").addEventListener("change",e=>{if(F&&(e.target.id==="f-date"||e.target.id==="f-activity")){readForm();const a=S.acts.find(x=>x.id===F.activityId);$("#s-sub").textContent=a?a.name:"";renderForm()}});
 $("#a-start").addEventListener("change",e=>{const end=$("#a-end");if(!end.value||end.value<e.target.value)end.value=e.target.value});
+$("#cardfile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f&&F)scanCard(f)});
 $("#file").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{await importFile(f)}catch(err){toast("Couldn't read that file: "+err.message)}});
 document.addEventListener("paste",e=>{if(!F||e.target.closest("input,textarea"))return;const t=e.clipboardData&&e.clipboardData.getData("text");if(t){e.preventDefault();fillContact(parseAny(t),"Pasted text")}});
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;render()});
