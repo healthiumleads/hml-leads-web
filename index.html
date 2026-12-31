@@ -4,119 +4,151 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#13285f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HL Leads">
 <title>Healthium Leads</title>
-<meta name="claude:search" content="A mobile lead capture app for a medical devices team at conferences and trade fairs. A switch at the top changes between a surgeon enquiry form and a trade fair visitor form, leads are grouped under activities, and the list syncs between phones. It looks like a clean navy and orange CRM app with cards and a slide-up form.">
+<meta name="claude:search" content="A phone app for a medical devices sales team to capture leads at conferences and trade fairs. A switch at the top changes between a surgeon form and a trade fair visitor form, a bottom tab bar moves between leads, activities, export and settings, and the list syncs between phones. It looks like a native navy and orange CRM app with cards and full-screen forms.">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm field tool for a busy booth: big targets, few words.
-   IDEA: the paper enquiry pad, now two pads (Surgeons / Trade fair) on one clipboard.
-   PICTURE: the live lead list itself, cards coloured by priority.
-   COLOUR/TYPE: Healthium navy header, white or deep-navy surface, orange as the one accent; Plus Jakarta Sans.
-   LAYOUT: phone first: header + mode switch, activity picker, stats, cards, floating New lead; wider screens get a card grid and a side drawer. */
+/* VOICE: a native-feeling field app for a busy booth: big thumbs-first targets, few words.
+   IDEA: the paper enquiry pad as a phone app: two pads (Surgeons / Trade fair) on one clipboard.
+   PICTURE: the live lead list, cards coloured by priority, under a navy app bar.
+   COLOUR/TYPE: Healthium navy, white or deep-navy surface, orange as the single accent; Plus Jakarta Sans.
+   LAYOUT: one 480px phone column everywhere: app bar, content, bottom tab bar with a raised + button; full-screen panels slide up. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f6fb,#0c1222);--panel:light-dark(#fff,#141c31);--ink:light-dark(#18213a,#e7ebf6);--muted:light-dark(#66708a,#9aa4bf);
---line:light-dark(#e3e8f1,#253052);--navy:light-dark(#1f3c88,#8aa6f2);--deep:#13285f;--orange:#ee7d2b;
+--line:light-dark(#e3e8f1,#253052);--navy:light-dark(#1f3c88,#8aa6f2);--orange:#ee7d2b;--outside:light-dark(#d9dfea,#05080f);
 --tint:light-dark(#e8effb,#1b2747);--peach:light-dark(#fdeee2,#3a2616);--peach-ink:light-dark(#8a4310,#f5b483);
---hot:#e5484d;--warm:#e8961f;--cold:#3e7bd8;--ok:#22a861}
+--hot:#e5484d;--warm:#e8961f;--cold:#3e7bd8;--nav:calc(66px + env(safe-area-inset-bottom))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+html,body{margin:0;background:var(--outside);overscroll-behavior-y:contain}
+body{color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.hide{display:none!important}.muted{color:var(--muted)}
+.hide{display:none!important}
+.shell{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative;box-shadow:0 0 40px rgba(10,20,50,.12)}
+.fixedcol{position:fixed;left:0;right:0;max-width:480px;margin:0 auto}
 </style>
 </head>
 <body>
+<div class="shell">
 
 <style>
-header{background:linear-gradient(135deg,#1f3c88,#13285f);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 14px;position:sticky;top:0;z-index:5}
-.hrow{display:flex;align-items:center;gap:10px;max-width:1200px;margin:0 auto}
-.logo{width:40px;height:40px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}
-.ttl{flex:1}.ttl b{display:block;font-size:17px;letter-spacing:-.2px}
+.appbar{background:linear-gradient(135deg,#1f3c88,#13285f);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;position:sticky;top:0;z-index:5}
+.arow{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}
+.atitle{flex:1}.atitle b{display:block;font-size:17px;letter-spacing:-.2px;line-height:1.2}
 .sync{font-size:12px;color:#c3cdea;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .sync span{overflow:hidden;text-overflow:ellipsis}
 .sync i{width:8px;height:8px;border-radius:50%;background:#8a93a8;flex:none}.sync.ok i{background:#3ccf7f}.sync.wait i{background:var(--orange)}.sync.err i{background:var(--hot)}
-.icon{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;flex:none}
-.modes{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.12);border-radius:14px;padding:4px;margin:12px auto 0;max-width:1200px}
-.modes button{border:0;background:transparent;color:#dfe5f7;border-radius:11px;min-height:42px;font-weight:600}
+.modes{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.12);border-radius:14px;padding:4px;margin-top:12px}
+.modes button{border:0;background:transparent;color:#dfe5f7;border-radius:11px;min-height:44px;font-weight:600}
 .modes button[aria-pressed=true]{background:#fff;color:#13285f;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.actbar{display:flex;gap:8px;margin:10px auto 0;max-width:1200px}
-.actsel{flex:1;border:0;border-radius:12px;min-height:44px;padding:0 12px;background:rgba(255,255,255,.95);color:#13285f;font-weight:600;font-size:16px}
-.actbtn{border:0;border-radius:12px;min-height:44px;padding:0 14px;background:var(--orange);color:#fff;font-weight:600;white-space:nowrap}
-.actbtn.ghost{background:rgba(255,255,255,.14)}
 </style>
-<header>
-  <div class="hrow">
-    <span class="logo"><svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true"><circle cx="46" cy="54" r="30" fill="none" stroke="#1f3c88" stroke-width="6"/><g fill="#1f3c88"><rect x="43" y="16" width="6" height="14"/><rect x="43" y="78" width="6" height="14"/><rect x="8" y="51" width="14" height="6"/><rect x="70" y="51" width="14" height="6"/></g><g fill="#ee7d2b"><circle cx="46" cy="44" r="8.5"/><path d="M33 72v-3a11 11 0 0 1 11-11h4a11 11 0 0 1 11 11v3a3 3 0 0 1-3 3H36a3 3 0 0 1-3-3z"/><path d="M77 4h10v11h11v10H87v11H77V25H66V15h11z"/></g></svg></span>
-    <div class="ttl"><b>Healthium Leads</b><div class="sync" id="sync"><i></i><span>Starting…</span></div></div>
-    <button class="icon" data-act="export" aria-label="Export to Excel" title="Export to Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg></button>
-    <button class="icon" data-act="settings" aria-label="Settings" title="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+<header class="appbar">
+  <div class="arow">
+    <span class="logo"><svg viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><circle cx="46" cy="54" r="30" fill="none" stroke="#1f3c88" stroke-width="6"/><g fill="#1f3c88"><rect x="43" y="16" width="6" height="14"/><rect x="43" y="78" width="6" height="14"/><rect x="8" y="51" width="14" height="6"/><rect x="70" y="51" width="14" height="6"/></g><g fill="#ee7d2b"><circle cx="46" cy="44" r="8.5"/><path d="M33 72v-3a11 11 0 0 1 11-11h4a11 11 0 0 1 11 11v3a3 3 0 0 1-3 3H36a3 3 0 0 1-3-3z"/><path d="M77 4h10v11h11v10H87v11H77V25H66V15h11z"/></g></svg></span>
+    <div class="atitle"><b id="screen-title">Leads</b><div class="sync" id="sync"><i></i><span>Starting…</span></div></div>
   </div>
   <div class="modes" role="group" aria-label="Lead type"><button data-mode="surgeon">Surgeons</button><button data-mode="trade">Trade fair</button></div>
-  <div class="actbar"><select class="actsel" id="actsel" aria-label="Activity"></select><button class="actbtn ghost" data-act="edit-activity" id="b-editact">Edit</button><button class="actbtn" data-act="new-activity">+ Activity</button></div>
 </header>
 
 <style>
-main{max-width:1200px;margin:0 auto;padding:14px 14px 120px}
-.banner{background:var(--peach);color:var(--peach-ink);border-radius:14px;padding:11px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
-.banner span{flex:1 1 220px}
+main{padding:12px 14px calc(var(--nav) + 24px)}
+.banner{background:var(--peach);color:var(--peach-ink);border-radius:14px;padding:11px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;font-size:14px}
+.banner span{flex:1}.banner.blue{background:var(--tint);color:var(--navy)}
+.sbtn{border:0;border-radius:10px;padding:0 14px;min-height:44px;font-weight:600;background:var(--panel);color:inherit;white-space:nowrap}
+.actchip{display:flex;align-items:center;gap:12px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left;margin-bottom:12px}
+.actchip .ic{width:40px;height:40px;border-radius:12px;background:var(--peach);color:var(--orange);display:grid;place-items:center;flex:none}
+.actchip b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.actchip small{color:var(--muted);font-size:12.5px}
+.actchip .chev{color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left}
-.tile b{display:block;font-size:24px;line-height:1.15;font-weight:700}.tile small{color:var(--muted);font-size:12px;white-space:nowrap}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:left}
+.tile b{display:block;font-size:22px;line-height:1.15;font-weight:700}.tile small{color:var(--muted);font-size:11.5px;white-space:nowrap}
 .tile.hot b{color:var(--hot)}.tile.now b{color:var(--orange)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.search{flex:1 1 100%;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;font-size:16px;min-height:46px}
-.fchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;flex:1 1 100%}
-.chip{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 12px;min-height:40px;font-weight:500;white-space:nowrap;flex:none}
+.search{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:10px 14px;font-size:16px;min-height:46px}
+.fchips{display:flex;gap:6px;overflow-x:auto;margin:10px 0 12px;scrollbar-width:none}.fchips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:8px 14px;min-height:44px;font-weight:500;white-space:nowrap;flex:none}
 .chip[aria-pressed=true]{background:var(--peach);border-color:var(--orange);color:var(--peach-ink)}
 .chip.p-Hot[aria-pressed=true]{background:color-mix(in srgb,var(--hot) 14%,transparent);border-color:var(--hot);color:var(--hot)}
 .chip.p-Warm[aria-pressed=true]{background:color-mix(in srgb,var(--warm) 14%,transparent);border-color:var(--warm);color:var(--warm)}
 .chip.p-Cold[aria-pressed=true]{background:color-mix(in srgb,var(--cold) 14%,transparent);border-color:var(--cold);color:var(--cold)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.cards{display:grid;gap:10px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;width:100%}
-.card:active{transform:scale(.99)}
+.card,.acard,.actchip,.tile,.chip,.btn,.capture button,.quick button{transition:background-color .12s,border-color .12s,opacity .12s}
+.card:active,.acard:active,.actchip:active,button.tile:active,.capture button:active{background:var(--tint)}
+.btn:active,.chip:active,.quick button:active,.sbtn:active,.editbtn:active{opacity:.7}
+.nav button:active svg{opacity:.6}.nav .plus:active span{background:#d96c1f}
 .crow{display:flex;gap:12px;align-items:center}
 .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
 .cname{font-weight:600;font-size:16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .csub{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:20px;padding:2px 8px;background:var(--tint);color:var(--navy);white-space:nowrap}
 .pill.or{background:var(--peach);color:var(--peach-ink)}
-.cfoot{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.cfoot .sp{flex:1}
+.cfoot{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:10px}.cfoot .sp{flex:1}
 .due{font-size:12px;font-weight:600;white-space:nowrap}
-.wa{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,#25d366 15%,transparent);color:#1a9e4b;text-decoration:none;font-weight:700;flex:none}
-.empty{padding:50px 20px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
-.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;border:0;background:var(--orange);color:#fff;font-weight:700;border-radius:18px;padding:0 22px;height:56px;box-shadow:0 10px 24px rgba(238,125,43,.4);font-size:16px}
-@media(min-width:760px){.search{flex:1 1 300px}.fchips{flex:0 1 auto}}
+.wa{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,#25d366 16%,transparent);color:#1a9e4b;flex:none}
+.empty{padding:44px 20px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.glabel{font-size:12px;font-weight:700;color:var(--muted);margin:18px 4px 8px}.glabel.live{color:var(--orange)}
+.acard{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:100%;text-align:left;margin-bottom:8px}
+.acard[aria-current=true]{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange) inset}
+.acard b{display:block;font-size:15px}.acard small{display:block;color:var(--muted);font-size:12.5px}
+.acount{min-width:42px;text-align:center;font-weight:700;font-size:18px;line-height:1.1}.acount small{font-size:11px;font-weight:500}
+.editbtn{border:0;background:var(--tint);color:var(--navy);border-radius:12px;width:46px;height:46px;flex:none;display:grid;place-items:center}
+.bigbtn{width:100%;border:2px dashed var(--line);background:transparent;border-radius:16px;min-height:56px;font-weight:600;color:var(--navy);margin-top:6px}
 </style>
 <main>
-  <div id="banners"></div>
-  <section class="stats" id="stats"></section>
-  <div class="tools">
+  <section id="screen-leads">
+    <div id="banners"></div>
+    <button class="actchip" data-tab="acts" id="actchip"></button>
+    <section class="stats" id="stats"></section>
     <input class="search" id="q" type="search" placeholder="Search name, company, mobile, notes…" aria-label="Search leads">
     <div class="fchips" id="fchips"></div>
-  </div>
-  <div class="cards" id="cards"></div>
-  <div id="empty"></div>
+    <div class="cards" id="cards"></div>
+    <div id="empty"></div>
+  </section>
+  <section id="screen-acts" class="hide">
+    <div id="actlist"></div>
+    <button class="bigbtn" data-act="new-activity">+ New activity</button>
+  </section>
 </main>
-<button class="fab" data-act="new-lead">+ New lead</button>
 
 <style>
-.scrim{position:fixed;inset:0;background:rgba(8,14,30,.5);z-index:20}
-.sheet{position:fixed;inset:0;z-index:21;background:var(--bg);display:flex;flex-direction:column}
-@media(min-width:760px){.sheet{left:auto;width:560px;box-shadow:-20px 0 40px rgba(0,0,0,.2)}}
-.shead{background:linear-gradient(135deg,#1f3c88,#13285f);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px}
+.nav{bottom:0;z-index:8;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);align-items:center}
+.nav button{border:0;background:transparent;color:var(--muted);display:grid;place-items:center;gap:2px;font-size:11px;font-weight:600;height:100%}
+.nav button svg{width:24px;height:24px}
+.nav button[aria-current=true]{color:var(--navy)}
+.nav .plus{position:relative}
+.nav .plus span{width:58px;height:58px;border-radius:20px;background:var(--orange);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(238,125,43,.45);transform:translateY(-14px)}
+.nav .plus svg{width:28px;height:28px}
+</style>
+<nav class="nav fixedcol" aria-label="Main">
+  <button data-tab="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/></svg>Leads</button>
+  <button data-tab="acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Activities</button>
+  <button class="plus" data-act="new-lead" aria-label="New lead"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+  <button data-act="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Export</button>
+  <button data-act="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</button>
+</nav>
+
+<style>
+.sheet{top:0;bottom:0;z-index:21;background:var(--bg);display:flex;flex-direction:column;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(28px);opacity:0}}
+.shead{background:linear-gradient(135deg,#1f3c88,#13285f);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 12px;display:flex;align-items:center;gap:10px}
 .shead h2{margin:0;font-size:18px;flex:1;line-height:1.25}.shead small{display:block;color:#c3cdea;font-size:13px;font-weight:500}
-.x{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;flex:none}
-.sbody{flex:1;overflow:auto;padding:2px 14px 20px;-webkit-overflow-scrolling:touch}
-.sfoot .btn{display:inline-flex;align-items:center;justify-content:center}
+.x{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;flex:none;display:grid;place-items:center}
+.sbody{flex:1;overflow:auto;padding:2px 14px 24px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .sfoot{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel)}
-.btn{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:0 16px;min-height:50px;font-weight:600}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:0 16px;min-height:50px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
 .btn.pri{background:var(--navy);border-color:var(--navy);color:light-dark(#fff,#0c1222);flex:1}
-.btn.sec{flex:1}.btn.danger{color:var(--hot)}
+.btn.sec{flex:1}.btn.danger{color:var(--hot)}.btn.wide{width:100%}
 .sec-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
 .sec-card h3{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:8px}
 .sec-card h3 i{width:8px;height:8px;border-radius:50%;background:var(--navy)}.sec-card h3 i.or{background:var(--orange)}.sec-card h3 i.hot{background:var(--hot)}
@@ -128,48 +160,48 @@ textarea.f{min-height:100px;resize:vertical}
 .grp{font-size:13px;color:var(--orange);font-weight:600;margin:10px 0 6px}
 .pri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pri button{border:0;border-radius:12px;min-height:48px;font-weight:700}
-.quick{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
-.quick button{border:0;background:var(--tint);color:var(--navy);border-radius:20px;padding:6px 11px;font-size:13px;font-weight:500;white-space:nowrap;flex:none}
+.quick{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px;scrollbar-width:none}
+.quick button{border:0;background:var(--tint);color:var(--navy);border-radius:22px;padding:0 14px;min-height:40px;font-size:13px;font-weight:500;white-space:nowrap;flex:none}
 .capture{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.capture button{border:1px solid var(--line);background:var(--panel);border-radius:14px;min-height:62px;font-weight:600;font-size:13px;display:grid;place-items:center;gap:2px;padding:6px}
+.capture button{border:1px solid var(--line);background:var(--panel);border-radius:14px;min-height:64px;font-weight:600;font-size:12.5px;display:grid;place-items:center;gap:2px;padding:6px}
 .capture svg{color:var(--navy)}
 .sugg{border:1px solid var(--line);border-radius:11px;margin-top:4px;background:var(--panel);overflow:hidden}
 .sugg button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-bottom:1px solid var(--line)}
 .sugg button:last-child{border-bottom:0}.sugg small{display:block;color:var(--muted);font-size:12px}
-.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
-.hint a{color:var(--navy)}
+.f.err{border-color:var(--hot);box-shadow:0 0 0 3px color-mix(in srgb,var(--hot) 18%,transparent)}
+.ferr{color:var(--hot);font-size:12.5px;font-weight:600;margin-top:4px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}.hint a{color:var(--navy)}
 .warn{background:color-mix(in srgb,var(--hot) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--hot) 40%,transparent);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
-.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 24px));max-height:calc(100% - 40px);overflow:auto;background:var(--bg);border-radius:18px;z-index:23;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column}
-.modal .sbody{padding:2px 16px 12px}
-.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#18213a;color:#fff;padding:11px 16px;border-radius:12px;z-index:40;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;text-align:center}
-.scan{position:fixed;inset:0;background:#000;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
-.scan video{width:min(92vw,520px);border-radius:16px}
+.scrim{position:fixed;inset:0;background:rgba(8,14,30,.5);z-index:29}
+.dialog{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,calc(100% - 32px));background:var(--bg);border-radius:18px;z-index:30;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 16px);transform:translateX(-50%);background:#18213a;color:#fff;padding:11px 16px;border-radius:12px;z-index:40;width:max-content;max-width:min(440px,calc(100% - 32px));box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;text-align:center}
+.scan{position:fixed;inset:0;background:#000;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
+.scan video{width:min(92vw,440px);border-radius:16px}
 </style>
-<div class="scrim hide" id="scrim"></div>
 
-<section class="sheet hide" id="sheet" aria-label="Lead form">
-  <div class="shead"><h2 id="s-title">New lead<small id="s-sub"></small></h2><button class="x" data-act="close-lead" aria-label="Close">×</button></div>
+<section class="sheet fixedcol hide" id="sheet" aria-label="Lead form">
+  <div class="shead"><button class="x" data-act="close-lead" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="s-title">New lead<small id="s-sub"></small></h2></div>
   <div class="sbody" id="sbody">
     <div class="capture" id="capture">
       <button data-act="nfc" id="b-nfc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.3a6 6 0 0 1 0 7.4M9.5 6a10 10 0 0 1 0 12M13 4a14 14 0 0 1 0 16"/></svg>Tap NFC card</button>
       <button data-act="qr" id="b-qr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2"/></svg>Scan QR / badge</button>
       <button data-act="paste-open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>Paste contact</button>
     </div>
-    <div class="sec-card hide" id="pastebox"><textarea class="f" id="f-paste" placeholder="Paste a WhatsApp contact, vCard, email signature or message" style="min-height:70px"></textarea>
+    <div class="sec-card hide" id="pastebox"><label for="f-paste" style="margin-top:0">Contact text</label><textarea class="f" id="f-paste" placeholder="Paste a WhatsApp contact, vCard, email signature or message" style="min-height:70px"></textarea>
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn sec" data-act="parse-paste">Fill from text</button><button class="btn" data-act="pick-vcf">.vcf file</button></div></div>
     <div id="dupe"></div>
     <div id="fields"></div>
   </div>
   <div class="sfoot">
     <button class="btn danger hide" id="b-del" data-act="delete-lead">Delete</button>
-    <a class="btn hide" id="b-wa" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;color:#1a9e4b;text-decoration:none">WhatsApp</a>
+    <a class="btn hide" id="b-wa" target="_blank" rel="noopener" style="color:#1a9e4b">WhatsApp</a>
     <button class="btn sec" id="b-next" data-act="save-next">Save &amp; next</button>
     <button class="btn pri" data-act="save-lead">Save</button>
   </div>
 </section>
 
-<div class="modal hide" id="m-act" role="dialog" aria-label="Activity">
-  <div class="shead"><h2 id="a-title">New activity</h2><button class="x" data-act="close-modal" aria-label="Close">×</button></div>
+<section class="sheet fixedcol hide" id="m-act" aria-label="Activity">
+  <div class="shead"><button class="x" data-act="close-modal" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="a-title">New activity</h2></div>
   <div class="sbody"><div class="sec-card">
     <label for="a-name">Activity name *</label><input class="f" id="a-name" placeholder="e.g. Arab Health 2027">
     <label>Type</label><div class="chips" id="a-type"></div>
@@ -178,12 +210,13 @@ textarea.f{min-height:100px;resize:vertical}
     <label for="a-region">Region / country</label><input class="f" id="a-region">
     <label for="a-notes">Notes</label><textarea class="f" id="a-notes" style="min-height:70px"></textarea>
   </div></div>
-  <div class="sfoot"><button class="btn danger hide" id="b-delact" data-act="delete-activity">Delete</button><button class="btn sec" data-act="close-modal">Cancel</button><button class="btn pri" data-act="save-activity">Save</button></div>
-</div>
+  <div class="sfoot"><button class="btn danger hide" id="b-delact" data-act="delete-activity">Delete</button><button class="btn pri" data-act="save-activity">Save activity</button></div>
+</section>
 
-<div class="modal hide" id="m-set" role="dialog" aria-label="Settings">
-  <div class="shead"><h2>Settings<small>Saved on this phone</small></h2><button class="x" data-act="close-modal" aria-label="Close">×</button></div>
+<section class="sheet fixedcol hide" id="m-set" aria-label="Settings">
+  <div class="shead"><button class="x" data-act="close-modal" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Settings<small>Saved on this phone</small></h2></div>
   <div class="sbody">
+    <div class="sec-card hide" id="install-card"><h3><i class="or"></i>Install the app</h3><div id="install-text" class="hint" style="margin-top:0"></div><button class="btn pri wide hide" id="b-install" data-act="install" style="margin-top:10px">Install Healthium Leads</button></div>
     <div class="sec-card"><h3><i></i>You</h3>
       <label for="s-name">Your name (Attended by)</label><input class="f" id="s-name">
       <label for="s-region">Default region / country</label><input class="f" id="s-region">
@@ -196,16 +229,18 @@ textarea.f{min-height:100px;resize:vertical}
       <label for="s-tpl1">Surgeons</label><textarea class="f" id="s-tpl1"></textarea>
       <label for="s-tpl2">Trade fair</label><textarea class="f" id="s-tpl2"></textarea>
       <div class="hint">Placeholders: {name} {company} {activity} {rep}</div></div>
-    <div class="sec-card"><h3><i></i>Data</h3><button class="btn" data-act="import" style="width:100%">Import Excel or contact file</button>
-      <div class="hint">Imports the Excel files exported from the Android app or this app. Leads already in the list are skipped.</div></div>
+    <div class="sec-card"><h3><i></i>Data</h3><button class="btn wide" data-act="import">Import Excel or contact file</button>
+      <div class="hint">Imports Excel files exported from the Android app or this app. Leads already in the list are skipped.</div></div>
   </div>
-  <div class="sfoot"><button class="btn sec" data-act="close-modal">Cancel</button><button class="btn pri" data-act="save-settings">Save</button></div>
-</div>
+  <div class="sfoot"><button class="btn pri" data-act="save-settings">Save settings</button></div>
+</section>
 
-<div class="modal hide" id="m-confirm" role="dialog"><div class="sbody" style="padding:22px 18px 6px"><p id="c-msg" style="margin:0;font-size:16px"></p></div><div class="sfoot"><button class="btn sec" data-c="no">Cancel</button><button class="btn pri" data-c="yes" id="c-yes">OK</button></div></div>
+<div class="scrim hide" id="scrim"></div>
+<div class="dialog hide" id="m-confirm" role="dialog"><div style="padding:22px 18px 8px"><p id="c-msg" style="margin:0;font-size:16px"></p></div><div class="sfoot"><button class="btn sec" data-c="no">Cancel</button><button class="btn pri" data-c="yes" id="c-yes">OK</button></div></div>
 <div class="scan hide" id="scan"><video id="video" playsinline muted></video><div>Point the camera at a QR code or badge</div><button class="btn" data-act="close-scan">Cancel</button></div>
 <input type="file" id="file" class="hide" accept=".xlsx,.xls,.csv,.vcf,text/vcard,text/x-vcard">
 <div class="toast hide" id="toast" role="status"></div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
@@ -227,7 +262,7 @@ const opts=a=>a.map(l=>({k:l.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^
 // Field types: text, tel, email, textarea, hospital, priority, multi, single, date.
 // k = stored key, l = label on the form, x = Excel column name (defaults to l).
 const SCHEMAS={
- surgeon:{label:"Surgeons",person:"surgeon",sub:["specialty","hospital"],org:"hospital",orgTitle:"specialty",
+ surgeon:{label:"Surgeons",list:"surgeon leads",person:"surgeon",sub:["specialty","hospital"],org:"hospital",orgTitle:"specialty",
   actTypes:["Conference","CME","Workshop","Hospital Visit","Other"],
   tpl:"Dear {name}, thank you for meeting the Healthium team at {activity}. It was a pleasure discussing your requirements. I will follow up shortly with the details.\n\nRegards,\n{rep}",
   sections:[
@@ -246,7 +281,7 @@ const SCHEMAS={
    {t:"Follow-up",dot:"or",fields:[
     {k:"followUps",l:"Follow-up",type:"multi",options:[{k:"trial",l:"Product Trial"},{k:"demo",l:"Product Demo"},{k:"meeting",l:"Meeting"},{k:"cme",l:"CME / Training"}]},
     {k:"timing",l:"Timing",x:"Follow-up Timing",type:"single",options:TIMINGS.map(t=>({k:t,l:t}))}]}]},
- trade:{label:"Trade fair",person:"visitor",sub:["designation","company","country"],org:"company",orgTitle:"designation",
+ trade:{label:"Trade fair",list:"trade fair leads",person:"visitor",sub:["designation","company","country"],org:"company",orgTitle:"designation",
   actTypes:["Trade fair","Exhibition","Distributor meet","Other"],
   tpl:"Dear {name}, thank you for visiting the Healthium booth at {activity}. It was great to meet you and the {company} team. I will share the details we discussed shortly.\n\nRegards,\n{rep}",
   sections:[
@@ -356,24 +391,22 @@ setInterval(()=>{if(document.visibilityState==="visible"){flush();pull()}},15000
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){flush();pull()}});
 window.addEventListener("online",()=>{flush();pull()});
 
-// ---------------------------------------------------------------------- list screen
+
+// ---------------------------------------------------------------------- screens: leads and activities
 const live=x=>!x.deleted;
 const actsOf=m=>S.acts.filter(a=>live(a)&&(a.mode||"surgeon")===m);
 const curAct=()=>actsOf(S.mode).find(a=>a.id===S.sel[S.mode]);
 const leadsOf=id=>S.leads.filter(l=>live(l)&&(l.mode||"surgeon")===S.mode&&(id==="all"||l.activityId===id));
-function renderHeader(){
-  $$("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===S.mode)));
-  const acts=actsOf(S.mode).sort((a,b)=>{const o={live:0,up:1,past:2};return o[actStatus(a)]-o[actStatus(b)]||(b.startDate||"").localeCompare(a.startDate||"")});
+S.tab="leads";
+const ORDER={live:0,up:1,past:2};
+const sortActs=list=>list.slice().sort((a,b)=>ORDER[actStatus(a)]-ORDER[actStatus(b)]||(actStatus(a)==="up"?(a.startDate||"").localeCompare(b.startDate||""):(b.startDate||"").localeCompare(a.startDate||"")));
+function ensureSel(){
+  const acts=actsOf(S.mode);
   if(S.sel[S.mode]&&S.sel[S.mode]!=="all"&&!acts.some(a=>a.id===S.sel[S.mode]))S.sel[S.mode]="";
-  if(!S.sel[S.mode])S.sel[S.mode]=(acts.find(a=>actStatus(a)==="live")||{}).id||"all";
-  const lab={live:"● ",up:"Upcoming · ",past:""};
-  $("#actsel").innerHTML=`<option value="all">All ${esc(SCHEMAS[S.mode].label.toLowerCase())} leads (${leadsOf("all").length})</option>`+
-    acts.map(a=>`<option value="${esc(a.id)}"${a.id===S.sel[S.mode]?" selected":""}>${lab[actStatus(a)]}${esc(a.name)} (${leadsOf(a.id).length})</option>`).join("");
-  $("#actsel").value=S.sel[S.mode];
-  $("#b-editact").classList.toggle("hide",!curAct());
+  if(!S.sel[S.mode])S.sel[S.mode]=(sortActs(acts).find(a=>actStatus(a)==="live")||{}).id||"all";
 }
 function visible(){
-  const q=S.q.trim().toLowerCase(),sch=SCHEMAS[S.mode];
+  const q=S.q.trim().toLowerCase();
   return leadsOf(S.sel[S.mode]||"all").filter(l=>(!S.filter||(S.filter==="__now"?timingLabel(l)==="Immediate":l.temperature===S.filter))&&
     (!q||Object.values(l).some(v=>typeof v==="string"&&v.toLowerCase().includes(q))))
     .sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0));
@@ -386,15 +419,20 @@ function waLink(l){
   const text=tpl.replaceAll("{name}",l.name||"Sir/Madam").replaceAll("{company}",l.company||l.hospital||"your").replaceAll("{activity}",(a&&a.name)||l.event||"our meeting").replaceAll("{rep}",S.set.name||l.attendedBy||"");
   return"https://wa.me/"+d+"?text="+encodeURIComponent(text);
 }
-function renderList(){
-  const sch=SCHEMAS[S.mode],all=leadsOf(S.sel[S.mode]||"all"),t=today();
+const WA_ICON='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>';
+let installEvt=null;const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function renderLeads(){
+  const sch=SCHEMAS[S.mode],sel=S.sel[S.mode]||"all",all=leadsOf(sel),t=today(),a=curAct();
   let b="";
-  if(!S.set.api||!S.set.code)b+=`<div class="banner"><span>Leads are saved on this phone only. Add the server link and team access code in Settings to share them with the team.</span><button class="btn" data-act="settings" style="min-height:42px">Set up sync</button></div>`;
+  if(!S.set.api||!S.set.code)b+=`<div class="banner"><span>Leads are saved on this phone only. Set up team sync to share them.</span><button class="sbtn" data-act="settings">Set up</button></div>`;
+  if(!standalone()&&(installEvt||isIOS)&&!LS.get("hl2.noinstall",false))b+=`<div class="banner blue"><span>Install the app on your phone for full-screen, one-tap access.</span><button class="sbtn" data-act="settings">How</button></div>`;
   $("#banners").innerHTML=b;
+  $("#actchip").innerHTML=`<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+    <span style="flex:1"><b>${esc(a?a.name:`All ${sch.list}`)}</b><small>${esc(a?[actStatus(a)==="live"?"Live now":"",actDates(a),a.city].filter(Boolean).join(" · "):`${actsOf(S.mode).length} activities`)}</small></span><span class="chev">Change ›</span>`;
   $("#stats").innerHTML=`<button class="tile" data-filter=""><b>${all.length}</b><small>Leads</small></button><button class="tile hot" data-filter="Hot"><b>${all.filter(l=>l.temperature==="Hot").length}</b><small>Hot</small></button><div class="tile"><b>${all.filter(l=>l.date===t).length}</b><small>Today</small></div><button class="tile now" data-filter="__now"><b>${all.filter(l=>timingLabel(l)==="Immediate").length}</b><small>Act now</small></button>`;
   $("#fchips").innerHTML=[["","All"],["Hot","Hot"],["Warm","Warm"],["Cold","Cold"],["__now","Follow up now"]].map(([v,l])=>`<button class="chip p-${v}" data-filter="${v}" aria-pressed="${S.filter===v}">${l}</button>`).join("");
-  const prodField=fieldsOf(S.mode).find(f=>f.k==="products");
-  const v=visible();
+  const prodField=fieldsOf(S.mode).find(f=>f.k==="products"),v=visible();
   $("#cards").innerHTML=v.map(l=>{
     const c=PCOL[l.temperature]||"var(--muted)",d=due(l),wa=waLink(l);
     const prods=(l.products||[]).map(k=>optLabel(prodField,k));
@@ -402,12 +440,31 @@ function renderList(){
     return`<div class="card" data-lead="${esc(l.id)}" role="button" tabindex="0"><div class="crow"><span class="av" style="background:color-mix(in srgb,${c} 15%,transparent);color:${c}">${esc(initials(l.name||l.mobile))}</span>
       <div style="flex:1"><div class="cname">${esc(l.name||"(no name)")}${l.temperature?`<span class="pill" style="background:color-mix(in srgb,${c} 14%,transparent);color:${c}">${esc(l.temperature)}</span>`:""}</div>
       <div class="csub">${esc(sub)}</div><div class="csub">${esc([l.mobile,l.attendedBy&&("by "+l.attendedBy)].filter(Boolean).join("  ·  "))}</div></div>
-      ${wa?`<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener" data-stop="1" aria-label="WhatsApp">WA</a>`:""}</div>
+      ${wa?`<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener" data-stop="1" aria-label="WhatsApp">${WA_ICON}</a>`:""}</div>
       ${prods.length||d?`<div class="cfoot">${prods.slice(0,3).map(p=>`<span class="pill or">${esc(p)}</span>`).join("")}${prods.length>3?`<span class="pill">+${prods.length-3}</span>`:""}<span class="sp"></span>${d?`<span class="due" style="color:${timingLabel(l)==="Immediate"?"var(--orange)":"var(--muted)"}">Due ${esc(pretty(d))}</span>`:""}</div>`:""}</div>`}).join("");
   $("#empty").innerHTML=v.length?"":all.length?`<div class="empty"><b>No matches</b>Try another search or filter.</div>`:
-    actsOf(S.mode).length?`<div class="empty"><b>No ${esc(sch.label.toLowerCase())} leads yet</b>Tap New lead to capture the first one.</div>`:`<div class="empty"><b>Create an activity first</b>Tap + Activity for your next ${S.mode==="trade"?"trade fair":"conference"}, then capture leads under it.</div>`;
+    actsOf(S.mode).length?`<div class="empty"><b>No ${esc(sch.list)} yet</b>Tap the orange + to capture the first one.</div>`:`<div class="empty"><b>Create an activity first</b>Open Activities and add your next ${S.mode==="trade"?"trade fair":"conference"}.</div>`;
 }
-function render(){renderHeader();renderList();showSync()}
+const renderList=renderLeads;
+function renderActs(){
+  const acts=sortActs(actsOf(S.mode)),sel=S.sel[S.mode]||"all";
+  const card=a=>{const n=leadsOf(a.id),hot=n.filter(l=>l.temperature==="Hot").length;
+    return`<div class="acard" data-pickact="${esc(a.id)}" role="button" tabindex="0" aria-current="${a.id===sel}"><div class="acount">${n.length}<small style="display:block;color:var(--muted)">leads</small></div>
+      <div style="flex:1"><b>${esc(a.name)}</b><small>${esc([a.type,actDates(a)].filter(Boolean).join(" · "))}</small><small>${esc([a.venue,a.city].filter(Boolean).join(", "))}${hot?` · <span style="color:var(--hot);font-weight:600">${hot} hot</span>`:""}</small></div>
+      <button class="editbtn" data-editact="${esc(a.id)}" aria-label="Edit ${esc(a.name)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>`};
+  let h=`<div class="acard" data-pickact="all" role="button" tabindex="0" aria-current="${sel==="all"}"><div class="acount">${leadsOf("all").length}<small style="display:block;color:var(--muted)">leads</small></div><div style="flex:1"><b>All ${esc(SCHEMAS[S.mode].list)}</b><small>Every activity</small></div></div>`;
+  [["live","Happening now"],["up","Upcoming"],["past","Past"]].forEach(([k,t])=>{const g=acts.filter(a=>actStatus(a)===k);if(g.length)h+=`<div class="glabel ${k==="live"?"live":""}">${t}</div>`+g.map(card).join("")});
+  if(!acts.length)h+=`<div class="empty"><b>No ${S.mode==="trade"?"trade fairs":"activities"} yet</b>Add one for each ${S.mode==="trade"?"trade fair or exhibition":"conference, CME or visit"}.</div>`;
+  $("#actlist").innerHTML=h;
+}
+function render(){
+  ensureSel();
+  $$("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===S.mode)));
+  $$(".nav [data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===S.tab)));
+  $("#screen-leads").classList.toggle("hide",S.tab!=="leads");$("#screen-acts").classList.toggle("hide",S.tab!=="acts");
+  $("#screen-title").textContent=S.tab==="acts"?(S.mode==="trade"?"Trade fairs":"Activities"):(S.mode==="trade"?"Trade fair leads":"Surgeon leads");
+  if(S.tab==="leads")renderLeads();else renderActs();showSync();
+}
 
 // ---------------------------------------------------------------------- contact parsing (vCard, MECARD, WhatsApp text)
 const C=o=>Object.assign({name:"",org:"",title:"",phones:[],emails:[],urls:[],note:""},o);
@@ -446,7 +503,7 @@ function parseAny(raw){const t=String(raw||"").replace(/^\uFEFF/,"").trim();
   if(/^https?:\/\//i.test(t))return urlContact(t);return freeText(t)}
 
 // ---------------------------------------------------------------------- lead form (built from SCHEMAS)
-let F=null,orig="",force=false;
+let F=null,orig="",force=false,curSection="";
 function blankLead(actId){const a=S.acts.find(x=>x.id===actId);
   return{id:"",mode:S.mode,activityId:actId,event:a?a.name:"",date:a&&actStatus(a)!=="live"&&a.startDate?a.startDate:today(),attendedBy:S.set.name,region:(a&&a.region)||S.set.region,source:"Web",temperature:"",products:[],followUps:[]}}
 const shown=f=>!f.showIf||(F[f.showIf[0]]||[]).includes(f.showIf[1]);
@@ -459,7 +516,7 @@ function fieldHTML(f){
    case"multi":case"single":{let h="",g=null;const sel=f.type==="multi"?(v||[]):[v];
      const chip=o=>`<button class="chip" data-pick="${f.k}|${esc(o.k)}" aria-pressed="${sel.includes(o.k)}">${esc(o.l)}</button>`;
      if(f.options.some(o=>o.g)){f.options.forEach(o=>{if(o.g!==g){if(g!==null)h+="</div>";g=o.g;h+=`<div class="grp">${esc(g)}</div><div class="chips">`}h+=chip(o)});h+="</div>"}
-     else h=(f.type==="single"||f.k!=="products"?`<label>${esc(f.l)}</label>`:"")+`<div class="chips">${f.options.map(chip).join("")}</div>`;
+     else h=(f.l!==curSection?`<label>${esc(f.l)}</label>`:"")+`<div class="chips">${f.options.map(chip).join("")}</div>`;
      return h}
    case"hospital":return lab+`<input class="f" id="${id}" data-k="${f.k}" value="${esc(v||"")}" autocomplete="off"><div id="h-sugg"></div><div class="hint"><span id="h-addr">${esc(F.hospitalAddress||"")}</span> <a id="h-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((v||"hospital")+" "+(F.region||""))}">Find on Google Maps ↗</a></div>`;
    default:{const t={tel:"tel",email:"email",date:"date"}[f.type]||"text";
@@ -472,7 +529,7 @@ function renderForm(){
   $("#fields").innerHTML=sch.sections.map(s=>{
     let inner="",half=[];
     const flushHalf=()=>{if(half.length){inner+=`<div class="grid2">${half.map(x=>`<div>${x}</div>`).join("")}</div>`;half=[]}};
-    s.fields.filter(shown).forEach(f=>{const h=fieldHTML(f);if(f.half){half.push(h);if(half.length===2)flushHalf()}else{flushHalf();inner+=h}});flushHalf();
+    curSection=s.t;s.fields.filter(shown).forEach(f=>{const h=fieldHTML(f);if(f.half){half.push(h);if(half.length===2)flushHalf()}else{flushHalf();inner+=h}});flushHalf();
     if(s.t==="Visit details"){inner+=`<label for="f-activity">Activity</label><select class="f" id="f-activity">${actsOf(F.mode).map(a=>`<option value="${esc(a.id)}"${a.id===F.activityId?" selected":""}>${esc(a.name)}</option>`).join("")}</select>`;
       if(F.id)inner+=`<div class="hint">Captured ${esc(stamp(F.createdAt))} · ${esc(F.source||"")}${F.cardLink?` · <a href="${esc(/^https:\/\//.test(F.cardLink)?F.cardLink:"#")}" target="_blank" rel="noopener">card link</a>`:""}</div>`}
     if(s.fields.some(f=>f.k==="timing")){const d=due(F);if(d)inner+=`<div class="hint">Follow-up due ${esc(pretty(d))}</div>`}
@@ -510,7 +567,10 @@ function findDupe(l){const d=digits(l.mobile).slice(-9),e=String(l.email||"").tr
   return S.leads.find(o=>live(o)&&o.id!==l.id&&((d.length>=7&&digits(o.mobile).slice(-9)===d)||(e&&String(o.email||"").trim().toLowerCase()===e)))}
 function saveLead(next){
   readForm();
-  if(!String(F.name||"").trim()&&!String(F.mobile||"").trim()&&!String(F.email||"").trim()){toast("Enter at least a name, mobile or email");return}
+  if(!String(F.name||"").trim()&&!String(F.mobile||"").trim()&&!String(F.email||"").trim()){
+    const el=$("#f-name");if(el){el.classList.add("err");if(!$("#f-name-err"))el.insertAdjacentHTML("afterend",'<div class="ferr" id="f-name-err">Add a name, mobile or email to save this lead</div>');el.focus();el.scrollIntoView({block:"center"});
+      el.addEventListener("input",()=>{el.classList.remove("err");const m=$("#f-name-err");if(m)m.remove()},{once:true})}
+    return}
   if(!F.activityId){toast("Choose an activity first");return}
   const dup=force?null:findDupe(F);
   if(dup){$("#dupe").innerHTML=`<div class="warn"><b>Possible duplicate.</b> ${esc(dup.name||"A lead")} (${esc(dup.mobile||dup.email)}) was already saved${dup.event?" at "+esc(dup.event):""}${dup.date?" on "+esc(pretty(dup.date)):""}${dup.attendedBy?" by "+esc(dup.attendedBy):""}. Tap Save again to keep both.</div>`;$("#sbody").scrollTop=0;force=true;return}
@@ -520,8 +580,8 @@ function saveLead(next){
   put("leads",lead);
   if(lead.attendedBy&&lead.attendedBy!==S.set.name){S.set.name=lead.attendedBy;LS.set("hl2.settings",S.set)}
   const n=leadsOf(lead.activityId).length;
-  if(next){openLead(blankLead(lead.activityId));toast(`Saved ${lead.name||lead.mobile}. Ready for the next one (${n} here)`)}
-  else{closeLead(true);toast(`Saved ${lead.name||lead.mobile} · ${n} leads in this activity`)}
+  if(next){openLead(blankLead(lead.activityId));toast(`Saved ${lead.name||lead.mobile}. Ready for the next one (${n} so far)`)}
+  else{closeLead(true);toast(`Saved ${lead.name||lead.mobile} · ${n} lead${n===1?"":"s"} in this activity`)}
 }
 function hospitalSuggest(){
   const el=$("#f-hospital");if(!el)return;const q=el.value.trim().toLowerCase();if(q.length<2){$("#h-sugg").innerHTML="";return}
@@ -557,14 +617,15 @@ async function startQr(){
 }
 function stopQr(){clearInterval(scanTimer);if(scanStream)scanStream.getTracks().forEach(t=>t.stop());scanStream=null;$("#scan").classList.add("hide")}
 
+
 // ---------------------------------------------------------------------- activities, settings, confirm
 let A=null;
-const modal=id=>{$("#scrim").classList.remove("hide");$(id).classList.remove("hide")};
-const closeModals=()=>{$$(".modal").forEach(m=>m.classList.add("hide"));$("#scrim").classList.add("hide");A=null};
+const modal=id=>{$(id).classList.remove("hide");document.body.style.overflow="hidden"};
+const closeModals=()=>{["#m-act","#m-set"].forEach(id=>$(id).classList.add("hide"));if(!F)document.body.style.overflow="";A=null};
 function openActivity(a){
   const sch=SCHEMAS[S.mode];
   A=Object.assign({id:"",mode:S.mode,name:"",type:sch.actTypes[0],venue:"",city:"",startDate:today(),endDate:today(),region:S.set.region,notes:""},a||{});
-  $("#a-title").textContent=(A.id?"Edit ":"New ")+(S.mode==="trade"?"trade fair activity":"activity");
+  $("#a-title").textContent=(A.id?"Edit ":"New ")+(S.mode==="trade"?"trade fair":"activity");
   [["#a-name","name"],["#a-start","startDate"],["#a-end","endDate"],["#a-venue","venue"],["#a-city","city"],["#a-region","region"],["#a-notes","notes"]].forEach(([s,k])=>$(s).value=A[k]||"");
   $("#a-type").innerHTML=sch.actTypes.map(t=>`<button class="chip" data-atype="${esc(t)}" aria-pressed="${t===A.type}">${esc(t)}</button>`).join("");
   $("#b-delact").classList.toggle("hide",!A.id);modal("#m-act");
@@ -576,11 +637,20 @@ function saveActivity(){
   const isNew=!A.id,a=Object.assign({},A,{id:A.id||uid("a"),createdAt:A.createdAt||Date.now()});
   put("acts",a);
   if(!isNew)S.leads.filter(l=>l.activityId===a.id&&l.event!==a.name).forEach(l=>put("leads",Object.assign({},l,{event:a.name})));
-  S.sel[S.mode]=a.id;LS.set("hl2.sel",S.sel);closeModals();render();toast(isNew?"Activity created":"Activity updated");
+  S.sel[S.mode]=a.id;LS.set("hl2.sel",S.sel);S.tab="leads";closeModals();render();toast(isNew?"Activity created":"Activity updated");
 }
 let cfn=null;
-function confirmBox(msg,yes,fn){$("#c-msg").textContent=msg;$("#c-yes").textContent=yes;cfn=fn;$("#m-confirm").classList.remove("hide");$("#m-confirm").style.zIndex=30}
-$("#m-confirm").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;$("#m-confirm").classList.add("hide");if(b.dataset.c==="yes"&&cfn)cfn();cfn=null});
+function confirmBox(msg,yes,fn){$("#c-msg").textContent=msg;$("#c-yes").textContent=yes;cfn=fn;$("#m-confirm").classList.remove("hide");$("#scrim").classList.remove("hide")}
+$("#m-confirm").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;$("#m-confirm").classList.add("hide");$("#scrim").classList.add("hide");if(b.dataset.c==="yes"&&cfn)cfn();cfn=null});
+function openSettings(){
+  $("#s-name").value=S.set.name;$("#s-region").value=S.set.region;$("#s-cc").value=S.set.cc;$("#s-api").value=S.set.api;$("#s-code").value=S.set.code;$("#s-tpl1").value=S.set.tpl1;$("#s-tpl2").value=S.set.tpl2;$("#s-test").textContent="";
+  const showInstall=!standalone();$("#install-card").classList.toggle("hide",!showInstall);
+  $("#b-install").classList.toggle("hide",!installEvt);
+  $("#install-text").textContent=installEvt?"Adds Healthium Leads to your home screen. It opens full screen like a normal app and works without signal."
+    :isIOS?"On iPhone: open this page in Safari, tap the Share button, then Add to Home Screen."
+    :"On Android: open this page in Chrome, tap the ⋮ menu, then Add to Home screen or Install app.";
+  modal("#m-set");
+}
 async function saveSettings(){
   const s=Object.assign({},S.set,{name:$("#s-name").value.trim(),region:$("#s-region").value.trim(),cc:digits($("#s-cc").value),api:$("#s-api").value.trim(),code:$("#s-code").value.trim(),tpl1:$("#s-tpl1").value.trim()||SCHEMAS.surgeon.tpl,tpl2:$("#s-tpl2").value.trim()||SCHEMAS.trade.tpl});
   if(s.api&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(s.api)){$("#s-test").textContent="The server link should start with https://script.google.com/";return}
@@ -659,12 +729,16 @@ async function importFile(file){
   toast(`Imported ${added} ${SCHEMAS[m].label.toLowerCase()} leads${na?`, ${na} new activities`:""}${skipped?`, skipped ${skipped} already here`:""}`);
 }
 
+
 // ---------------------------------------------------------------------- events
 document.addEventListener("click",e=>{
   const t=e.target;if(t.closest("[data-stop]"))return;
-  const md=t.closest("[data-mode]");if(md){S.mode=md.dataset.mode;S.filter="";LS.set("hl2.mode",S.mode);render();return}
+  const md=t.closest("[data-mode]");if(md){S.mode=md.dataset.mode;S.filter="";LS.set("hl2.mode",S.mode);render();window.scrollTo({top:0});return}
+  const tb=t.closest("[data-tab]");if(tb){S.tab=tb.dataset.tab;render();window.scrollTo({top:0});return}
+  const ea=t.closest("[data-editact]");if(ea){openActivity(S.acts.find(a=>a.id===ea.dataset.editact));return}
+  const pa=t.closest("[data-pickact]");if(pa){S.sel[S.mode]=pa.dataset.pickact;LS.set("hl2.sel",S.sel);S.tab="leads";S.filter="";render();window.scrollTo({top:0});return}
   const card=t.closest("[data-lead]");if(card){const l=S.leads.find(x=>x.id===card.dataset.lead);if(l)openLead(l);return}
-  const fl=t.closest("[data-filter]");if(fl){S.filter=S.filter===fl.dataset.filter?"":fl.dataset.filter;renderList();return}
+  const fl=t.closest("[data-filter]");if(fl){S.filter=S.filter===fl.dataset.filter?"":fl.dataset.filter;renderLeads();return}
   if(F){
     const pk=t.closest("[data-pick]");if(pk){readForm();const[k,v]=pk.dataset.pick.split("|");const f=fieldsOf(F.mode).find(x=>x.k===k);
       if(f.type==="multi"){const cur=F[k]||[];F[k]=cur.includes(v)?cur.filter(x=>x!==v):[...cur,v]}else F[k]=F[k]===v?"":v;renderForm();return}
@@ -675,11 +749,10 @@ document.addEventListener("click",e=>{
   const b=t.closest("[data-act]");if(!b)return;
   switch(b.dataset.act){
    case"new-activity":openActivity();break;
-   case"edit-activity":openActivity(curAct());break;
    case"save-activity":saveActivity();break;
    case"delete-activity":{const n=leadsOf(A.id).length;if(n){toast(`This activity has ${n} leads. Delete or move them first.`);break}const a=A;confirmBox("Delete this activity?","Delete",()=>{put("acts",Object.assign({},a,{deleted:1}));S.sel[S.mode]="";closeModals();render();toast("Activity deleted")});break}
    case"close-modal":closeModals();break;
-   case"new-lead":{const id=curAct()?curAct().id:(actsOf(S.mode).find(a=>actStatus(a)==="live")||actsOf(S.mode)[0]||{}).id;if(!id){toast("Create an activity first");openActivity();break}openLead(blankLead(id));break}
+   case"new-lead":{const id=curAct()?curAct().id:(sortActs(actsOf(S.mode)).find(a=>actStatus(a)==="live")||sortActs(actsOf(S.mode))[0]||{}).id;if(!id){toast(`Create ${S.mode==="trade"?"a trade fair":"an activity"} first`);openActivity();break}openLead(blankLead(id));break}
    case"close-lead":closeLead(false);break;
    case"save-lead":saveLead(false);break;
    case"save-next":saveLead(true);break;
@@ -691,15 +764,15 @@ document.addEventListener("click",e=>{
    case"qr":startQr();break;
    case"close-scan":stopQr();break;
    case"export":exportExcel();break;
-   case"settings":$("#s-name").value=S.set.name;$("#s-region").value=S.set.region;$("#s-cc").value=S.set.cc;$("#s-api").value=S.set.api;$("#s-code").value=S.set.code;$("#s-tpl1").value=S.set.tpl1;$("#s-tpl2").value=S.set.tpl2;$("#s-test").textContent="";modal("#m-set");break;
+   case"settings":openSettings();break;
    case"save-settings":saveSettings();break;
+   case"install":if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;closeModals();render()})}break;
   }
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#scan").classList.contains("hide"))stopQr();else if($$(".modal:not(.hide)").length)closeModals();else if(F)closeLead(false)}
-  if(e.key==="Enter"&&e.target.matches(".card"))e.target.click()});
-$("#scrim").addEventListener("click",closeModals);
-$("#actsel").addEventListener("change",e=>{S.sel[S.mode]=e.target.value;LS.set("hl2.sel",S.sel);render()});
-$("#q").addEventListener("input",e=>{S.q=e.target.value;renderList()});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){if(!$("#scan").classList.contains("hide"))stopQr();else if(!$("#m-confirm").classList.contains("hide"))$('#m-confirm [data-c="no"]').click();else if(!$("#m-act").classList.contains("hide")||!$("#m-set").classList.contains("hide"))closeModals();else if(F)closeLead(false)}
+  if(e.key==="Enter"&&e.target.matches(".card,.acard"))e.target.click()});
+$("#q").addEventListener("input",e=>{S.q=e.target.value;renderLeads()});
 $("#fields").addEventListener("input",e=>{if(!F)return;readForm();LS.set("hl2.draft",F);
   if(e.target.id==="f-hospital"){F.hospitalAddress="";const h=$("#h-addr");if(h)h.textContent="";hospitalSuggest()}
   const qk=e.target.dataset&&e.target.dataset.k&&$(`[data-quick="${e.target.dataset.k}"]`);if(qk)qk.classList.toggle("hide",!!e.target.value)});
@@ -707,12 +780,16 @@ $("#fields").addEventListener("change",e=>{if(F&&(e.target.id==="f-date"||e.targ
 $("#a-start").addEventListener("change",e=>{const end=$("#a-end");if(!end.value||end.value<e.target.value)end.value=e.target.value});
 $("#file").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{await importFile(f)}catch(err){toast("Couldn't read that file: "+err.message)}});
 document.addEventListener("paste",e=>{if(!F||e.target.closest("input,textarea"))return;const t=e.clipboardData&&e.clipboardData.getData("text");if(t){e.preventDefault();fillContact(parseAny(t),"Pasted text")}});
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;render()});
+window.addEventListener("appinstalled",()=>{installEvt=null;toast("Installed. Open Healthium Leads from your home screen.");render()});
 
 // ---------------------------------------------------------------------- start
 loadLocal();render();
 const draft=LS.get("hl2.draft",null);
 if(draft&&draft.activityId&&S.acts.some(a=>a.id===draft.activityId)){S.mode=draft.mode||"surgeon";render();openLead(draft);orig="";toast("Restored your unsaved lead")}
 flush().then(pull);
+// Offline support and home-screen install (only on the real https site, not inside previews)
+try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window.top===window)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch{}
 }
 </script>
 </body>
