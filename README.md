@@ -2,7 +2,7 @@
 
 Mobile lead capture for the Healthium team, with a **Surgeons / Trade fair** switch.
 
-**Open it:** https://syedbme-design.github.io/hml-leads-web/
+**Open it:** https://healthiumleads.github.io/hml-leads-web/
 
 ## How data is kept
 - Every lead is saved on the phone first, so the app keeps working without internet.
@@ -35,8 +35,8 @@ Use an existing site or create one (for example a team site called "Sales Leads"
 ### 2. Register the app in Microsoft Entra
 1. Go to https://entra.microsoft.com and open **App registrations**, then **New registration**.
 2. Name: `Healthium Leads`. Supported account types: **Accounts in this organizational directory only**.
-3. Redirect URI: choose the platform **Single-page application (SPA)** and enter `https://syedbme-design.github.io/hml-leads-web/`.
-4. After it is created, open **Authentication** and add a second SPA redirect URI: `https://syedbme-design.github.io/hml-leads-web/dashboard.html`.
+3. Redirect URI: choose the platform **Single-page application (SPA)** and enter `https://healthiumleads.github.io/hml-leads-web/`.
+4. After it is created, open **Authentication** and add a second SPA redirect URI: `https://healthiumleads.github.io/hml-leads-web/dashboard.html`.
 5. Open **API permissions**, then **Add a permission**, **Microsoft Graph**, **Delegated**. Add `Sites.ReadWrite.All` and `Sites.Manage.All`. `User.Read` is already there.
 6. Click **Grant admin consent for <your organisation>**. Only this step needs a Microsoft 365 admin (Global, Cloud Application or Application Administrator).
 7. On the **Overview** page, copy the **Application (client) ID** and the **Directory (tenant) ID**.
