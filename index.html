@@ -142,7 +142,7 @@ main{padding:12px 14px calc(var(--nav) + 24px)}
 .sheet{top:0;bottom:0;z-index:21;background:var(--bg);display:flex;flex-direction:column;animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(28px);opacity:0}}
 .shead{background:linear-gradient(135deg,#1f3c88,#13285f);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 12px;display:flex;align-items:center;gap:10px}
-.shead h2{margin:0;font-size:18px;flex:1;line-height:1.25}.shead small{display:block;color:#c3cdea;font-size:13px;font-weight:500}
+.shead h2{margin:0;font-size:18px;flex:1;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shead small{display:block;color:#c3cdea;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis}
 .x{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;flex:none;display:grid;place-items:center}
 .sbody{flex:1;overflow:auto;padding:2px 14px 24px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .sfoot{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel)}
@@ -158,8 +158,8 @@ textarea.f{min-height:100px;resize:vertical}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .grp{font-size:13px;color:var(--orange);font-weight:600;margin:10px 0 6px}
-.pri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pri button{border:0;border-radius:12px;min-height:48px;font-weight:700}
+.prio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.prio button{border:0;border-radius:12px;min-height:48px;font-weight:700}
 .quick{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px;scrollbar-width:none}
 .quick button{border:0;background:var(--tint);color:var(--navy);border-radius:22px;padding:0 14px;min-height:40px;font-size:13px;font-weight:500;white-space:nowrap;flex:none}
 .capture{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin-top:12px}
@@ -186,7 +186,7 @@ textarea.f{min-height:100px;resize:vertical}
 .warn{background:color-mix(in srgb,var(--hot) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--hot) 40%,transparent);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
 .scrim{position:fixed;inset:0;background:rgba(8,14,30,.5);z-index:29}
 .dialog{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,calc(100% - 32px));background:var(--bg);border-radius:18px;z-index:30;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
-.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 16px);transform:translateX(-50%);background:#18213a;color:#fff;padding:11px 16px;border-radius:12px;z-index:40;width:max-content;max-width:min(440px,calc(100% - 32px));box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;text-align:center}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translateX(-50%);background:#18213a;color:#fff;padding:11px 16px;border-radius:12px;z-index:40;width:max-content;max-width:min(440px,calc(100% - 32px));box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;text-align:center}
 .scan{position:fixed;inset:0;background:#000;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
 .scan video{width:min(92vw,440px);border-radius:16px}
 </style>
@@ -347,7 +347,7 @@ const uid=p=>p+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(
 const stamp=t=>{const d=new Date(Number(t)||0);return ymd(d)+" "+pad(d.getHours())+":"+pad(d.getMinutes())};
 const digits=s=>String(s||"").replace(/\D/g,"");
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
-let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("hide");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add("hide"),4000)}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("hide");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add("hide"),3200)}
 const initials=n=>(String(n||"").replace(/^(dr\.?|prof\.?)\s+/i,"").split(/[\s.]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join("")||"?");
 const actStatus=a=>{const t=today(),e=a.endDate||a.startDate;if(!a.startDate)return"live";if(t<a.startDate)return"up";if(t>e)return"past";return"live"};
 const actDates=a=>{if(!a.startDate)return"";const e=a.endDate||a.startDate;return e===a.startDate?pretty(a.startDate):pretty(a.startDate)+" – "+pretty(e)};
@@ -453,6 +453,7 @@ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 function renderLeads(){
   const sch=SCHEMAS[S.mode],sel=S.sel[S.mode]||"all",all=leadsOf(sel),t=today(),a=curAct();
   let b="";
+  if(!S.set.name)b+=`<div class="banner blue"><span>Add your name so every lead shows who met them.</span><button class="sbtn" data-act="settings">Add name</button></div>`;
   if(!S.set.api||!S.set.code)b+=`<div class="banner"><span>Leads are saved on this phone only. Set up team sync to share them.</span><button class="sbtn" data-act="settings">Set up</button></div>`;
   if(!standalone()&&(installEvt||isIOS)&&!LS.get("hl2.noinstall",false))b+=`<div class="banner blue"><span>Install the app on your phone for full-screen, one-tap access.</span><button class="sbtn" data-act="settings">How</button></div>`;
   $("#banners").innerHTML=b;
@@ -460,7 +461,7 @@ function renderLeads(){
     <span style="flex:1"><b>${esc(a?a.name:`All ${sch.list}`)}</b><small>${esc(a?[actStatus(a)==="live"?"Live now":"",actDates(a),a.city].filter(Boolean).join(" · "):`${actsOf(S.mode).length} activities`)}</small></span><span class="chev">Change ›</span>`;
   $("#stats").innerHTML=`<button class="tile" data-filter=""><b>${all.length}</b><small>Leads</small></button><button class="tile hot" data-filter="Hot"><b>${all.filter(l=>l.temperature==="Hot").length}</b><small>Hot</small></button><div class="tile"><b>${all.filter(l=>l.date===t).length}</b><small>Today</small></div><button class="tile now" data-filter="__now"><b>${all.filter(l=>timingLabel(l)==="Immediate").length}</b><small>Act now</small></button>`;
   const nq=all.filter(l=>l.quick===1).length;
-  $("#fchips").innerHTML=[["","All"],...(nq?[["__quick",`Incomplete (${nq})`]]:[]),["Hot","Hot"],["Warm","Warm"],["Cold","Cold"],["__now","Follow up now"]].map(([v,l])=>`<button class="chip p-${v}" data-filter="${v}" aria-pressed="${S.filter===v}">${l}</button>`).join("");
+  $("#fchips").innerHTML=[["","All"],...(nq?[["__quick",`Incomplete (${nq})`]]:[]),["Hot","Hot"],["Warm","Warm"],["Cold","Cold"],["__now","Act now"]].map(([v,l])=>`<button class="chip p-${v}" data-filter="${v}" aria-pressed="${S.filter===v}">${l}</button>`).join("");
   const prodField=fieldsOf(S.mode).find(f=>f.k==="products"),v=visible();
   $("#cards").innerHTML=v.map(l=>{
     const c=PCOL[l.temperature]||"var(--muted)",d=due(l),wa=waLink(l);
@@ -541,7 +542,7 @@ function fieldHTML(f){
   const lab=`<label for="${id}">${esc(f.l)}</label>`;
   switch(f.type){
    case"textarea":return lab+`<div class="tawrap"><textarea class="f" id="${id}" data-k="${f.k}">${esc(v||"")}</textarea>${SR?`<button class="mic${micKey===f.k?" on":""}" data-mic="${f.k}" aria-label="Dictate notes" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>`:""}</div>`;
-   case"priority":return`<div class="pri">${["Hot","Warm","Cold"].map(t=>{const on=v===t,c=PCOL[t];return`<button data-pick="${f.k}|${t}" aria-pressed="${on}" style="background:${on?c:`color-mix(in srgb,${c} 12%,transparent)`};color:${on?"#fff":c}">${t}</button>`}).join("")}</div>`;
+   case"priority":return`<div class="prio">${["Hot","Warm","Cold"].map(t=>{const on=v===t,c=PCOL[t];return`<button data-pick="${f.k}|${t}" aria-pressed="${on}" style="background:${on?c:`color-mix(in srgb,${c} 12%,transparent)`};color:${on?"#fff":c}">${t}</button>`}).join("")}</div>`;
    case"multi":case"single":{let h="",g=null;const sel=f.type==="multi"?(v||[]):[v];
      const chip=o=>`<button class="chip" data-pick="${f.k}|${esc(o.k)}" aria-pressed="${sel.includes(o.k)}">${esc(o.l)}</button>`;
      if(f.options.some(o=>o.g)){f.options.forEach(o=>{if(o.g!==g){if(g!==null)h+="</div>";g=o.g;h+=`<div class="grp">${esc(g)}</div><div class="chips">`}h+=chip(o)});h+="</div>"}
@@ -605,6 +606,9 @@ function saveLead(next){
       el.addEventListener("input",()=>{el.classList.remove("err");const m=$("#f-name-err");if(m)m.remove()},{once:true})}
     return}
   if(!F.activityId){toast("Choose an activity first");return}
+  const mob=String(F.mobile||"").trim(),em=String(F.email||"").trim();
+  if(mob&&(digits(mob).length<8||digits(mob).length>15)){fieldError("mobile","Check the mobile number: it should have 8 to 15 digits");return}
+  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){fieldError("email","Check the email address");return}
   const dup=force?null:findDupe(F);
   if(dup){$("#dupe").innerHTML=`<div class="warn"><b>Possible duplicate.</b> ${esc(dup.name||"A lead")} (${esc(dup.mobile||dup.email)}) was already saved${dup.event?" at "+esc(dup.event):""}${dup.date?" on "+esc(pretty(dup.date)):""}${dup.attendedBy?" by "+esc(dup.attendedBy):""}. Tap Save again to keep both.</div>`;$("#sbody").scrollTop=0;force=true;return}
   const a=S.acts.find(x=>x.id===F.activityId),now=Date.now();
@@ -615,6 +619,13 @@ function saveLead(next){
   const n=leadsOf(lead.activityId).length;
   if(next){openLead(blankLead(lead.activityId));toast(`Saved ${lead.name||lead.mobile}. Ready for the next one (${n} so far)`)}
   else{closeLead(true);toast(`Saved ${lead.name||lead.mobile} · ${n} lead${n===1?"":"s"} in this activity`)}
+}
+function fieldError(k,msg){
+  if(F.quickView&&!QUICK[F.mode].includes(k)){F.quickView=false;renderForm()}
+  const el=$("#f-"+k);if(!el){toast(msg);return}
+  el.classList.add("err");const id="err-"+k;if(!$("#"+id))el.insertAdjacentHTML("afterend",`<div class="ferr" id="${id}">${esc(msg)}</div>`);
+  el.focus();el.scrollIntoView({block:"center"});
+  el.addEventListener("input",()=>{el.classList.remove("err");const m=$("#"+id);if(m)m.remove()},{once:true});
 }
 function hospitalSuggest(){
   const el=$("#f-hospital");if(!el)return;const q=el.value.trim().toLowerCase();if(q.length<2){$("#h-sugg").innerHTML="";return}
@@ -733,6 +744,7 @@ function exportExcel(){
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Leads");XLSX.utils.book_append_sheet(wb,ws2,"Summary");XLSX.utils.book_append_sheet(wb,ws3,"Activities");
   const a=curAct(),d=new Date();
   const name=`Healthium_${m==="trade"?"TradeFair":"Surgeon"}_Leads_${a?a.name.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,40)+"_":""}${ymd(d)}_${pad(d.getHours())}${pad(d.getMinutes())}.xlsx`;
+  if(window.top!==window){toast("Excel export works on the team link, not inside this preview");return}
   try{XLSX.writeFile(wb,name);toast(`Downloaded ${leads.length} leads`)}catch(e){toast("Export failed: "+e.message)}
 }
 const parseStamp=s=>{const m=String(s||"").match(/^(\d{4})-(\d\d)-(\d\d)(?: (\d\d):(\d\d))?/);return m?new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)).getTime():0};
