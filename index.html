@@ -103,6 +103,30 @@ main{padding:12px 14px calc(var(--nav) + 24px)}
 .acard b{display:block;font-size:15px}.acard small{display:block;color:var(--muted);font-size:12.5px}
 .acount{min-width:42px;text-align:center;font-weight:700;font-size:18px;line-height:1.1}.acount small{font-size:11px;font-weight:500}
 .editbtn{border:0;background:var(--tint);color:var(--navy);border-radius:12px;width:46px;height:46px;flex:none;display:grid;place-items:center}
+.dash h3{font-size:14px;margin:18px 4px 8px;color:var(--muted);font-weight:700}
+.dtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hours{display:flex;align-items:flex-end;gap:4px;height:120px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 10px 26px;position:relative}
+.hours div{flex:1;background:var(--orange);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.hours div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}
+.hours div b{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--ink)}
+.blist{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.brow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:13.5px;min-height:30px}
+.brow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brow i{display:block;height:10px;border-radius:6px;background:var(--navy)}
+.brow em{font-style:normal;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.pf{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 14px;margin-top:12px}
+.pf div{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.pf div:last-child{border-bottom:0}
+.pf dt{color:var(--muted);width:7.5em;flex:none;font-size:13px}.pf dd{margin:0;flex:1;overflow-wrap:anywhere}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.acts a,.acts button{border:1px solid var(--line);background:var(--panel);border-radius:14px;min-height:64px;display:grid;place-items:center;gap:2px;font-weight:600;font-size:12.5px;color:var(--navy);text-decoration:none}
+.acts .off{opacity:.4;pointer-events:none}
+.stpill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:20px;padding:2px 8px;background:color-mix(in srgb,var(--ok,#22a861) 15%,transparent);color:#1a8a4e}
+.voice{position:fixed;inset:0;z-index:35;background:linear-gradient(160deg,#1f3c88,#0b1638);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.vmic{width:110px;height:110px;border-radius:50%;background:var(--orange);display:grid;place-items:center;animation:pulse2 1.4s infinite}
+@keyframes pulse2{50%{box-shadow:0 0 0 22px rgba(238,125,43,.18)}}
+.vtext{max-width:420px;min-height:80px;font-size:17px;line-height:1.5;color:#e7ebf6}
+.vhint{font-size:13px;color:#b8c4e6;max-width:360px}
+.rvimg{width:100%;max-height:180px;object-fit:contain;border-radius:12px;background:var(--tint);margin-top:12px}
+details.raw{margin-top:10px;font-size:13px;color:var(--muted)}details.raw pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,monospace;background:var(--tint);padding:10px;border-radius:10px;color:var(--ink)}
 .bigbtn{width:100%;border:2px dashed var(--line);background:transparent;border-radius:16px;min-height:56px;font-weight:600;color:var(--navy);margin-top:6px}
 </style>
 <main>
@@ -119,6 +143,7 @@ main{padding:12px 14px calc(var(--nav) + 24px)}
     <div id="actlist"></div>
     <button class="bigbtn" data-act="new-activity">+ New activity</button>
   </section>
+  <section id="screen-dash" class="hide"><div class="dash" id="dash"></div></section>
 </main>
 
 <style>
@@ -134,7 +159,7 @@ main{padding:12px 14px calc(var(--nav) + 24px)}
   <button data-tab="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/></svg>Leads</button>
   <button data-tab="acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Activities</button>
   <button class="plus" data-act="new-lead" aria-label="New lead"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-  <button data-act="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Export</button>
+  <button data-tab="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dashboard</button>
   <button data-act="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</button>
 </nav>
 
@@ -197,6 +222,7 @@ textarea.f{min-height:100px;resize:vertical}
     <div class="qtoggle" id="qtoggle" role="group" aria-label="Form length"><button data-quickmode="1">Quick</button><button data-quickmode="0">Full form</button></div>
     <div class="capture" id="capture">
       <button data-act="scan-card" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1"/></svg>Scan card</button>
+      <button data-act="voice-capture" id="b-voice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speak</button>
       <button data-act="nfc" id="b-nfc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.3a6 6 0 0 1 0 7.4M9.5 6a10 10 0 0 1 0 12M13 4a14 14 0 0 1 0 16"/></svg>NFC card</button>
       <button data-act="qr" id="b-qr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2"/></svg>QR / badge</button>
       <button data-act="paste-open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>Paste</button>
@@ -220,8 +246,10 @@ textarea.f{min-height:100px;resize:vertical}
     <label for="a-name">Activity name *</label><input class="f" id="a-name" placeholder="e.g. Arab Health 2027">
     <label>Type</label><div class="chips" id="a-type"></div>
     <div class="grid2"><div><label for="a-start">Start</label><input class="f" type="date" id="a-start"></div><div><label for="a-end">End</label><input class="f" type="date" id="a-end"></div></div>
-    <div class="grid2"><div><label for="a-venue">Venue / booth</label><input class="f" id="a-venue"></div><div><label for="a-city">City</label><input class="f" id="a-city"></div></div>
-    <label for="a-region">Region / country</label><input class="f" id="a-region">
+    <div class="grid2"><div><label for="a-venue">Venue</label><input class="f" id="a-venue"></div><div><label for="a-city">City</label><input class="f" id="a-city"></div></div>
+    <div class="grid2"><div><label for="a-booth">Booth / stand no.</label><input class="f" id="a-booth"></div><div><label for="a-region">Region / country</label><input class="f" id="a-region"></div></div>
+    <label for="a-team">Team members at this activity</label><input class="f" id="a-team" placeholder="e.g. Syed, Anita, Rahul">
+    <div class="hint">Separate names with commas. They appear as one-tap choices for "Attended by".</div>
     <label for="a-notes">Notes</label><textarea class="f" id="a-notes" style="min-height:70px"></textarea>
   </div></div>
   <div class="sfoot"><button class="btn danger hide" id="b-delact" data-act="delete-activity">Delete</button><button class="btn pri" data-act="save-activity">Save activity</button></div>
@@ -249,6 +277,37 @@ textarea.f{min-height:100px;resize:vertical}
   </div>
   <div class="sfoot"><button class="btn pri" data-act="save-settings">Save settings</button></div>
 </section>
+
+<section class="sheet fixedcol hide" id="m-review" aria-label="Check details">
+  <div class="shead"><button class="x" data-act="review-cancel" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="rv-title">Check details<small id="rv-sub"></small></h2></div>
+  <div class="sbody">
+    <img class="rvimg hide" id="rv-img" alt="Photo of the visiting card">
+    <div class="sec-card">
+      <label for="rv-name">Name</label><input class="f" id="rv-name">
+      <label for="rv-org" id="rv-org-l">Company</label><input class="f" id="rv-org">
+      <label for="rv-title2" id="rv-title-l">Designation</label><input class="f" id="rv-title2">
+      <div class="grid2"><div><label for="rv-mobile">Mobile</label><input class="f" id="rv-mobile" inputmode="tel"></div><div><label for="rv-email">Email</label><input class="f" id="rv-email" type="email"></div></div>
+      <label for="rv-web">Website / LinkedIn</label><input class="f" id="rv-web" autocapitalize="off">
+      <div id="rv-extra"></div>
+      <details class="raw"><summary>Text the app read</summary><pre id="rv-raw"></pre></details>
+    </div>
+  </div>
+  <div class="sfoot"><button class="btn sec" id="rv-back" data-act="scan-back">Scan back side</button><button class="btn pri" data-act="review-use">Use these details</button></div>
+</section>
+
+<section class="sheet fixedcol hide" id="m-profile" aria-label="Lead profile">
+  <div class="shead"><button class="x" data-act="close-profile" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="pf-title">Lead<small id="pf-sub"></small></h2></div>
+  <div class="sbody" id="pf-body"></div>
+  <div class="sfoot"><button class="btn pri" data-act="profile-edit">Edit lead</button></div>
+</section>
+
+<div class="voice hide" id="voice">
+  <div class="vmic"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+  <b style="font-size:19px">Listening…</b>
+  <div class="vtext" id="v-text"></div>
+  <div class="vhint">Say the details naturally, for example: “This is Dr. Raj Kumar from Apollo Hospitals, mobile 98450 12345, interested in sutures and mesh, hot lead.”</div>
+  <div style="display:flex;gap:10px;width:min(360px,100%)"><button class="btn sec" data-act="voice-cancel" style="background:rgba(255,255,255,.12);color:#fff;border-color:transparent">Cancel</button><button class="btn pri" data-act="voice-done" style="background:#fff;color:#13285f">Done</button></div>
+</div>
 
 <div class="scrim hide" id="scrim"></div>
 <div class="dialog hide" id="m-confirm" role="dialog"><div style="padding:22px 18px 8px"><p id="c-msg" style="margin:0;font-size:16px"></p></div><div class="sfoot"><button class="btn sec" data-c="no">Cancel</button><button class="btn pri" data-c="yes" id="c-yes">OK</button></div></div>
@@ -291,7 +350,8 @@ const SCHEMAS={
     {k:"name",l:"Name",x:"Surgeon Name",type:"text"},
     {k:"hospital",l:"Hospital / institution",x:"Hospital / Institution",type:"hospital"},
     {k:"specialty",l:"Specialty",type:"text",quick:SPECS},
-    {k:"mobile",l:"Mobile",type:"tel",half:1},{k:"email",l:"Email",type:"email",half:1}]},
+    {k:"mobile",l:"Mobile",type:"tel",half:1},{k:"email",l:"Email",type:"email",half:1},
+    {k:"linkedin",l:"LinkedIn profile",x:"LinkedIn",type:"text"}]},
    {t:"Lead priority",dot:"hot",fields:[{k:"temperature",l:"Lead priority",x:"Lead Priority",type:"priority"}]},
    {t:"Products of interest",dot:"or",fields:[
     {k:"products",l:"Products",type:"multi",options:PRODUCTS},
@@ -312,7 +372,8 @@ const SCHEMAS={
     {k:"designation",l:"Designation",type:"text",half:1},
     {k:"visitorType",l:"Visitor type",x:"Visitor Type",type:"single",options:opts(["Distributor","Dealer","Hospital procurement","Doctor / surgeon","OEM / private label","Other"])},
     {k:"country",l:"Country",type:"text",half:1},{k:"city",l:"City",type:"text",half:1},
-    {k:"mobile",l:"Mobile / WhatsApp",x:"Mobile",type:"tel",half:1},{k:"email",l:"Email",type:"email",half:1}]},
+    {k:"mobile",l:"Mobile / WhatsApp",x:"Mobile",type:"tel",half:1},{k:"email",l:"Email",type:"email",half:1},
+    {k:"linkedin",l:"LinkedIn profile",x:"LinkedIn",type:"text"}]},
    {t:"Lead priority",dot:"hot",fields:[{k:"temperature",l:"Lead priority",x:"Lead Priority",type:"priority"}]},
    {t:"Products of interest",dot:"or",fields:[
     {k:"products",l:"Products",type:"multi",options:PRODUCTS},
@@ -329,6 +390,10 @@ const SCHEMAS={
 Object.values(SCHEMAS).forEach(s=>s.sections.push({t:"Visit details",fields:[
  {k:"date",l:"Date",type:"date",half:1},{k:"attendedBy",l:"Attended by",x:"Attended By",type:"text",half:1},{k:"region",l:"Region",type:"text"}]}));
 const fieldsOf=m=>SCHEMAS[m].sections.flatMap(s=>s.fields);
+// The activity type decides which form its leads use
+const TYPE_GROUPS=[["Surgeon engagement",["Conference","CME","Workshop","Hospital Visit"],"surgeon"],["Trade fair & distributors",["Trade fair","Exhibition","Distributor meet"],"trade"]];
+const modeOfType=(t,fallback)=>{for(const[,ts,m]of TYPE_GROUPS)if(ts.includes(t))return m;return fallback};
+const STATUSES=["New","Contacted","Quote sent","Won","Lost"];
 const ARRAY_KEYS=new Set(Object.keys(SCHEMAS).flatMap(m=>fieldsOf(m).filter(f=>f.type==="multi").map(f=>f.k)));
 const NUM_KEYS=new Set(["createdAt","updatedAt","serverTs","deleted","quick"]);
 const PCOL={Hot:"var(--hot)",Warm:"var(--warm)",Cold:"var(--cold)"};
@@ -468,7 +533,7 @@ function renderLeads(){
     const prods=(l.products||[]).map(k=>optLabel(prodField,k));
     const sub=sch.sub.map(k=>{const f=fieldsOf(S.mode).find(x=>x.k===k);return f&&f.type==="single"?optLabel(f,l[k]):l[k]}).filter(Boolean).join(" · ");
     return`<div class="card" data-lead="${esc(l.id)}" role="button" tabindex="0"><div class="crow"><span class="av" style="background:color-mix(in srgb,${c} 15%,transparent);color:${c}">${esc(initials(l.name||l.mobile))}</span>
-      <div style="flex:1"><div class="cname">${esc(l.name||"(no name)")}${l.temperature?`<span class="pill" style="background:color-mix(in srgb,${c} 14%,transparent);color:${c}">${esc(l.temperature)}</span>`:""}${l.quick===1?`<span class="pill or">Incomplete</span>`:""}</div>
+      <div style="flex:1"><div class="cname">${esc(l.name||"(no name)")}${l.temperature?`<span class="pill" style="background:color-mix(in srgb,${c} 14%,transparent);color:${c}">${esc(l.temperature)}</span>`:""}${l.quick===1?`<span class="pill or">Incomplete</span>`:""}${l.status&&l.status!=="New"?`<span class="stpill">${esc(l.status)}</span>`:""}</div>
       <div class="csub">${esc(sub)}</div><div class="csub">${esc([l.mobile,l.attendedBy&&("by "+l.attendedBy)].filter(Boolean).join("  ·  "))}</div></div>
       ${wa?`<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener" data-stop="1" aria-label="WhatsApp">${WA_ICON}</a>`:""}</div>
       ${prods.length||d?`<div class="cfoot">${prods.slice(0,3).map(p=>`<span class="pill or">${esc(p)}</span>`).join("")}${prods.length>3?`<span class="pill">+${prods.length-3}</span>`:""}<span class="sp"></span>${d?`<span class="due" style="color:${timingLabel(l)==="Immediate"?"var(--orange)":"var(--muted)"}">Due ${esc(pretty(d))}</span>`:""}</div>`:""}</div>`}).join("");
@@ -480,7 +545,7 @@ function renderActs(){
   const acts=sortActs(actsOf(S.mode)),sel=S.sel[S.mode]||"all";
   const card=a=>{const n=leadsOf(a.id),hot=n.filter(l=>l.temperature==="Hot").length;
     return`<div class="acard" data-pickact="${esc(a.id)}" role="button" tabindex="0" aria-current="${a.id===sel}"><div class="acount">${n.length}<small style="display:block;color:var(--muted)">leads</small></div>
-      <div style="flex:1"><b>${esc(a.name)}</b><small>${esc([a.type,actDates(a)].filter(Boolean).join(" · "))}</small><small>${esc([a.venue,a.city].filter(Boolean).join(", "))}${hot?` · <span style="color:var(--hot);font-weight:600">${hot} hot</span>`:""}</small></div>
+      <div style="flex:1"><b>${esc(a.name)}</b><small>${esc([a.type,actDates(a)].filter(Boolean).join(" · "))}</small><small>${esc([a.booth&&("Booth "+a.booth),a.venue,a.city].filter(Boolean).join(", "))}${hot?` · <span style="color:var(--hot);font-weight:600">${hot} hot</span>`:""}</small></div>
       <button class="editbtn" data-editact="${esc(a.id)}" aria-label="Edit ${esc(a.name)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>`};
   let h=`<div class="acard" data-pickact="all" role="button" tabindex="0" aria-current="${sel==="all"}"><div class="acount">${leadsOf("all").length}<small style="display:block;color:var(--muted)">leads</small></div><div style="flex:1"><b>All ${esc(SCHEMAS[S.mode].list)}</b><small>Every activity</small></div></div>`;
   [["live","Happening now"],["up","Upcoming"],["past","Past"]].forEach(([k,t])=>{const g=acts.filter(a=>actStatus(a)===k);if(g.length)h+=`<div class="glabel ${k==="live"?"live":""}">${t}</div>`+g.map(card).join("")});
@@ -491,9 +556,9 @@ function render(){
   ensureSel();
   $$("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===S.mode)));
   $$(".nav [data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===S.tab)));
-  $("#screen-leads").classList.toggle("hide",S.tab!=="leads");$("#screen-acts").classList.toggle("hide",S.tab!=="acts");
-  $("#screen-title").textContent=S.tab==="acts"?(S.mode==="trade"?"Trade fairs":"Activities"):(S.mode==="trade"?"Trade fair leads":"Surgeon leads");
-  if(S.tab==="leads")renderLeads();else renderActs();showSync();
+  $("#screen-leads").classList.toggle("hide",S.tab!=="leads");$("#screen-acts").classList.toggle("hide",S.tab!=="acts");$("#screen-dash").classList.toggle("hide",S.tab!=="dash");
+  $("#screen-title").textContent=S.tab==="acts"?(S.mode==="trade"?"Trade fairs":"Activities"):S.tab==="dash"?"Dashboard":(S.mode==="trade"?"Trade fair leads":"Surgeon leads");
+  if(S.tab==="leads")renderLeads();else if(S.tab==="acts")renderActs();else renderDash();showSync();
 }
 
 // ---------------------------------------------------------------------- contact parsing (vCard, MECARD, WhatsApp text)
@@ -520,7 +585,10 @@ function parseVCard(t){const P={};let inCard=false;
     adr:P.ADR?splitStruct(P.ADR[0].val):[]})}
 function parseMeCard(t){const f={};t.slice(t.indexOf(":")+1).split(/(?<!\\);/).forEach(p=>{const i=p.indexOf(":");if(i>0)(f[p.slice(0,i).toUpperCase()]=f[p.slice(0,i).toUpperCase()]||[]).push(p.slice(i+1).replace(/\\(.)/g,"$1").trim())});
   const n=(f.N||[""])[0];return C({name:n.includes(",")?n.split(",").map(s=>s.trim()).reverse().filter(Boolean).join(" "):n,org:(f.ORG||[""])[0],title:(f.TITLE||[""])[0],phones:(f.TEL||[]).map(cleanPhone),emails:f.EMAIL||[],urls:f.URL||[]})}
-function urlContact(u){const m=u.match(/https?:\/\/(?:wa\.me|api\.whatsapp\.com\/send\?phone=)\/?\+?(\d{7,15})/i);return C(m?{phones:["+"+m[1]],urls:[u]}:{urls:[u]})}
+function urlContact(u){
+  const li=u.match(/linkedin\.com\/in\/([^\/?#]+)/i);
+  if(li){const nm=decodeURIComponent(li[1]).replace(/-[0-9a-f]{6,}$/i,"").split("-").filter(w=>w&&!/^\d+$/.test(w)).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ");return C({name:nm,urls:[u]})}
+  const m=u.match(/https?:\/\/(?:wa\.me|api\.whatsapp\.com\/send\?phone=)\/?\+?(\d{7,15})/i);return C(m?{phones:["+"+m[1]],urls:[u]}:{urls:[u]})}
 function freeText(t){const urls=(t.match(/https?:\/\/\S+/gi)||[]).map(u=>u.replace(/[.,)]+$/,""));let rest=t;urls.forEach(u=>rest=rest.replace(u," "));
   const emails=[...new Set(rest.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)||[])];emails.forEach(e=>rest=rest.replace(e," "));
   const phones=[...new Set((rest.match(/(?<![\w])\+?\d[\d\s\-().]{6,18}\d(?![\w])/g)||[]).map(cleanPhone).filter(p=>{const n=digits(p).length;return n>=7&&n<=15}))];
@@ -535,7 +603,7 @@ function parseAny(raw){const t=String(raw||"").replace(/^\uFEFF/,"").trim();
 // ---------------------------------------------------------------------- lead form (built from SCHEMAS)
 let F=null,orig="",force=false,curSection="";
 function blankLead(actId){const a=S.acts.find(x=>x.id===actId);
-  return{id:"",mode:S.mode,activityId:actId,event:a?a.name:"",date:a&&actStatus(a)!=="live"&&a.startDate?a.startDate:today(),attendedBy:S.set.name,region:(a&&a.region)||S.set.region,source:"Web",temperature:"",products:[],followUps:[]}}
+  return{id:"",mode:S.mode,activityId:actId,event:a?a.name:"",date:a&&actStatus(a)!=="live"&&a.startDate?a.startDate:today(),attendedBy:S.set.name,region:(a&&a.region)||S.set.region,source:"Manual",temperature:"",products:[],followUps:[]}}
 const shown=f=>!f.showIf||(F[f.showIf[0]]||[]).includes(f.showIf[1]);
 function fieldHTML(f){
   const v=F[f.k];const id="f-"+f.k;
@@ -551,7 +619,7 @@ function fieldHTML(f){
    case"hospital":return lab+`<input class="f" id="${id}" data-k="${f.k}" value="${esc(v||"")}" autocomplete="off"><div id="h-sugg"></div><div class="hint"><span id="h-addr">${esc(F.hospitalAddress||"")}</span> <a id="h-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((v||"hospital")+" "+(F.region||""))}">Find on Google Maps ↗</a></div>`;
    default:{const t={tel:"tel",email:"email",date:"date"}[f.type]||"text";
      return lab+`<input class="f" id="${id}" data-k="${f.k}" type="${t}" value="${esc(v||"")}"${f.type==="tel"?' inputmode="tel"':""} autocomplete="off">`+
-       (f.quick?`<div class="quick${v?" hide":""}" data-quick="${f.k}">${f.quick.map(q=>`<button data-qv="${f.k}|${esc(q)}">${esc(q)}</button>`).join("")}</div>`:"")}
+       ((f.k==="attendedBy"?teamOf(F.activityId):f.quick||[]).length?`<div class="quick${v&&f.k!=="attendedBy"?" hide":""}" data-quick="${f.k}">${(f.k==="attendedBy"?teamOf(F.activityId):f.quick).map(q=>`<button data-qv="${f.k}|${esc(q)}">${esc(q)}</button>`).join("")}</div>`:"")}
   }
 }
 function renderForm(){
@@ -577,7 +645,7 @@ function openLead(l){
   $("#s-title").firstChild.textContent=F.id?(F.name||"Edit lead"):(F.mode==="trade"?"New trade fair lead":"New surgeon lead");
   $("#s-sub").textContent=a?a.name:"";
   $("#b-del").classList.toggle("hide",!F.id);$("#b-next").classList.toggle("hide",!!F.id);
-  $("#b-nfc").classList.toggle("hide",!("NDEFReader" in window));$("#b-qr").classList.toggle("hide",!("BarcodeDetector" in window&&navigator.mediaDevices));
+  $("#b-nfc").classList.toggle("hide",!("NDEFReader" in window));$("#b-voice").classList.toggle("hide",!SR);$("#b-qr").classList.toggle("hide",!("BarcodeDetector" in window&&navigator.mediaDevices));
   $("#pastebox").classList.add("hide");$("#dupe").innerHTML="";renderForm();
   $("#sheet").classList.remove("hide");$("#sbody").scrollTop=0;document.body.style.overflow="hidden";LS.set("hl2.draft",F);
 }
@@ -592,9 +660,12 @@ function fillContact(c,src){
   F.name=c.name||F.name||"";F.mobile=c.phones[0]||F.mobile||"";F.email=c.emails[0]||F.email||"";
   if(c.org&&!F[sch.org])F[sch.org]=c.org;if(c.title&&!F[sch.orgTitle])F[sch.orgTitle]=c.title;
   if(F.mode==="trade"&&c.adr&&c.adr.length){if(!F.city&&c.adr[3])F.city=c.adr[3];if(!F.country&&c.adr[6])F.country=c.adr[6]}
-  if(!F.cardLink&&c.urls[0])F.cardLink=c.urls[0];
+  (c.urls||[]).forEach(u=>{if(/linkedin\.com/i.test(u)){if(!F.linkedin)F.linkedin=u}else if(!F.cardLink)F.cardLink=u});
+  if(c.products&&c.products.length)F.products=[...new Set([...(F.products||[]),...c.products])];
+  if(c.temperature&&!F.temperature)F.temperature=c.temperature;
+  if(c.requirement)F.requirement=[F.requirement,c.requirement].filter(Boolean).join("\n");
   if(!c.name&&!c.phones.length&&!c.emails.length&&c.note)F.requirement=[F.requirement,c.note].filter(Boolean).join("\n");
-  if(!F.source||F.source==="Web")F.source=src;
+  if(!F.source||F.source==="Web"||F.source==="Manual")F.source=src;
   renderForm();toast("Filled: "+(c.name||c.phones[0]||c.emails[0]||"details added"));
 }
 function findDupe(l){const d=digits(l.mobile).slice(-9),e=String(l.email||"").trim().toLowerCase();if(d.length<7&&!e)return null;
@@ -627,6 +698,7 @@ function fieldError(k,msg){
   el.focus();el.scrollIntoView({block:"center"});
   el.addEventListener("input",()=>{el.classList.remove("err");const m=$("#"+id);if(m)m.remove()},{once:true});
 }
+function teamOf(actId){const a=S.acts.find(x=>x.id===actId);return a&&a.team?a.team.split(",").map(x=>x.trim()).filter(Boolean):[]}
 function hospitalSuggest(){
   const el=$("#f-hospital");if(!el)return;const q=el.value.trim().toLowerCase();if(q.length<2){$("#h-sugg").innerHTML="";return}
   const seen=new Set(),out=[];for(const l of S.leads){const h=(l.hospital||"").trim();if(!live(l)||!h||seen.has(h.toLowerCase())||!h.toLowerCase().includes(q))continue;seen.add(h.toLowerCase());out.push(l)}
@@ -668,20 +740,25 @@ const modal=id=>{$(id).classList.remove("hide");document.body.style.overflow="hi
 const closeModals=()=>{["#m-act","#m-set"].forEach(id=>$(id).classList.add("hide"));if(!F)document.body.style.overflow="";A=null};
 function openActivity(a){
   const sch=SCHEMAS[S.mode];
-  A=Object.assign({id:"",mode:S.mode,name:"",type:sch.actTypes[0],venue:"",city:"",startDate:today(),endDate:today(),region:S.set.region,notes:""},a||{});
+  A=Object.assign({id:"",mode:S.mode,name:"",type:sch.actTypes[0],venue:"",booth:"",team:S.set.name||"",city:"",startDate:today(),endDate:today(),region:S.set.region,notes:""},a||{});
   $("#a-title").textContent=(A.id?"Edit ":"New ")+(S.mode==="trade"?"trade fair":"activity");
-  [["#a-name","name"],["#a-start","startDate"],["#a-end","endDate"],["#a-venue","venue"],["#a-city","city"],["#a-region","region"],["#a-notes","notes"]].forEach(([s,k])=>$(s).value=A[k]||"");
-  $("#a-type").innerHTML=sch.actTypes.map(t=>`<button class="chip" data-atype="${esc(t)}" aria-pressed="${t===A.type}">${esc(t)}</button>`).join("");
+  [["#a-name","name"],["#a-start","startDate"],["#a-end","endDate"],["#a-venue","venue"],["#a-booth","booth"],["#a-team","team"],["#a-city","city"],["#a-region","region"],["#a-notes","notes"]].forEach(([s,k])=>$(s).value=A[k]||"");
+  const locked=A.id&&S.leads.some(l=>live(l)&&l.activityId===A.id);
+  $("#a-type").innerHTML=TYPE_GROUPS.filter(([, ,m])=>!locked||m===A.mode).map(([g,ts])=>`<div class="grp" style="color:var(--muted);width:100%;margin:6px 0 2px">${esc(g)}</div>`+ts.map(t=>`<button class="chip" data-atype="${esc(t)}" aria-pressed="${t===A.type}">${esc(t)}</button>`).join("")).join("")+
+    `<button class="chip" data-atype="Other" aria-pressed="${A.type==="Other"}" style="margin-top:6px">Other</button>`+
+    `<div class="hint" style="width:100%">The type decides the lead form: surgeon form for conferences and visits, trade fair form for exhibitions.${locked?" It can't switch forms because this activity already has leads.":""}</div>`;
   $("#b-delact").classList.toggle("hide",!A.id);modal("#m-act");
 }
 function saveActivity(){
-  [["#a-name","name"],["#a-start","startDate"],["#a-end","endDate"],["#a-venue","venue"],["#a-city","city"],["#a-region","region"],["#a-notes","notes"]].forEach(([s,k])=>A[k]=$(s).value.trim());
+  [["#a-name","name"],["#a-start","startDate"],["#a-end","endDate"],["#a-venue","venue"],["#a-booth","booth"],["#a-team","team"],["#a-city","city"],["#a-region","region"],["#a-notes","notes"]].forEach(([s,k])=>A[k]=$(s).value.trim());
   if(!A.name){toast("Give the activity a name");return}
   if(A.endDate&&A.startDate&&A.endDate<A.startDate){toast("End date is before the start date");return}
-  const isNew=!A.id,a=Object.assign({},A,{id:A.id||uid("a"),createdAt:A.createdAt||Date.now()});
+  const isNew=!A.id,a=Object.assign({},A,{id:A.id||uid("a"),createdAt:A.createdAt||Date.now(),mode:modeOfType(A.type,A.mode||S.mode)});
+  const switched=a.mode!==S.mode;if(switched){S.mode=a.mode;LS.set("hl2.mode",S.mode)}
   put("acts",a);
   if(!isNew)S.leads.filter(l=>l.activityId===a.id&&l.event!==a.name).forEach(l=>put("leads",Object.assign({},l,{event:a.name})));
-  S.sel[S.mode]=a.id;LS.set("hl2.sel",S.sel);S.tab="leads";closeModals();render();toast(isNew?"Activity created":"Activity updated");
+  S.sel[S.mode]=a.id;LS.set("hl2.sel",S.sel);S.tab="leads";closeModals();render();
+  toast((isNew?"Activity created":"Activity updated")+(switched?` · switched to ${SCHEMAS[S.mode].label}`:""));
 }
 let cfn=null;
 function confirmBox(msg,yes,fn){$("#c-msg").textContent=msg;$("#c-yes").textContent=yes;cfn=fn;$("#m-confirm").classList.remove("hide");$("#scrim").classList.remove("hide")}
@@ -723,7 +800,7 @@ function excelColumns(m){
     else body.push([f.x||f.l,f.type==="textarea"?40:20,l=>l[f.k]||""]);
     if(f.k==="hospital")body.push(["Hospital Address",30,l=>l.hospitalAddress||""]);
   });
-  const tail=[["Follow-up Due",13,l=>due(l)],["Capture Source",15,l=>l.source||""],["Card / Profile Link",26,l=>l.cardLink||""],["Last Updated",17,l=>stamp(l.updatedAt)]];
+  const tail=[["Follow-up Status",14,l=>l.status||"New"],["Follow-up Due",13,l=>due(l)],["Capture Source",15,l=>l.source||""],["Card / Profile Link",26,l=>l.cardLink||""],["Last Updated",17,l=>stamp(l.updatedAt)]];
   const flags=fieldsOf(m).filter(f=>f.type==="multi").flatMap(f=>f.options.map(o=>[o.x||o.l,Math.max(10,(o.x||o.l).length+2),l=>(l[f.k]||[]).includes(o.k)?"Yes":""]));
   return[...meta,...body,...tail,...flags];
 }
@@ -793,7 +870,7 @@ async function prepImage(file){
   const x=c.getContext("2d");x.filter="grayscale(1) contrast(1.35)";x.drawImage(img,0,0,c.width,c.height);return c;
 }
 const busy=(t,p)=>{$("#busy").classList.toggle("hide",t===null);if(t!==null){$("#busy-t").textContent=t;$("#busy-bar").style.width=(p||0)+"%"}};
-async function scanCard(file){
+async function scanCard(file,back){
   busy("Opening card reader…",5);
   try{
     await loadTess();busy("Reading card…",15);
@@ -801,9 +878,9 @@ async function scanCard(file){
     const {data}=await Tesseract.recognize(canvas,"eng",{logger:m=>{if(m.status==="recognizing text")busy("Reading card…",15+Math.round(m.progress*85))}});
     const text=(data&&data.text||"").trim();
     if(text.length<8){toast("Couldn't read the card. Try again in good light, holding the phone flat above it.");return}
-    fillContact(parseCard(text),"Visiting card");
-    $("#f-paste").value=text;$("#pastebox").classList.remove("hide");
-    toast("Card read. Check the details, and copy anything missed from the card text.");
+    let c=parseCard(text);
+    if(back&&RV){c=mergeC(RV.c,c);openReview(c,RV.src,RV.raw+"\n\n— Back side —\n"+text,RV.img,false)}
+    else openReview(c,"Visiting card",text,URL.createObjectURL(file),true);
   }catch(e){toast(e.message||"Card reading failed")}
   finally{busy(null)}
 }
@@ -820,6 +897,128 @@ function parseCard(t){
   if(name&&name===name.toUpperCase())name=name.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase());
   const web=(t.match(/\b(?:https?:\/\/)?(?:www\.)[^\s,;]+/i)||[])[0];
   return C({name,org:company,title,phones:base.phones,emails:base.emails,urls:base.urls.length?base.urls:(web?[web]:[])});
+}
+
+// ---------------------------------------------------------------------- review step for scanned or spoken details
+let RV=null,scanningBack=false;
+function openReview(c,src,raw,img,canBack){
+  RV={c,src,raw,img};const sch=SCHEMAS[F.mode];
+  $("#rv-sub").textContent=src==="Voice"?"From what you said":"From the card";
+  $("#rv-org-l").textContent=F.mode==="trade"?"Company":"Hospital / institution";$("#rv-title-l").textContent=F.mode==="trade"?"Designation":"Specialty / title";
+  $("#rv-name").value=c.name||"";$("#rv-org").value=c.org||"";$("#rv-title2").value=c.title||"";$("#rv-mobile").value=c.phones[0]||"";$("#rv-email").value=c.emails[0]||"";$("#rv-web").value=(c.urls||[])[0]||"";
+  const pf=fieldsOf(F.mode).find(x=>x.k==="products");
+  $("#rv-extra").innerHTML=(c.products&&c.products.length?`<label>Products heard</label><div class="chips">${c.products.map(k=>`<span class="pill or">${esc(optLabel(pf,k))}</span>`).join("")}</div>`:"")+(c.temperature?`<label>Priority heard</label><span class="pill" style="color:${PCOL[c.temperature]}">${esc(c.temperature)}</span>`:"");
+  $("#rv-raw").textContent=raw||"";
+  const im=$("#rv-img");im.classList.toggle("hide",!img);if(img)im.src=img;
+  $("#rv-back").classList.toggle("hide",!canBack);
+  $("#m-review").classList.remove("hide");
+}
+function useReview(){
+  if(!RV)return;const c=Object.assign({},RV.c,{name:$("#rv-name").value.trim(),org:$("#rv-org").value.trim(),title:$("#rv-title2").value.trim(),
+    phones:[$("#rv-mobile").value.trim(),...RV.c.phones.slice(1)].filter(Boolean),emails:[$("#rv-email").value.trim()].filter(Boolean),urls:[$("#rv-web").value.trim(),...(RV.c.urls||[]).slice(1)].filter(Boolean)});
+  const src=RV.src;$("#m-review").classList.add("hide");RV=null;
+  if(F&&F.quickView&&(c.products&&c.products.length||c.requirement)){F.quickView=false}
+  fillContact(c,src);
+}
+
+// ---------------------------------------------------------------------- speak the lead: dictate details, the app sorts them into fields
+let vrec=null,vText="",vInterim="";
+function startVoiceCapture(){
+  if(!SR){toast("Voice capture isn't available in this browser. Try Chrome on Android or Safari on iPhone.");return}
+  stopMic();vText="";vInterim="";$("#v-text").textContent="";$("#voice").classList.remove("hide");
+  try{vrec=new SR();vrec.lang="en-IN";vrec.continuous=true;vrec.interimResults=true;
+    vrec.onresult=e=>{vInterim="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)vText+=(vText?" ":"")+r[0].transcript.trim();else vInterim+=r[0].transcript}
+      $("#v-text").textContent=(vText+" "+vInterim).trim()};
+    vrec.onerror=e=>{if(e.error==="not-allowed"){toast("Allow the microphone for this site");stopVoice(false)}};
+    vrec.onend=()=>{if(vrec){try{vrec.start()}catch{}}};vrec.start();
+  }catch(e){stopVoice(false);toast("Voice capture couldn't start")}
+}
+function stopVoice(use){
+  const r=vrec;vrec=null;if(r){try{r.stop()}catch{}}$("#voice").classList.add("hide");
+  const text=(vText+" "+vInterim).trim();
+  if(use){if(text.length<4){toast("Didn't catch anything. Try again a little closer to the phone.");return}openReview(parseSpoken(text),"Voice",text,null,false)}
+}
+const NUMW={zero:"0",oh:"0",o:"0",one:"1",two:"2",to:"2",three:"3",four:"4",for:"4",five:"5",six:"6",seven:"7",eight:"8",nine:"9"};
+function spokenDigits(t){
+  return t.replace(/\b(double|triple)\s+(zero|oh|one|two|three|four|five|six|seven|eight|nine|\d)\b/gi,(m,k,d)=>{const n=NUMW[d.toLowerCase()]||d;return n.repeat(k.toLowerCase()==="double"?2:3)})
+    .replace(/\b(zero|oh|one|two|three|four|five|six|seven|eight|nine)\b(?=(?:[\s,-]+(?:zero|oh|one|two|three|four|five|six|seven|eight|nine|\d))+)/gi,m=>NUMW[m.toLowerCase()])
+    .replace(/\b(zero|oh|one|two|three|four|five|six|seven|eight|nine)\b(?<=\d[\s,-]+\w+)/gi,m=>NUMW[m.toLowerCase()])
+    .replace(/(\d)[\s,-]+(?=\d)/g,"$1");
+}
+function parseSpoken(raw){
+  let t=spokenDigits(raw);
+  t=t.replace(/\s+(?:at the rate(?: of)?|at)\s+(?=[a-z0-9-]+\s*(?:dot|\.)\s*[a-z]{2,})/gi,"@").replace(/\s*\bdot\b\s*/gi,".");
+  const emails=(t.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)||[]).map(e=>e.toLowerCase());
+  const phones=[...new Set((t.match(/\+?\d{8,15}/g)||[]))].map(cleanPhone);
+  const nm=t.match(/\b(?:this is|my name is|name is|i am|i'm|met with|met|speaking with|spoke to|spoke with)\s+((?:dr\.?|doctor|mr\.?|ms\.?|mrs\.?|prof\.?)\s+)?([A-Za-z]+(?:\s+[A-Z][a-z]+){0,2})/i);
+  let name=nm?((nm[1]?(/^doctor$/i.test(nm[1].trim())?"Dr. ":nm[1].replace(/\.?\s*$/,". ")):"")+nm[2]).replace(/\b[a-z]/g,c=>c.toUpperCase()).replace(/^(Dr|Mr|Ms|Mrs|Prof)\. \./,"$1."):"";
+  name=name.replace(/\s+(From|At|With|Of|Mobile|Phone|Number)$/,"");
+  name=name.replace(/(\s+(Consultant|Senior|Chief|Head|Purchase|Procurement|Sales|General|Managing|Director|Manager|Surgeon|Doctor|Owner|Ceo|Founder|Professor|Hod|Dealer|Distributor))+$/,"").trim();
+  const om=t.match(/\b(?:from|at|with|works at|working at|of)\s+((?:the\s+)?[A-Z][\w&.'-]*(?:\s+(?:[A-Z][\w&.'-]*|and|&|of))*)/);
+  const org=om?om[1].replace(/\s+(and|&|of)$/,"").trim():"";
+  const tm=t.match(/\b(purchase manager|procurement (?:manager|head)|managing director|director|ceo|owner|founder|general manager|sales manager|head of [a-z ]+|consultant [a-z ]*surgeon|[a-z]+ surgeon|surgeon|distributor|dealer)\b/i);
+  const low=t.toLowerCase();
+  const products=PRODUCTS.filter(p=>!/other/i.test(p.l)&&low.includes(p.l.toLowerCase().replace(/s$/,""))).map(p=>p.k);
+  const temperature=/\bhot\b/.test(low)?"Hot":/\bwarm\b/.test(low)?"Warm":/\bcold\b/.test(low)?"Cold":"";
+  return Object.assign(C({name,org,title:tm?tm[1].replace(/\b[a-z]/g,c=>c.toUpperCase()):"",phones,emails}),{products,temperature,requirement:"Said at the booth: "+raw.trim()});
+}
+
+// ---------------------------------------------------------------------- lead profile with one-tap actions and follow-up status
+let P=null;
+function openProfile(l){
+  P=l.id;const sch=SCHEMAS[l.mode||"surgeon"],fs=fieldsOf(l.mode||"surgeon"),c=PCOL[l.temperature]||"var(--muted)";
+  $("#pf-title").firstChild.textContent=l.name||l.mobile||"Lead";
+  const a=S.acts.find(x=>x.id===l.activityId);$("#pf-sub").textContent=a?a.name:"";
+  const wa=waLink(l),tel=digits(l.mobile).length>=7?"tel:"+String(l.mobile).replace(/[^\d+]/g,""):"";
+  const mail=l.email?`mailto:${encodeURIComponent(l.email)}?subject=${encodeURIComponent("Healthium – following up"+(a?" from "+a.name:""))}`:"";
+  const show=(k)=>{const f=fs.find(x=>x.k===k);if(!f||!l[k]||(Array.isArray(l[k])&&!l[k].length))return"";
+    const v=f.type==="multi"?l[k].map(o=>optLabel(f,o)).join(", "):f.type==="single"?optLabel(f,l[k]):l[k];
+    const val=k==="linkedin"&&/^https:\/\//.test(l[k])?`<a href="${esc(l[k])}" target="_blank" rel="noopener">${esc(l[k])}</a>`:esc(v);
+    return`<div><dt>${esc(f.l)}</dt><dd>${val}</dd></div>`};
+  const keys=fs.map(f=>f.k).filter(k=>!["name","temperature","date","attendedBy","region"].includes(k));
+  const d=due(l),stt=l.status||"New";
+  $("#pf-body").innerHTML=`
+    <div class="crow" style="margin-top:14px"><span class="av" style="width:56px;height:56px;font-size:18px;background:color-mix(in srgb,${c} 15%,transparent);color:${c}">${esc(initials(l.name||l.mobile))}</span>
+      <div style="flex:1"><div class="cname" style="font-size:18px">${esc(l.name||"(no name)")}${l.temperature?`<span class="pill" style="background:color-mix(in srgb,${c} 14%,transparent);color:${c}">${esc(l.temperature)}</span>`:""}</div>
+      <div class="csub">${esc(sch.sub.map(k=>{const f=fs.find(x=>x.k===k);return f&&f.type==="single"?optLabel(f,l[k]):l[k]}).filter(Boolean).join(" · "))}</div></div></div>
+    <div class="acts">
+      <a href="${esc(tel||"#")}" class="${tel?"":"off"}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
+      <a href="${esc(wa||"#")}" target="_blank" rel="noopener" class="${wa?"":"off"}" style="color:#1a9e4b">${WA_ICON}WhatsApp</a>
+      <a href="${esc(mail||"#")}" class="${mail?"":"off"}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+      <button data-act="profile-edit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</button>
+    </div>
+    <div class="sec-card"><h3><i class="or"></i>Follow-up status</h3><div class="chips">${STATUSES.map(x=>`<button class="chip" data-status="${x}" aria-pressed="${x===stt}">${x}</button>`).join("")}</div>
+      <div class="hint">${d?`Follow-up due ${esc(pretty(d))}${d<=today()&&!["Won","Lost"].includes(stt)?" · <b style='color:var(--orange)'>due now</b>":""}`:"No follow-up timing set"}${l.statusAt?` · updated ${esc(stamp(l.statusAt))}`:""}</div></div>
+    <dl class="pf">${keys.map(show).join("")}
+      <div><dt>Captured</dt><dd>${esc([l.date&&pretty(l.date),l.attendedBy&&("by "+l.attendedBy),l.source&&("via "+l.source)].filter(Boolean).join(" · "))}</dd></div>
+      ${l.region?`<div><dt>Region</dt><dd>${esc(l.region)}</dd></div>`:""}</dl>`;
+  $("#m-profile").classList.remove("hide");document.body.style.overflow="hidden";
+}
+function closeProfile(){P=null;$("#m-profile").classList.add("hide");if(!F)document.body.style.overflow=""}
+
+// ---------------------------------------------------------------------- dashboard
+function barList(rows,color){const max=Math.max(1,...rows.map(r=>r[1]));
+  return rows.length?`<div class="blist">${rows.map(([l,n])=>`<div class="brow"><span>${esc(l)}</span><i style="width:${Math.max(3,Math.round(n/max*100))}%;${color?`background:${color}`:""}"></i><em>${n}</em></div>`).join("")}</div>`:`<div class="blist"><div class="brow" style="color:var(--muted)">Nothing yet</div></div>`}
+const countBy=(list,fn)=>{const m=new Map();list.forEach(l=>{const k=fn(l);if(k)m.set(k,(m.get(k)||0)+1)});return[...m.entries()].sort((a,b)=>b[1]-a[1])};
+function renderDash(){
+  const sel=S.sel[S.mode]||"all",all=leadsOf(sel),t=today(),a=curAct(),pf=fieldsOf(S.mode).find(x=>x.k==="products");
+  const todays=all.filter(l=>l.date===t),dueNow=all.filter(l=>{const d=due(l);return d&&d<=t&&!["Won","Lost"].includes(l.status||"New")});
+  const hrs=todays.map(l=>new Date(l.createdAt).getHours()),h0=Math.min(8,...hrs),h1=Math.max(20,...hrs);const hours=[];for(let h=h0;h<=h1;h++)hours.push([h,todays.filter(l=>new Date(l.createdAt).getHours()===h&&ymd(new Date(l.createdAt))===t).length]);
+  const hmax=Math.max(1,...hours.map(x=>x[1]));
+  $("#dash").innerHTML=`
+    <button class="actchip" data-tab="acts"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span style="flex:1"><b>${esc(a?a.name:`All ${SCHEMAS[S.mode].list}`)}</b><small>${esc(a?[actDates(a),a.booth&&"Booth "+a.booth].filter(Boolean).join(" · "):"Every activity")}</small></span><span class="chev">Change ›</span></button>
+    <div class="dtiles">
+      <div class="tile"><b>${todays.length}</b><small>Today</small></div><div class="tile"><b>${all.length}</b><small>Total</small></div><div class="tile hot"><b>${all.filter(l=>l.temperature==="Hot").length}</b><small>Hot</small></div>
+      <div class="tile now"><b>${dueNow.length}</b><small>Follow-ups due</small></div><div class="tile"><b>${all.filter(l=>l.status==="Won").length}</b><small>Won</small></div><div class="tile"><b>${all.filter(l=>l.quick===1).length}</b><small>Incomplete</small></div>
+    </div>
+    <h3>Today by hour</h3><div class="hours">${hours.map(([h,n])=>`<div style="height:${Math.round(n/hmax*100)}%">${n?`<b>${n}</b>`:""}<span>${h%12||12}${h<12?"a":"p"}</span></div>`).join("")}</div>
+    <h3>By team member (total)</h3>${barList(countBy(all,l=>l.attendedBy||"Not set"))}
+    <h3>Priority</h3>${barList(["Hot","Warm","Cold"].map(x=>[x,all.filter(l=>l.temperature===x).length]).filter(r=>r[1]),null)}
+    <h3>Top products</h3>${barList(pf.options.map(o=>[o.l,all.filter(l=>(l.products||[]).includes(o.k)).length]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]).slice(0,6),"var(--orange)")}
+    <h3>Capture method</h3>${barList(countBy(all,l=>l.source||"Manual"))}
+    <h3>Follow-up status</h3>${barList(STATUSES.map(x=>[x,all.filter(l=>(l.status||"New")===x).length]).filter(r=>r[1]),"#1a8a4e")}
+    ${dueNow.length?`<h3>Follow-ups due now</h3><div class="cards">${dueNow.slice(0,8).map(l=>`<div class="card" data-lead="${esc(l.id)}" role="button" tabindex="0"><div class="crow"><span class="av" style="background:var(--peach);color:var(--orange)">${esc(initials(l.name||l.mobile))}</span><div style="flex:1"><div class="cname">${esc(l.name||l.mobile)}</div><div class="csub">Due ${esc(pretty(due(l)))} · ${esc(l.status||"New")}</div></div></div></div>`).join("")}</div>`:""}
+    <button class="btn pri wide" data-act="export" style="margin-top:18px;width:100%">Export to Excel</button>`;
 }
 
 // ---------------------------------------------------------------------- voice notes (speech to text)
@@ -845,7 +1044,8 @@ document.addEventListener("click",e=>{
   const tb=t.closest("[data-tab]");if(tb){S.tab=tb.dataset.tab;render();window.scrollTo({top:0});return}
   const ea=t.closest("[data-editact]");if(ea){openActivity(S.acts.find(a=>a.id===ea.dataset.editact));return}
   const pa=t.closest("[data-pickact]");if(pa){S.sel[S.mode]=pa.dataset.pickact;LS.set("hl2.sel",S.sel);S.tab="leads";S.filter="";render();window.scrollTo({top:0});return}
-  const card=t.closest("[data-lead]");if(card){const l=S.leads.find(x=>x.id===card.dataset.lead);if(l)openLead(l);return}
+  const card=t.closest("[data-lead]");if(card){const l=S.leads.find(x=>x.id===card.dataset.lead);if(l)openProfile(l);return}
+  const st=t.closest("[data-status]");if(st&&P){const l=S.leads.find(x=>x.id===P);if(l){put("leads",Object.assign({},l,{status:st.dataset.status,statusAt:Date.now()}));openProfile(S.leads.find(x=>x.id===P));toast("Marked "+st.dataset.status)}return}
   const fl=t.closest("[data-filter]");if(fl){S.filter=S.filter===fl.dataset.filter?"":fl.dataset.filter;renderLeads();return}
   if(F){
     const pk=t.closest("[data-pick]");if(pk){readForm();const[k,v]=pk.dataset.pick.split("|");const f=fieldsOf(F.mode).find(x=>x.k===k);
@@ -855,7 +1055,7 @@ document.addEventListener("click",e=>{
   }
   const qm=t.closest("[data-quickmode]");if(qm&&F){readForm();F.quickView=qm.dataset.quickmode==="1";if(!F.id)LS.set("hl2.quick",F.quickView);renderForm();return}
   const mic=t.closest("[data-mic]");if(mic&&F){toggleMic(mic.dataset.mic);return}
-  const at=t.closest("[data-atype]");if(at&&A){A.type=at.dataset.atype;$$("[data-atype]").forEach(b=>b.setAttribute("aria-pressed",String(b===at)));return}
+  const at=t.closest("[data-atype]");if(at&&A){A.type=at.dataset.atype;if(at.dataset.atype!=="Other")A.mode=modeOfType(A.type,A.mode);$$("[data-atype]").forEach(b=>b.setAttribute("aria-pressed",String(b===at)));return}
   const b=t.closest("[data-act]");if(!b)return;
   switch(b.dataset.act){
    case"new-activity":openActivity();break;
@@ -872,7 +1072,15 @@ document.addEventListener("click",e=>{
    case"pick-vcf":case"import":$("#file").click();break;
    case"nfc":startNfc();break;
    case"qr":startQr();break;
-   case"scan-card":$("#cardfile").click();break;
+   case"scan-card":scanningBack=false;$("#cardfile").click();break;
+   case"scan-back":scanningBack=true;$("#cardfile").click();break;
+   case"review-use":useReview();break;
+   case"review-cancel":$("#m-review").classList.add("hide");RV=null;break;
+   case"voice-capture":startVoiceCapture();break;
+   case"voice-done":stopVoice(true);break;
+   case"voice-cancel":stopVoice(false);break;
+   case"close-profile":closeProfile();break;
+   case"profile-edit":{const l=S.leads.find(x=>x.id===P);closeProfile();if(l)openLead(l);break}
    case"close-scan":stopQr();break;
    case"export":exportExcel();break;
    case"settings":openSettings();break;
@@ -881,22 +1089,24 @@ document.addEventListener("click",e=>{
   }
 });
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){if(!$("#scan").classList.contains("hide"))stopQr();else if(!$("#m-confirm").classList.contains("hide"))$('#m-confirm [data-c="no"]').click();else if(!$("#m-act").classList.contains("hide")||!$("#m-set").classList.contains("hide"))closeModals();else if(F)closeLead(false)}
+  if(e.key==="Escape"){if(!$("#voice").classList.contains("hide"))stopVoice(false);else if(!$("#m-review").classList.contains("hide")){$("#m-review").classList.add("hide");RV=null}else if(!$("#m-profile").classList.contains("hide"))closeProfile();else if(!$("#scan").classList.contains("hide"))stopQr();else if(!$("#m-confirm").classList.contains("hide"))$('#m-confirm [data-c="no"]').click();else if(!$("#m-act").classList.contains("hide")||!$("#m-set").classList.contains("hide"))closeModals();else if(F)closeLead(false)}
   if(e.key==="Enter"&&e.target.matches(".card,.acard"))e.target.click()});
 $("#q").addEventListener("input",e=>{S.q=e.target.value;renderLeads()});
 $("#fields").addEventListener("input",e=>{if(!F)return;readForm();LS.set("hl2.draft",F);
   if(e.target.id==="f-hospital"){F.hospitalAddress="";const h=$("#h-addr");if(h)h.textContent="";hospitalSuggest()}
-  const qk=e.target.dataset&&e.target.dataset.k&&$(`[data-quick="${e.target.dataset.k}"]`);if(qk)qk.classList.toggle("hide",!!e.target.value)});
+  const qk=e.target.dataset&&e.target.dataset.k!=="attendedBy"&&$(`[data-quick="${e.target.dataset.k}"]`);if(qk)qk.classList.toggle("hide",!!e.target.value)});
 $("#fields").addEventListener("change",e=>{if(F&&(e.target.id==="f-date"||e.target.id==="f-activity")){readForm();const a=S.acts.find(x=>x.id===F.activityId);$("#s-sub").textContent=a?a.name:"";renderForm()}});
 $("#a-start").addEventListener("change",e=>{const end=$("#a-end");if(!end.value||end.value<e.target.value)end.value=e.target.value});
-$("#cardfile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f&&F)scanCard(f)});
+$("#cardfile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f&&F)scanCard(f,scanningBack);scanningBack=false});
 $("#file").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{await importFile(f)}catch(err){toast("Couldn't read that file: "+err.message)}});
 document.addEventListener("paste",e=>{if(!F||e.target.closest("input,textarea"))return;const t=e.clipboardData&&e.clipboardData.getData("text");if(t){e.preventDefault();fillContact(parseAny(t),"Pasted text")}});
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;render()});
 window.addEventListener("appinstalled",()=>{installEvt=null;toast("Installed. Open Healthium Leads from your home screen.");render()});
 
 // ---------------------------------------------------------------------- start
-loadLocal();render();
+loadLocal();
+(function autoMode(){const liveIn=m=>actsOf(m).some(a=>actStatus(a)==="live");const other=S.mode==="trade"?"surgeon":"trade";if(!liveIn(S.mode)&&liveIn(other)){S.mode=other;LS.set("hl2.mode",S.mode)}})();
+render();
 const draft=LS.get("hl2.draft",null);
 if(draft&&draft.activityId&&S.acts.some(a=>a.id===draft.activityId)){S.mode=draft.mode||"surgeon";render();openLead(draft);orig="";toast("Restored your unsaved lead")}
 flush().then(pull);
