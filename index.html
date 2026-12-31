@@ -3,38 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#13285f">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="HL Leads">
 <title>Healthium Leads</title>
-<meta name="claude:search" content="A phone app for a medical devices sales team to capture leads at conferences and trade fairs. A switch at the top changes between a surgeon form and a trade fair visitor form, a bottom tab bar moves between leads, activities, export and settings, and the list syncs between phones. It looks like a native navy and orange CRM app with cards and full-screen forms.">
+<meta name="claude:search" content="A phone app for a medical devices sales team to capture leads at conferences and trade fairs. A home screen shows lead counts and capture options (scan, manual entry, voice), with tabs for leads, events and profile around a raised blue capture button. It looks like a clean white app with blue gradient accents, coloured icon tiles and Hot, Warm and Cold tags.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a native-feeling field app for a busy booth: big thumbs-first targets, few words.
-   IDEA: the paper enquiry pad as a phone app: two pads (Surgeons / Trade fair) on one clipboard.
-   PICTURE: the live lead list, cards coloured by priority, under a navy app bar.
-   COLOUR/TYPE: Healthium navy, white or deep-navy surface, orange as the single accent; Plus Jakarta Sans.
-   LAYOUT: one 480px phone column everywhere: app bar, content, bottom tab bar with a raised + button; full-screen panels slide up. */
+/* VOICE: bright, friendly booth tool: white cards, blue accents, big thumbs-first targets.
+   IDEA: an event lead pad: home shows the event and today's tally, capture is one tap away.
+   PICTURE: the home tally strip and the "Capture a Lead" list, with the raised blue capture button.
+   COLOUR/TYPE: white and soft grey surfaces, blue gradient accent, tinted icon tiles; Lexend.
+   LAYOUT: one 480px phone column: header with event, screens, bottom bar (Home, My Leads, Capture, Events, My Profile). */
 :root{color-scheme:light dark;
---bg:light-dark(#f4f6fb,#0c1222);--panel:light-dark(#fff,#141c31);--ink:light-dark(#18213a,#e7ebf6);--muted:light-dark(#66708a,#9aa4bf);
---line:light-dark(#e3e8f1,#253052);--navy:light-dark(#1f3c88,#8aa6f2);--orange:#ee7d2b;--outside:light-dark(#d9dfea,#05080f);
---tint:light-dark(#e8effb,#1b2747);--peach:light-dark(#fdeee2,#3a2616);--peach-ink:light-dark(#8a4310,#f5b483);
---hot:#e5484d;--warm:#e8961f;--cold:#3e7bd8;--nav:calc(66px + env(safe-area-inset-bottom))}
+--bg:light-dark(#f6f8fc,#0b1220);--panel:light-dark(#fff,#131c2e);--ink:light-dark(#111827,#e8edf7);--muted:light-dark(#6b7280,#9aa6bd);
+--line:light-dark(#e6eaf1,#243149);--blue:light-dark(#1e6fe8,#5b9bff);--grad:linear-gradient(135deg,#1ab3e6,#1e63e9);
+--tint:light-dark(#eaf2ff,#16264a);--purple:#7c5cff;--ptint:light-dark(#f1ecff,#251f45);--pink:#e5487a;--pktint:light-dark(#fdeef3,#3a1d2a);--green:#16a34a;--gtint:light-dark(#e9f8ef,#13301f);
+--hot:#e53935;--hottint:light-dark(#fdecec,#3a1b1b);--warm:#e07b0a;--warmtint:light-dark(#fff2e2,#3a2a14);--cold:#2f7be8;--coldtint:light-dark(#e8f1ff,#16264a);
+--nav:calc(70px + env(safe-area-inset-bottom));--outside:light-dark(#dde3ee,#05080f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--outside);overscroll-behavior-y:contain}
-body{color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+body{color:var(--ink);font:15px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .hide{display:none!important}
-.shell{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative;box-shadow:0 0 40px rgba(10,20,50,.12)}
+.shell{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative;box-shadow:0 0 40px rgba(10,20,50,.1)}
 .fixedcol{position:fixed;left:0;right:0;max-width:480px;margin:0 auto}
 </style>
 </head>
@@ -42,248 +43,296 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <div class="shell">
 
 <style>
-.appbar{background:linear-gradient(135deg,#1f3c88,#13285f);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;position:sticky;top:0;z-index:5}
-.arow{display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}
-.atitle{flex:1}.atitle b{display:block;font-size:17px;letter-spacing:-.2px;line-height:1.2}
-.sync{font-size:12px;color:#c3cdea;display:flex;align-items:center;gap:6px;white-space:nowrap}
-.sync span{overflow:hidden;text-overflow:ellipsis}
-.sync i{width:8px;height:8px;border-radius:50%;background:#8a93a8;flex:none}.sync.ok i{background:#3ccf7f}.sync.wait i{background:var(--orange)}.sync.err i{background:var(--hot)}
-.modes{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.12);border-radius:14px;padding:4px;margin-top:12px}
-.modes button{border:0;background:transparent;color:#dfe5f7;border-radius:11px;min-height:44px;font-weight:600}
-.modes button[aria-pressed=true]{background:#fff;color:#13285f;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hdr{background:var(--panel);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hrow{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;flex:none}
+.brand .lg{width:40px;height:40px;border-radius:10px;background:var(--tint);display:grid;place-items:center}
+.brand b{display:block;color:var(--blue);font-weight:700;font-size:15px;line-height:1.05}
+.ev{flex:1;text-align:right;border:0;background:transparent;padding:4px 0;min-height:44px}
+.ev b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev small{display:flex;align-items:center;justify-content:flex-end;gap:4px;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden}
+.ev small svg{flex:none;color:var(--blue)}
+.syncline{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-top:6px}
+.syncline i{width:7px;height:7px;border-radius:50%;background:#9aa3b2;flex:none}.syncline.ok i{background:#22c55e}.syncline.wait i{background:#f59e0b}.syncline.err i{background:var(--hot)}
+.syncline span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.modes{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:2px;flex:none}
+.modes button{border:0;background:transparent;border-radius:8px;padding:0 10px;min-height:30px;font-size:12px;font-weight:600;color:var(--muted)}
+.modes button[aria-pressed=true]{background:var(--panel);color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 </style>
-<header class="appbar">
-  <div class="arow">
-    <span class="logo"><svg viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><circle cx="46" cy="54" r="30" fill="none" stroke="#1f3c88" stroke-width="6"/><g fill="#1f3c88"><rect x="43" y="16" width="6" height="14"/><rect x="43" y="78" width="6" height="14"/><rect x="8" y="51" width="14" height="6"/><rect x="70" y="51" width="14" height="6"/></g><g fill="#ee7d2b"><circle cx="46" cy="44" r="8.5"/><path d="M33 72v-3a11 11 0 0 1 11-11h4a11 11 0 0 1 11 11v3a3 3 0 0 1-3 3H36a3 3 0 0 1-3-3z"/><path d="M77 4h10v11h11v10H87v11H77V25H66V15h11z"/></g></svg></span>
-    <div class="atitle"><b id="screen-title">Leads</b><div class="sync" id="sync"><i></i><span>Starting…</span></div></div>
+<header class="hdr">
+  <div class="hrow">
+    <div class="brand"><span class="lg"><svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true"><circle cx="46" cy="54" r="30" fill="none" stroke="#1f3c88" stroke-width="6"/><g fill="#1f3c88"><rect x="43" y="16" width="6" height="14"/><rect x="43" y="78" width="6" height="14"/><rect x="8" y="51" width="14" height="6"/><rect x="70" y="51" width="14" height="6"/></g><g fill="#ee7d2b"><circle cx="46" cy="44" r="8.5"/><path d="M33 72v-3a11 11 0 0 1 11-11h4a11 11 0 0 1 11 11v3a3 3 0 0 1-3 3H36a3 3 0 0 1-3-3z"/><path d="M77 4h10v11h11v10H87v11H77V25H66V15h11z"/></g></svg></span><b>Healthium<br>Leads</b></div>
+    <button class="ev" data-tab="acts" id="hdr-ev"></button>
   </div>
-  <div class="modes" role="group" aria-label="Lead type"><button data-mode="surgeon">Surgeons</button><button data-mode="trade">Trade fair</button></div>
+  <div class="syncline" id="sync"><i></i><span>Starting…</span><div class="modes" role="group" aria-label="Lead type"><button data-mode="surgeon">Surgeons</button><button data-mode="trade">Trade fair</button></div></div>
 </header>
 
 <style>
-main{padding:12px 14px calc(var(--nav) + 24px)}
-.banner{background:var(--peach);color:var(--peach-ink);border-radius:14px;padding:11px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;font-size:14px}
-.banner span{flex:1}.banner.blue{background:var(--tint);color:var(--navy)}
-.sbtn{border:0;border-radius:10px;padding:0 14px;min-height:44px;font-weight:600;background:var(--panel);color:inherit;white-space:nowrap}
-.actchip{display:flex;align-items:center;gap:12px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left;margin-bottom:12px}
-.actchip .ic{width:40px;height:40px;border-radius:12px;background:var(--peach);color:var(--orange);display:grid;place-items:center;flex:none}
-.actchip b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.actchip small{color:var(--muted);font-size:12.5px}
-.actchip .chev{color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:left}
-.tile b{display:block;font-size:22px;line-height:1.15;font-weight:700}.tile small{color:var(--muted);font-size:11.5px;white-space:nowrap}
-.tile.hot b{color:var(--hot)}.tile.now b{color:var(--orange)}
-.search{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:10px 14px;font-size:16px;min-height:46px}
-.fchips{display:flex;gap:6px;overflow-x:auto;margin:10px 0 12px;scrollbar-width:none}.fchips::-webkit-scrollbar{display:none}
-.chip{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:8px 14px;min-height:44px;font-weight:500;white-space:nowrap;flex:none}
-.chip[aria-pressed=true]{background:var(--peach);border-color:var(--orange);color:var(--peach-ink)}
-.chip.p-Hot[aria-pressed=true]{background:color-mix(in srgb,var(--hot) 14%,transparent);border-color:var(--hot);color:var(--hot)}
-.chip.p-Warm[aria-pressed=true]{background:color-mix(in srgb,var(--warm) 14%,transparent);border-color:var(--warm);color:var(--warm)}
-.chip.p-Cold[aria-pressed=true]{background:color-mix(in srgb,var(--cold) 14%,transparent);border-color:var(--cold);color:var(--cold)}
-.cards{display:grid;gap:10px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;width:100%}
-.card,.acard,.actchip,.tile,.chip,.btn,.capture button,.quick button{transition:background-color .12s,border-color .12s,opacity .12s}
-.card:active,.acard:active,.actchip:active,button.tile:active,.capture button:active{background:var(--tint)}
-.btn:active,.chip:active,.quick button:active,.sbtn:active,.editbtn:active{opacity:.7}
-.nav button:active svg{opacity:.6}.nav .plus:active span{background:#d96c1f}
-.crow{display:flex;gap:12px;align-items:center}
-.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
-.cname{font-weight:600;font-size:16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.csub{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:20px;padding:2px 8px;background:var(--tint);color:var(--navy);white-space:nowrap}
-.pill.or{background:var(--peach);color:var(--peach-ink)}
-.cfoot{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:10px}.cfoot .sp{flex:1}
-.due{font-size:12px;font-weight:600;white-space:nowrap}
-.wa{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,#25d366 16%,transparent);color:#1a9e4b;flex:none}
-.empty{padding:44px 20px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
-.glabel{font-size:12px;font-weight:700;color:var(--muted);margin:18px 4px 8px}.glabel.live{color:var(--orange)}
-.acard{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:100%;text-align:left;margin-bottom:8px}
-.acard[aria-current=true]{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange) inset}
-.acard b{display:block;font-size:15px}.acard small{display:block;color:var(--muted);font-size:12.5px}
-.acount{min-width:42px;text-align:center;font-weight:700;font-size:18px;line-height:1.1}.acount small{font-size:11px;font-weight:500}
-.editbtn{border:0;background:var(--tint);color:var(--navy);border-radius:12px;width:46px;height:46px;flex:none;display:grid;place-items:center}
-.dash h3{font-size:14px;margin:18px 4px 8px;color:var(--muted);font-weight:700}
-.dtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.hours{display:flex;align-items:flex-end;gap:4px;height:120px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 10px 26px;position:relative}
-.hours div{flex:1;background:var(--orange);border-radius:4px 4px 0 0;min-height:2px;position:relative}
-.hours div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}
-.hours div b{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--ink)}
-.blist{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+main{padding:0 16px calc(var(--nav) + 28px)}
+.notice{display:flex;gap:10px;align-items:center;background:var(--warmtint);color:light-dark(#8a4a06,#f5c48a);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:13.5px}
+.notice span{flex:1}.notice.blue{background:var(--tint);color:var(--blue)}
+.notice button{border:0;border-radius:9px;background:var(--panel);font-weight:600;padding:0 12px;min-height:38px;color:inherit;white-space:nowrap}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-top:14px;overflow:hidden}
+.tally button{border:0;background:transparent;padding:14px 6px;text-align:center;border-left:1px solid var(--line)}.tally button:first-child{border-left:0}
+.tally b{display:block;font-size:26px;font-weight:700;line-height:1.1}.tally small{color:var(--muted);font-size:12.5px;display:inline-flex;align-items:center;gap:3px}
+.tally .h b{color:var(--hot)}
+h2.sh{font-size:17px;font-weight:600;margin:22px 0 2px}.shsub{color:var(--muted);font-size:13px;margin:0 0 10px}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;transition:background-color .12s}
+.row:active{background:var(--bg)}
+.tile{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.t-blue{background:var(--tint);color:var(--blue)}.t-purple{background:var(--ptint);color:var(--purple)}.t-pink{background:var(--pktint);color:var(--pink)}.t-green{background:var(--gtint);color:var(--green)}
+.row b{display:block;color:var(--blue);font-weight:600;font-size:15px}.row small{display:block;color:var(--muted);font-size:12.5px}
+.row .chev{margin-left:auto;color:var(--muted)}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prog div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center}
+.prog b{display:block;font-size:24px;color:var(--blue);font-weight:700}.prog small{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.blist{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .brow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:13.5px;min-height:30px}
-.brow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brow i{display:block;height:10px;border-radius:6px;background:var(--navy)}
-.brow em{font-style:normal;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
-.pf{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 14px;margin-top:12px}
-.pf div{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.pf div:last-child{border-bottom:0}
-.pf dt{color:var(--muted);width:7.5em;flex:none;font-size:13px}.pf dd{margin:0;flex:1;overflow-wrap:anywhere}
-.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.acts a,.acts button{border:1px solid var(--line);background:var(--panel);border-radius:14px;min-height:64px;display:grid;place-items:center;gap:2px;font-weight:600;font-size:12.5px;color:var(--navy);text-decoration:none}
-.acts .off{opacity:.4;pointer-events:none}
-.stpill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:20px;padding:2px 8px;background:color-mix(in srgb,var(--ok,#22a861) 15%,transparent);color:#1a8a4e}
-.voice{position:fixed;inset:0;z-index:35;background:linear-gradient(160deg,#1f3c88,#0b1638);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
-.vmic{width:110px;height:110px;border-radius:50%;background:var(--orange);display:grid;place-items:center;animation:pulse2 1.4s infinite}
-@keyframes pulse2{50%{box-shadow:0 0 0 22px rgba(238,125,43,.18)}}
-.vtext{max-width:420px;min-height:80px;font-size:17px;line-height:1.5;color:#e7ebf6}
-.vhint{font-size:13px;color:#b8c4e6;max-width:360px}
-.rvimg{width:100%;max-height:180px;object-fit:contain;border-radius:12px;background:var(--tint);margin-top:12px}
-details.raw{margin-top:10px;font-size:13px;color:var(--muted)}details.raw pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,monospace;background:var(--tint);padding:10px;border-radius:10px;color:var(--ink)}
-.bigbtn{width:100%;border:2px dashed var(--line);background:transparent;border-radius:16px;min-height:56px;font-weight:600;color:var(--navy);margin-top:6px}
+.brow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brow i{display:block;height:9px;border-radius:6px;background:var(--blue)}
+.brow em{font-style:normal;text-align:right;color:var(--muted)}
+.hours{display:flex;align-items:flex-end;gap:4px;height:120px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 10px 26px}
+.hours div{flex:1;background:var(--grad);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.hours div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9.5px;color:var(--muted)}
+.hours div b{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px}
 </style>
 <main>
-  <section id="screen-leads">
-    <div id="banners"></div>
-    <button class="actchip" data-tab="acts" id="actchip"></button>
-    <section class="stats" id="stats"></section>
-    <input class="search" id="q" type="search" placeholder="Search name, company, mobile, notes…" aria-label="Search leads">
-    <div class="fchips" id="fchips"></div>
-    <div class="cards" id="cards"></div>
-    <div id="empty"></div>
-  </section>
-  <section id="screen-acts" class="hide">
-    <div id="actlist"></div>
-    <button class="bigbtn" data-act="new-activity">+ New activity</button>
-  </section>
-  <section id="screen-dash" class="hide"><div class="dash" id="dash"></div></section>
+<section id="screen-home">
+  <div id="banners"></div>
+  <div class="tally" id="tally"></div>
+  <h2 class="sh">Capture a Lead</h2><p class="shsub">Choose how you'd like to collect contact info.</p>
+  <button class="row" data-act="open-scanner"><span class="tile t-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg></span><span><b>Scan</b><small>QR, LinkedIn, NFC or business card</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="row" data-act="new-lead"><span class="tile t-purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span><b>Manual Entry</b><small>Type contact details</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="row" data-act="open-voice"><span class="tile t-pink"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>Voice to Entry</b><small>Record a conversation to capture lead details</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="row" data-act="open-paste"><span class="tile t-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg></span><span><b>Paste or Share</b><small>WhatsApp contact, vCard or copied text</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+  <h2 class="sh">Today's Progress</h2><p class="shsub" id="prog-sub"></p>
+  <div class="prog" id="prog"></div>
+  <div id="insights"></div>
+</section>
+
+<style>
+.ttl{display:flex;align-items:flex-end;gap:10px;margin:16px 0 12px}.ttl h1{font-size:22px;margin:0;font-weight:700;flex:1}.ttl small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.srow{display:flex;gap:8px;margin-bottom:12px}
+.search{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:0 14px 0 40px;font-size:16px;min-height:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%239aa3b2' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:13px center}
+.fbtn{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;flex:none;color:var(--muted)}
+.fbtn[aria-pressed=true]{color:var(--blue);border-color:var(--blue);background:var(--tint)}
+.fchips{display:flex;gap:6px;overflow-x:auto;margin:-2px 0 12px;scrollbar-width:none}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:0 13px;min-height:40px;font-weight:500;white-space:nowrap;flex:none}
+.chip[aria-pressed=true]{background:var(--tint);border-color:var(--blue);color:var(--blue)}
+.lcard{display:flex;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.lcard .l{flex:1;min-width:0}.lcard b{display:block;font-weight:600;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard small{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard .r{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:8px;flex:none}
+.lcard .r time{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.temp{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.temp.Hot{background:var(--hottint);color:var(--hot)}.temp.Warm{background:var(--warmtint);color:var(--warm)}.temp.Cold{background:var(--coldtint);color:var(--cold)}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:20px;padding:2px 8px;background:var(--bg);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.tag.st{background:var(--gtint);color:var(--green);border-color:transparent}.tag.inc{background:var(--warmtint);color:var(--warm);border-color:transparent}
+.empty{padding:44px 20px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.ecard{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 0;margin-bottom:12px}
+.ecard[aria-current=true]{border:2px solid var(--blue);padding:15px 15px 0}
+.ecard .top{display:flex;gap:8px;align-items:flex-start}.ecard .top b{flex:1;font-size:16.5px;font-weight:600}
+.badge{font-size:11.5px;font-weight:600;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.b-cur{background:var(--gtint);color:var(--green)}.b-sel{background:var(--ptint);color:var(--purple)}.b-up{background:var(--tint);color:var(--blue)}.b-past{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.ecard .meta{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;margin-top:6px}.ecard .meta svg{flex:none}
+.ecard .nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin:14px -16px 0;text-align:center}
+.ecard[aria-current=true] .nums{margin:14px -15px 0}
+.ecard .nums div{padding:10px 4px;border-left:1px solid var(--line)}.ecard .nums div:first-child{border-left:0}
+.ecard .nums b{display:block;color:var(--blue);font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ecard .nums small{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.4px}
+.eedit{border:0;background:var(--bg);color:var(--muted);border-radius:9px;width:36px;height:30px;display:grid;place-items:center;flex:none}
+.gbtn{border:0;background:var(--grad);color:#fff;font-weight:600;border-radius:12px;padding:0 16px;min-height:44px;white-space:nowrap}
+</style>
+<section id="screen-leads" class="hide">
+  <div class="ttl"><h1>My Leads<small id="leads-sub"></small></h1></div>
+  <div class="srow"><input class="search" id="q" type="search" placeholder="Search leads" aria-label="Search leads"><button class="fbtn" id="fbtn" aria-pressed="false" aria-label="Filter leads"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button></div>
+  <div class="fchips hide" id="fchips"></div>
+  <div id="cards"></div><div id="empty"></div>
+</section>
+
+<section id="screen-acts" class="hide">
+  <div class="ttl"><h1>Events<small id="acts-sub"></small></h1><button class="gbtn" data-act="new-activity">+ New</button></div>
+  <div class="srow"><input class="search" id="aq" type="search" placeholder="Search events" aria-label="Search events"></div>
+  <div id="actlist"></div>
+</section>
 </main>
 
 <style>
-.nav{bottom:0;z-index:8;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);align-items:center}
-.nav button{border:0;background:transparent;color:var(--muted);display:grid;place-items:center;gap:2px;font-size:11px;font-weight:600;height:100%}
-.nav button svg{width:24px;height:24px}
-.nav button[aria-current=true]{color:var(--navy)}
-.nav .plus{position:relative}
-.nav .plus span{width:58px;height:58px;border-radius:20px;background:var(--orange);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(238,125,43,.45);transform:translateY(-14px)}
-.nav .plus svg{width:28px;height:28px}
+.nav{bottom:0;z-index:8;height:var(--nav);padding:6px 8px env(safe-area-inset-bottom);background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);align-items:center}
+.nav button{border:0;background:transparent;color:var(--muted);display:grid;place-items:center;gap:2px;font-size:11px;font-weight:500;height:56px;border-radius:12px;margin:0 2px}
+.nav button svg{width:22px;height:22px}
+.nav button[aria-current=true]{color:var(--blue);background:var(--tint)}
+.nav .cap{position:relative;color:var(--blue);background:transparent!important}
+.nav .cap span{width:56px;height:56px;border-radius:16px;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(30,111,232,.4);transform:translateY(-16px);margin-bottom:-14px}
+.nav .cap svg{width:26px;height:26px}
 </style>
 <nav class="nav fixedcol" aria-label="Main">
-  <button data-tab="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/></svg>Leads</button>
-  <button data-tab="acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Activities</button>
-  <button class="plus" data-act="new-lead" aria-label="New lead"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-  <button data-tab="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dashboard</button>
-  <button data-act="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</button>
+  <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Home</button>
+  <button data-tab="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>My Leads</button>
+  <button class="cap" data-act="open-scanner" aria-label="Capture a lead"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg></span>Capture</button>
+  <button data-tab="acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Events</button>
+  <button data-act="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</button>
 </nav>
 
 <style>
 .sheet{top:0;bottom:0;z-index:21;background:var(--bg);display:flex;flex-direction:column;animation:up .22s ease-out}
-@keyframes up{from{transform:translateY(28px);opacity:0}}
-.shead{background:linear-gradient(135deg,#1f3c88,#13285f);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 12px;display:flex;align-items:center;gap:10px}
-.shead h2{margin:0;font-size:18px;flex:1;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shead small{display:block;color:#c3cdea;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis}
-.x{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;flex:none;display:grid;place-items:center}
-.sbody{flex:1;overflow:auto;padding:2px 14px 24px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.sfoot{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel)}
-.btn{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:0 16px;min-height:50px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
-.btn.pri{background:var(--navy);border-color:var(--navy);color:light-dark(#fff,#0c1222);flex:1}
-.btn.sec{flex:1}.btn.danger{color:var(--hot)}.btn.wide{width:100%}
-.sec-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
-.sec-card h3{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:8px}
-.sec-card h3 i{width:8px;height:8px;border-radius:50%;background:var(--navy)}.sec-card h3 i.or{background:var(--orange)}.sec-card h3 i.hot{background:var(--hot)}
-label{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin:10px 0 4px}
-.f{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:11px 12px;font-size:16px;min-height:48px}
-textarea.f{min-height:100px;resize:vertical}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.shead{background:var(--panel);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.shead h2{margin:0;font-size:19px;flex:1;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shead small{display:block;color:var(--muted);font-size:12.5px;font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.x{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);flex:none;display:grid;place-items:center}
+.ibtn{width:42px;height:42px;border-radius:12px;border:0;flex:none;display:grid;place-items:center}
+.ib-blue{background:var(--tint);color:var(--blue)}.ib-red{background:var(--hottint);color:var(--hot)}
+.sbody{flex:1;overflow:auto;padding:2px 16px 24px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.sfoot{display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel)}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:0 16px;min-height:50px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:inherit}
+.btn.pri{background:var(--grad);border:0;color:#fff;flex:1}.btn.sec{flex:1}.btn.danger{color:var(--hot)}.btn.wide{width:100%}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.sec-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.sec-card h3{margin:0 0 8px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.sec-card h3 i{display:none}
+label{display:block;font-size:13px;color:var(--ink);font-weight:500;margin:12px 0 6px}
+.f{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:16px;min-height:50px}
+.f:focus{border-color:var(--blue);background:var(--panel)}
+textarea.f{min-height:110px;resize:vertical}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.grp{font-size:13px;color:var(--orange);font-weight:600;margin:10px 0 6px}
-.prio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.prio button{border:0;border-radius:12px;min-height:48px;font-weight:700}
-.quick{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px;scrollbar-width:none}
-.quick button{border:0;background:var(--tint);color:var(--navy);border-radius:22px;padding:0 14px;min-height:40px;font-size:13px;font-weight:500;white-space:nowrap;flex:none}
-.capture{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin-top:12px}
-.capture button.main{border-color:var(--orange);background:var(--peach);color:var(--peach-ink)}.capture button.main svg{color:var(--orange)}
-.qtoggle{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:13px;padding:4px;margin-top:12px}
-.qtoggle button{border:0;background:transparent;border-radius:10px;min-height:44px;font-weight:600;color:var(--muted)}
-.qtoggle button[aria-pressed=true]{background:var(--panel);color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.tawrap{position:relative}.tawrap textarea{padding-right:60px}
-.mic{position:absolute;right:8px;bottom:8px;width:46px;height:46px;border-radius:50%;border:0;background:var(--tint);color:var(--navy);display:grid;place-items:center}
-.mic.on{background:var(--hot);color:#fff;animation:pulse 1.2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--hot) 25%,transparent)}}
-.busy{position:fixed;inset:0;z-index:36;background:rgba(8,14,30,.6);display:grid;place-items:center}
-.busy div{background:var(--panel);border-radius:18px;padding:22px 26px;text-align:center;min-width:240px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
-.busy b{display:block;font-size:16px;margin-bottom:10px}.bar{height:8px;border-radius:6px;background:var(--tint);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .2s}
-.blinks{display:grid;gap:0 10px;grid-template-columns:minmax(0,1fr)}
-.capture button{border:1px solid var(--line);background:var(--panel);border-radius:14px;min-height:64px;font-weight:600;font-size:12.5px;display:grid;place-items:center;gap:2px;padding:6px}
-.capture svg{color:var(--navy)}
-.sugg{border:1px solid var(--line);border-radius:11px;margin-top:4px;background:var(--panel);overflow:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.grp{font-size:13px;color:var(--blue);font-weight:600;margin:12px 0 6px}
+.prio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.prio button{border:1.5px solid var(--line);background:var(--panel)!important;border-radius:14px;min-height:76px;font-weight:600;display:grid;place-items:center;gap:4px;color:var(--ink)!important}
+.prio button svg{width:24px;height:24px}
+.prio button[data-t=Hot]{color:var(--hot)!important}.prio button[data-t=Warm]{color:var(--warm)!important}.prio button[data-t=Cold]{color:var(--cold)!important}
+.prio button[aria-pressed=true][data-t=Hot]{border-color:var(--hot);background:var(--hottint)!important}
+.prio button[aria-pressed=true][data-t=Warm]{border-color:var(--warm);background:var(--warmtint)!important}
+.prio button[aria-pressed=true][data-t=Cold]{border-color:var(--cold);background:var(--coldtint)!important}
+.quick{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}
+.quick button{border:0;background:var(--tint);color:var(--blue);border-radius:22px;padding:0 14px;min-height:40px;font-size:13px;font-weight:500;white-space:nowrap;flex:none}
+.qtoggle{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:4px;margin-top:14px}
+.qtoggle button{border:0;background:transparent;border-radius:10px;min-height:42px;font-weight:600;color:var(--muted)}
+.qtoggle button[aria-pressed=true]{background:var(--tint);color:var(--blue)}
+.capture{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin-top:12px}
+.capture button{border:1px solid var(--line);background:var(--panel);border-radius:14px;min-height:66px;font-weight:500;font-size:12px;display:grid;place-items:center;gap:3px;padding:6px;color:var(--ink)}
+.capture button svg{color:var(--blue)}
+.capture button.main{background:var(--tint);border-color:transparent;color:var(--blue)}
+.sugg{border:1px solid var(--line);border-radius:12px;margin-top:4px;background:var(--panel);overflow:hidden}
 .sugg button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-bottom:1px solid var(--line)}
 .sugg button:last-child{border-bottom:0}.sugg small{display:block;color:var(--muted);font-size:12px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}.hint a{color:var(--blue)}
+.warn{background:var(--hottint);border:1px solid color-mix(in srgb,var(--hot) 35%,transparent);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
 .f.err{border-color:var(--hot);box-shadow:0 0 0 3px color-mix(in srgb,var(--hot) 18%,transparent)}
 .ferr{color:var(--hot);font-size:12.5px;font-weight:600;margin-top:4px}
-.hint{font-size:12.5px;color:var(--muted);margin-top:6px}.hint a{color:var(--navy)}
-.warn{background:color-mix(in srgb,var(--hot) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--hot) 40%,transparent);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
-.scrim{position:fixed;inset:0;background:rgba(8,14,30,.5);z-index:29}
-.dialog{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,calc(100% - 32px));background:var(--bg);border-radius:18px;z-index:30;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translateX(-50%);background:#18213a;color:#fff;padding:11px 16px;border-radius:12px;z-index:40;width:max-content;max-width:min(440px,calc(100% - 32px));box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;text-align:center}
-.scan{position:fixed;inset:0;background:#000;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
-.scan video{width:min(92vw,440px);border-radius:16px}
+.tawrap{position:relative}.tawrap textarea{padding-right:60px}
+.mic{position:absolute;right:8px;bottom:8px;width:46px;height:46px;border-radius:50%;border:0;background:var(--tint);color:var(--blue);display:grid;place-items:center}
+.mic.on{background:var(--hot);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--hot) 25%,transparent)}}
+.ccard{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:16px;flex:none;background:var(--tint);color:var(--blue)}
+.ccard b{display:block;font-size:16px}.ccard small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tagin{display:flex;gap:8px}.tagin .f{flex:1}
+.tagset{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tagset button{border:0;background:var(--tint);color:var(--blue);border-radius:20px;padding:4px 10px;font-size:13px;font-weight:500}
+/* lead detail */
+.hero{background:var(--grad);color:#fff;border-radius:18px;padding:18px;margin-top:14px;position:relative}
+.hero .av{background:rgba(255,255,255,.2);color:#fff;border-radius:14px;width:58px;height:58px;font-size:20px}
+.hero b{display:block;font-size:20px;font-weight:600;line-height:1.25;margin-top:10px}.hero small{display:block;color:rgba(255,255,255,.85);font-size:13.5px}
+.hero .src{display:inline-block;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:500;margin-top:10px}
+.hero .temp{position:absolute;top:16px;right:16px;background:#fff}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);margin-top:14px}
+.tabs button{border:0;background:transparent;min-height:46px;font-size:13.5px;white-space:nowrap;font-weight:500;color:var(--muted);border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cta a,.cta span{border-radius:24px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;text-decoration:none;font-size:14.5px}
+.cta .e{background:var(--blue);color:#fff}.cta .w{border:1.5px solid var(--line);color:var(--ink);background:var(--panel)}.cta .off{opacity:.5;pointer-events:none}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-top:14px;overflow:hidden}
+.info div{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}.info div:last-child{border-bottom:0}
+.info svg{flex:none;color:var(--muted);margin-top:2px}
+.info small{display:block;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.info span{display:block;font-size:15px;overflow-wrap:anywhere}.info a{color:var(--blue);text-decoration:none}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translateX(-50%);background:#111827;color:#fff;padding:11px 16px;border-radius:12px;z-index:60;width:max-content;max-width:min(440px,calc(100% - 32px));box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;text-align:center}
+.scrim{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:29}
+.dialog{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,calc(100% - 32px));background:var(--panel);border-radius:18px;z-index:30;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.busy{position:fixed;inset:0;z-index:50;background:rgba(17,24,39,.6);display:grid;place-items:center}
+.busy div{background:var(--panel);border-radius:18px;padding:22px 26px;text-align:center;min-width:240px}
+.busy b{display:block;font-size:16px;margin-bottom:10px}.bar{height:8px;border-radius:6px;background:var(--tint);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .2s}
+.rvimg{width:100%;max-height:180px;object-fit:contain;border-radius:12px;background:var(--tint);margin-top:12px}
+details.raw{margin-top:10px;font-size:13px;color:var(--muted)}details.raw pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,monospace;background:var(--bg);padding:10px;border-radius:10px;color:var(--ink)}
+.blinks{display:grid;grid-template-columns:minmax(0,1fr)}
 </style>
 
-<section class="sheet fixedcol hide" id="sheet" aria-label="Lead form">
-  <div class="shead"><button class="x" data-act="close-lead" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="s-title">New lead<small id="s-sub"></small></h2></div>
+<section class="sheet fixedcol hide" id="sheet" aria-label="Lead details form">
+  <div class="shead"><button class="x" data-act="close-lead" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="s-title">Lead Details<small id="s-sub"></small></h2></div>
   <div class="sbody" id="sbody">
     <div class="qtoggle" id="qtoggle" role="group" aria-label="Form length"><button data-quickmode="1">Quick</button><button data-quickmode="0">Full form</button></div>
     <div class="capture" id="capture">
-      <button data-act="scan-card" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1"/></svg>Scan card</button>
-      <button data-act="voice-capture" id="b-voice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speak</button>
-      <button data-act="nfc" id="b-nfc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.3a6 6 0 0 1 0 7.4M9.5 6a10 10 0 0 1 0 12M13 4a14 14 0 0 1 0 16"/></svg>NFC card</button>
-      <button data-act="qr" id="b-qr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2"/></svg>QR / badge</button>
+      <button data-act="scan-in-form" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1"/></svg>Scan</button>
+      <button data-act="voice-capture" id="b-voice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voice</button>
+      <button data-act="nfc" id="b-nfc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.3a6 6 0 0 1 0 7.4M9.5 6a10 10 0 0 1 0 12M13 4a14 14 0 0 1 0 16"/></svg>NFC</button>
+      <button data-act="qr" id="b-qr" class="hide"></button>
       <button data-act="paste-open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>Paste</button>
     </div>
     <div class="sec-card hide" id="pastebox"><label for="f-paste" style="margin-top:0">Contact text</label><textarea class="f" id="f-paste" placeholder="Paste a WhatsApp contact, vCard, email signature or message" style="min-height:70px"></textarea>
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn sec" data-act="parse-paste">Fill from text</button><button class="btn" data-act="pick-vcf">.vcf file</button></div></div>
+    <div id="ccard"></div>
     <div id="dupe"></div>
     <div id="fields"></div>
   </div>
   <div class="sfoot">
     <button class="btn danger hide" id="b-del" data-act="delete-lead">Delete</button>
-    <a class="btn hide" id="b-wa" target="_blank" rel="noopener" style="color:#1a9e4b">WhatsApp</a>
+    <a class="btn hide" id="b-wa" target="_blank" rel="noopener">WhatsApp</a>
     <button class="btn sec" id="b-next" data-act="save-next">Save &amp; next</button>
-    <button class="btn pri" data-act="save-lead">Save</button>
+    <button class="btn pri" data-act="save-lead">Save Lead</button>
   </div>
 </section>
 
-<section class="sheet fixedcol hide" id="m-act" aria-label="Activity">
-  <div class="shead"><button class="x" data-act="close-modal" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="a-title">New activity</h2></div>
+<section class="sheet fixedcol hide" id="m-profile" aria-label="Lead detail">
+  <div class="shead"><button class="x" data-act="close-profile" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Lead Detail</h2>
+    <button class="ibtn ib-blue" data-act="profile-edit" aria-label="Edit lead"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+    <button class="ibtn ib-red" data-act="profile-delete" aria-label="Delete lead"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
+  <div class="sbody" id="pf-body"></div>
+</section>
+
+<section class="sheet fixedcol hide" id="m-act" aria-label="Event">
+  <div class="shead"><button class="x" data-act="close-modal" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="a-title">New event</h2></div>
   <div class="sbody"><div class="sec-card">
-    <label for="a-name">Activity name *</label><input class="f" id="a-name" placeholder="e.g. Arab Health 2027">
+    <label for="a-name" style="margin-top:0">Event name *</label><input class="f" id="a-name" placeholder="e.g. Arab Health 2027">
     <label>Type</label><div class="chips" id="a-type"></div>
     <div class="grid2"><div><label for="a-start">Start</label><input class="f" type="date" id="a-start"></div><div><label for="a-end">End</label><input class="f" type="date" id="a-end"></div></div>
     <div class="grid2"><div><label for="a-venue">Venue</label><input class="f" id="a-venue"></div><div><label for="a-city">City</label><input class="f" id="a-city"></div></div>
     <div class="grid2"><div><label for="a-booth">Booth / stand no.</label><input class="f" id="a-booth"></div><div><label for="a-region">Region / country</label><input class="f" id="a-region"></div></div>
-    <label for="a-team">Team members at this activity</label><input class="f" id="a-team" placeholder="e.g. Syed, Anita, Rahul">
+    <label for="a-team">Team members at this event</label><input class="f" id="a-team" placeholder="e.g. Syed, Anita, Rahul">
     <div class="hint">Separate names with commas. They appear as one-tap choices for "Attended by".</div>
     <label for="a-notes">Notes</label><textarea class="f" id="a-notes" style="min-height:70px"></textarea>
   </div></div>
-  <div class="sfoot"><button class="btn danger hide" id="b-delact" data-act="delete-activity">Delete</button><button class="btn pri" data-act="save-activity">Save activity</button></div>
+  <div class="sfoot"><button class="btn danger hide" id="b-delact" data-act="delete-activity">Delete</button><button class="btn pri" data-act="save-activity">Save event</button></div>
 </section>
 
-<section class="sheet fixedcol hide" id="m-set" aria-label="Settings">
-  <div class="shead"><button class="x" data-act="close-modal" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Settings<small>Saved on this phone</small></h2></div>
+<section class="sheet fixedcol hide" id="m-set" aria-label="My profile">
+  <div class="shead"><button class="x" data-act="close-modal" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>My Profile<small>Saved on this phone</small></h2></div>
   <div class="sbody">
-    <div class="sec-card hide" id="install-card"><h3><i class="or"></i>Install the app</h3><div id="install-text" class="hint" style="margin-top:0"></div><button class="btn pri wide hide" id="b-install" data-act="install" style="margin-top:10px">Install Healthium Leads</button></div>
-    <div class="sec-card"><h3><i></i>You</h3>
+    <div class="sec-card hide" id="install-card"><h3>Install the app</h3><div id="install-text" class="hint" style="margin-top:0"></div><button class="btn pri wide hide" id="b-install" data-act="install" style="margin-top:10px">Install Healthium Leads</button></div>
+    <div class="sec-card"><h3>You</h3>
       <label for="s-name">Your name (Attended by)</label><input class="f" id="s-name">
       <label for="s-region">Default region / country</label><input class="f" id="s-region">
       <label for="s-cc">Country calling code for WhatsApp (e.g. 91, 63)</label><input class="f" id="s-cc" inputmode="numeric"></div>
-    <div class="sec-card"><h3><i class="or"></i>Team sync</h3>
+    <div class="sec-card"><h3>Team sync</h3>
       <label for="s-api">Server link (Google Apps Script web app URL)</label><input class="f" id="s-api" placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="off" spellcheck="false">
       <label for="s-code">Team access code</label><input class="f" id="s-code" autocapitalize="off" spellcheck="false">
       <div class="hint" id="s-test"></div></div>
-    <div class="sec-card"><h3><i></i>WhatsApp messages</h3>
+    <div class="sec-card"><h3>WhatsApp messages</h3>
       <label for="s-tpl1">Surgeons</label><textarea class="f" id="s-tpl1"></textarea>
       <label for="s-tpl2">Trade fair</label><textarea class="f" id="s-tpl2"></textarea>
-      <div class="hint">Placeholders: {name} {company} {activity} {rep}</div></div>
-    <div class="sec-card"><h3><i class="or"></i>Product brochure links</h3><div class="hint" style="margin-top:0">Links added to the WhatsApp thank-you message for the products a lead picked.</div><div class="blinks" id="s-brochures"></div></div>
-    <div class="sec-card"><h3><i></i>Data</h3><button class="btn wide" data-act="import">Import Excel or contact file</button>
-      <div class="hint">Imports Excel files exported from the Android app or this app. Leads already in the list are skipped.</div><a class="btn wide" href="dashboard.html" style="margin-top:10px">Open the web dashboard (for laptops)</a></div>
+      <div class="hint">Placeholders: {name} {company} {activity} {rep} {brochures}</div></div>
+    <div class="sec-card"><h3>Product brochure links</h3><div class="hint" style="margin-top:0">Added to the WhatsApp message for the products a lead picked.</div><div class="blinks" id="s-brochures"></div></div>
+    <div class="sec-card"><h3>Data</h3><button class="btn wide" data-act="import">Import Excel or contact file</button>
+      <button class="btn wide" data-act="export" style="margin-top:10px">Export leads to Excel</button>
+      <a class="btn wide" href="dashboard.html" style="margin-top:10px">Open the web dashboard (for laptops)</a>
+      <div class="hint">Imports Excel files from the Android app or this app. Leads already in the list are skipped.</div></div>
   </div>
-  <div class="sfoot"><button class="btn pri" data-act="save-settings">Save settings</button></div>
+  <div class="sfoot"><button class="btn pri" data-act="save-settings">Save</button></div>
 </section>
 
-<section class="sheet fixedcol hide" id="m-review" aria-label="Check details">
-  <div class="shead"><button class="x" data-act="review-cancel" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="rv-title">Check details<small id="rv-sub"></small></h2></div>
+<section class="sheet fixedcol hide" id="m-review" aria-label="Check details" style="z-index:40">
+  <div class="shead"><button class="x" data-act="review-cancel" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="rv-title">Review &amp; edit<small id="rv-sub"></small></h2></div>
   <div class="sbody">
-    <img class="rvimg hide" id="rv-img" alt="Photo of the visiting card">
+    <img class="rvimg hide" id="rv-img" alt="Photo of the business card">
     <div class="sec-card">
-      <label for="rv-name">Name</label><input class="f" id="rv-name">
+      <label for="rv-name" style="margin-top:0">Name</label><input class="f" id="rv-name">
       <label for="rv-org" id="rv-org-l">Company</label><input class="f" id="rv-org">
       <label for="rv-title2" id="rv-title-l">Designation</label><input class="f" id="rv-title2">
       <div class="grid2"><div><label for="rv-mobile">Mobile</label><input class="f" id="rv-mobile" inputmode="tel"></div><div><label for="rv-email">Email</label><input class="f" id="rv-email" type="email"></div></div>
@@ -292,27 +341,65 @@ textarea.f{min-height:100px;resize:vertical}
       <details class="raw"><summary>Text the app read</summary><pre id="rv-raw"></pre></details>
     </div>
   </div>
-  <div class="sfoot"><button class="btn sec" id="rv-back" data-act="scan-back">Scan back side</button><button class="btn pri" data-act="review-use">Use these details</button></div>
+  <div class="sfoot"><button class="btn sec" id="rv-back" data-act="scan-back">Scan back side</button><button class="btn pri" data-act="review-use">Save to lead</button></div>
 </section>
 
-<section class="sheet fixedcol hide" id="m-profile" aria-label="Lead profile">
-  <div class="shead"><button class="x" data-act="close-profile" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="pf-title">Lead<small id="pf-sub"></small></h2></div>
-  <div class="sbody" id="pf-body"></div>
-  <div class="sfoot"><button class="btn pri" data-act="profile-edit">Edit lead</button></div>
-</section>
-
-<div class="voice hide" id="voice">
-  <div class="vmic"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
-  <b style="font-size:19px">Listening…</b>
-  <div class="vtext" id="v-text"></div>
-  <div class="vhint">Say the details naturally, for example: “This is Dr. Raj Kumar from Apollo Hospitals, mobile 98450 12345, interested in sutures and mesh, hot lead.”</div>
-  <div style="display:flex;gap:10px;width:min(360px,100%)"><button class="btn sec" data-act="voice-cancel" style="background:rgba(255,255,255,.12);color:#fff;border-color:transparent">Cancel</button><button class="btn pri" data-act="voice-done" style="background:#fff;color:#13285f">Done</button></div>
+<style>
+.scanner{position:fixed;inset:0;z-index:35;background:#0b0f19;color:#fff;display:flex;flex-direction:column}
+.scanner .sh{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 8px}
+.scanner .sh button{border:0;background:transparent;color:#fff;width:40px;height:40px;display:grid;place-items:center}
+.scanner .sh b{font-size:19px;font-weight:600}
+.sseg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 16px}
+.sseg button{border:1px solid rgba(255,255,255,.18);background:transparent;color:#cfd6e4;border-radius:10px;min-height:42px;font-weight:500}
+.sseg button[aria-pressed=true]{border-color:#3b82f6;color:#fff;background:rgba(59,130,246,.15)}
+.frame{flex:1;display:grid;place-items:center;padding:16px;position:relative}
+.frame .box{position:relative;width:100%;max-width:420px;aspect-ratio:1.6;border-radius:14px;overflow:hidden;background:#151b29}
+.frame.qr .box{aspect-ratio:1;max-width:300px}
+.frame video{width:100%;height:100%;object-fit:cover;display:block}
+.frame .box::before,.frame .box::after,.frame .c1,.frame .c2{content:"";position:absolute;width:34px;height:34px;border:4px solid #3b82f6;z-index:2}
+.frame .box::before{top:8px;left:8px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}.frame .box::after{top:8px;right:8px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.frame .c1{bottom:8px;left:8px;border-right:0;border-top:0;border-radius:0 0 0 10px}.frame .c2{bottom:8px;right:8px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.side2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}
+.side2 button{border:1px solid rgba(255,255,255,.18);background:transparent;color:#cfd6e4;border-radius:10px;min-height:42px;font-weight:500}
+.side2 button[aria-pressed=true]{border-color:#3b82f6;color:#fff;background:rgba(59,130,246,.15)}
+.shint{text-align:center;padding:12px 16px 4px}.shint b{display:block;font-weight:600}.shint small{color:#9aa6bd}
+.sbar{display:flex;align-items:center;justify-content:center;position:relative;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+.shutter{width:74px;height:74px;border-radius:50%;border:4px solid #fff;background:transparent;padding:4px}.shutter span{display:block;width:100%;height:100%;border-radius:50%;background:#fff}
+.gal{position:absolute;left:22px;width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center}
+.sbar .nfcb{position:absolute;right:22px;width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center}
+.voice{position:fixed;inset:0;z-index:35;background:rgba(17,24,39,.45);display:flex;align-items:flex-end;justify-content:center}
+.vcard{width:min(480px,100%);background:var(--panel);border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));animation:up .22s ease-out;max-height:92dvh;overflow:auto}
+.vcard .vh{display:flex;align-items:flex-start;gap:10px}.vcard .vh div{flex:1}.vcard small.st{font-size:11.5px;font-weight:600;letter-spacing:.5px;color:var(--muted);text-transform:uppercase}
+.vcard h3{margin:2px 0 0;font-size:19px}
+.vbox{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;min-height:96px;color:var(--ink);font-size:14.5px;white-space:pre-wrap}
+.vbox:empty::before{content:attr(data-ph);color:var(--muted)}
+.recbtn{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:12px;min-height:50px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink)}
+.recbtn i{width:10px;height:10px;border-radius:50%;background:var(--blue)}.recbtn.on{border-color:var(--hot);color:var(--hot)}.recbtn.on i{background:var(--hot);border-radius:2px;animation:pulse 1.2s infinite}
+.vx{font-size:13.5px;color:var(--muted)}.vx b{color:var(--ink);font-weight:500}
+</style>
+<div class="scanner hide" id="scanner">
+  <div class="sh"><button data-act="close-scanner" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><b id="sc-title">Scan Business Card</b></div>
+  <div class="sseg" role="group" aria-label="What to scan"><button data-scmode="card">Card</button><button data-scmode="qr">QR Code</button><button data-scmode="linkedin">LinkedIn</button></div>
+  <div class="frame" id="sc-frame"><div class="box"><video id="sc-video" playsinline muted></video><span class="c1"></span><span class="c2"></span></div></div>
+  <div class="side2" id="sc-sides"><button data-scside="1">Single Side</button><button data-scside="2">Double Side</button></div>
+  <div class="shint"><b id="sc-hint">Position the business card within the frame</b><small id="sc-sub">Tap the shutter when the card is in focus</small></div>
+  <div class="sbar"><button class="gal" data-act="sc-gallery" aria-label="Choose a photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/></svg></button>
+    <button class="shutter" id="sc-shutter" data-act="sc-shoot" aria-label="Capture"><span></span></button>
+    <button class="nfcb hide" id="sc-nfc" data-act="nfc" aria-label="Read an NFC card"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.3a6 6 0 0 1 0 7.4M9.5 6a10 10 0 0 1 0 12M13 4a14 14 0 0 1 0 16"/></svg></button></div>
 </div>
+<div class="voice hide" id="voice"><div class="vcard">
+  <div class="vh"><div><small class="st">Step 1 of 2</small><h3>Audio Capture</h3></div><button class="x" data-act="voice-cancel" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <label>Conversation</label><div class="vbox" id="v-text" data-ph="Start recording to capture the conversation."></div>
+  <label>Recording</label><button class="recbtn" id="v-rec" data-act="voice-toggle"><i></i><span>Start Recording</span></button>
+  <label>Extracted Details</label><div class="vx" id="v-ex">Details will appear here as you speak…</div>
+  <button class="btn pri wide" data-act="voice-done" style="margin-top:16px;width:100%">Continue</button>
+</div></div>
 
 <div class="scrim hide" id="scrim"></div>
 <div class="dialog hide" id="m-confirm" role="dialog"><div style="padding:22px 18px 8px"><p id="c-msg" style="margin:0;font-size:16px"></p></div><div class="sfoot"><button class="btn sec" data-c="no">Cancel</button><button class="btn pri" data-c="yes" id="c-yes">OK</button></div></div>
-<div class="scan hide" id="scan"><video id="video" playsinline muted></video><div>Point the camera at a QR code or badge</div><button class="btn" data-act="close-scan">Cancel</button></div>
+<div class="scan hide" id="scan"><video id="video" playsinline muted></video></div>
 <input type="file" id="cardfile" class="hide" accept="image/*" capture="environment">
+<input type="file" id="galfile" class="hide" accept="image/*">
 <div class="busy hide" id="busy"><div><b id="busy-t">Reading card…</b><div class="bar"><i id="busy-bar"></i></div></div></div>
 <input type="file" id="file" class="hide" accept=".xlsx,.xls,.csv,.vcf,text/vcard,text/x-vcard">
 <div class="toast hide" id="toast" role="status"></div>
@@ -352,7 +439,8 @@ const SCHEMAS={
     {k:"specialty",l:"Specialty",type:"text",quick:SPECS},
     {k:"mobile",l:"Mobile",type:"tel",half:1},{k:"email",l:"Email",type:"email",half:1},
     {k:"linkedin",l:"LinkedIn profile",x:"LinkedIn",type:"text"}]},
-   {t:"Lead priority",dot:"hot",fields:[{k:"temperature",l:"Lead priority",x:"Lead Priority",type:"priority"}]},
+   {t:"Lead Temperature",dot:"hot",fields:[{k:"temperature",l:"Lead Temperature",x:"Lead Priority",type:"priority"}]},
+   {t:"Tags",fields:[{k:"tags",l:"Tags",x:"Tags",type:"tags"}]},
    {t:"Products of interest",dot:"or",fields:[
     {k:"products",l:"Products",type:"multi",options:PRODUCTS},
     {k:"woundOther",l:"Other wound closure product",type:"text",showIf:["products","wc_other"]},
@@ -374,7 +462,8 @@ const SCHEMAS={
     {k:"country",l:"Country",type:"text",half:1},{k:"city",l:"City",type:"text",half:1},
     {k:"mobile",l:"Mobile / WhatsApp",x:"Mobile",type:"tel",half:1},{k:"email",l:"Email",type:"email",half:1},
     {k:"linkedin",l:"LinkedIn profile",x:"LinkedIn",type:"text"}]},
-   {t:"Lead priority",dot:"hot",fields:[{k:"temperature",l:"Lead priority",x:"Lead Priority",type:"priority"}]},
+   {t:"Lead Temperature",dot:"hot",fields:[{k:"temperature",l:"Lead Temperature",x:"Lead Priority",type:"priority"}]},
+   {t:"Tags",fields:[{k:"tags",l:"Tags",x:"Tags",type:"tags"}]},
    {t:"Products of interest",dot:"or",fields:[
     {k:"products",l:"Products",type:"multi",options:PRODUCTS},
     {k:"woundOther",l:"Other wound closure product",type:"text",showIf:["products","wc_other"]},
@@ -394,7 +483,7 @@ const fieldsOf=m=>SCHEMAS[m].sections.flatMap(s=>s.fields);
 const TYPE_GROUPS=[["Surgeon engagement",["Conference","CME","Workshop","Hospital Visit"],"surgeon"],["Trade fair & distributors",["Trade fair","Exhibition","Distributor meet"],"trade"]];
 const modeOfType=(t,fallback)=>{for(const[,ts,m]of TYPE_GROUPS)if(ts.includes(t))return m;return fallback};
 const STATUSES=["New","Contacted","Quote sent","Won","Lost"];
-const ARRAY_KEYS=new Set(Object.keys(SCHEMAS).flatMap(m=>fieldsOf(m).filter(f=>f.type==="multi").map(f=>f.k)));
+const ARRAY_KEYS=new Set([...Object.keys(SCHEMAS).flatMap(m=>fieldsOf(m).filter(f=>f.type==="multi"||f.type==="tags").map(f=>f.k)),"tags"]);
 const NUM_KEYS=new Set(["createdAt","updatedAt","serverTs","deleted","quick"]);
 const PCOL={Hot:"var(--hot)",Warm:"var(--warm)",Cold:"var(--cold)"};
 
@@ -433,7 +522,7 @@ function loadLocal(){const d=LS.get("hl2.data",null);if(d){S.acts=d.acts||[];S.l
 function upsertLocal(key,r){const i=S[key].findIndex(x=>x.id===r.id);if(i<0)S[key].push(r);else S[key][i]=r}
 
 // ---------------------------------------------------------------------- sync with the Google Sheet
-function syncStatus(kind,text){const s=$("#sync");s.className="sync "+kind;s.querySelector("span").textContent=text}
+function syncStatus(kind,text){const s=$("#sync");s.className="syncline "+kind;s.querySelector("span").textContent=text}
 function showSync(){
   if(!S.set.api||!S.set.code){syncStatus("wait","This phone only · not synced");return}
   if(S.outbox.length)syncStatus(S.online===false?"err":"wait",(S.online===false?"Offline · ":"Saving · ")+S.outbox.length+" waiting");
@@ -515,50 +604,148 @@ function brochureLinks(l){
 const WA_ICON='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>';
 let installEvt=null;const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-function renderLeads(){
-  const sch=SCHEMAS[S.mode],sel=S.sel[S.mode]||"all",all=leadsOf(sel),t=today(),a=curAct();
+
+// ====================================================================== screens (Home, My Leads, Events)
+S.tab="home";S.aq="";S.showFilters=false;
+const IC={
+ pin:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ cal:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ Hot:'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.2 1-3.8 2.2-4.9.1 2.1 1.1 3.2 2.3 3.2-.2-3.3-.8-5.6 1-8.8z"/></svg>',
+ Warm:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/></svg>',
+ Cold:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>',
+ card:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h5M7 14h8"/></svg>',
+ note:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+};
+const tempPill=t=>t?`<span class="temp ${t}">${IC[t]}${t}</span>`:"";
+const srcLabel=s=>({"Visiting card":"Business Card","QR code":"QR Code","NFC card":"NFC Card","Shared contact":"Shared contact","Phone contacts":"Contacts","Pasted text":"Pasted","Voice":"Voice","LinkedIn":"LinkedIn"}[s]||s||"Manual");
+const when=t=>{const d=new Date(Number(t)||0);let h=d.getHours();const ap=h<12?"AM":"PM";h=h%12||12;return`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()} at ${h}:${pad(d.getMinutes())} ${ap}`};
+function renderHeader(){
+  const a=curAct();
+  $("#hdr-ev").innerHTML=a?`<b>${esc(a.name)}</b><small>${IC.pin}${esc([a.venue||a.city,a.booth&&("Booth "+a.booth)].filter(Boolean).join(" · ")||actDates(a))}</small>`
+    :`<b>All ${esc(SCHEMAS[S.mode].list)}</b><small>Choose an event ›</small>`;
+  $$("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===S.mode)));
+}
+function renderHome(){
+  const sel=S.sel[S.mode]||"all",all=leadsOf(sel),t=today(),a=curAct();
+  const todays=all.filter(l=>l.date===t),dueNow=all.filter(l=>{const d=due(l);return d&&d<=t&&!["Won","Lost"].includes(l.status||"New")});
   let b="";
-  if(!S.set.name)b+=`<div class="banner blue"><span>Add your name so every lead shows who met them.</span><button class="sbtn" data-act="settings">Add name</button></div>`;
-  if(!S.set.api||!S.set.code)b+=`<div class="banner"><span>Leads are saved on this phone only. Set up team sync to share them.</span><button class="sbtn" data-act="settings">Set up</button></div>`;
-  if(!standalone()&&(installEvt||isIOS)&&!LS.get("hl2.noinstall",false))b+=`<div class="banner blue"><span>Install the app on your phone for full-screen, one-tap access.</span><button class="sbtn" data-act="settings">How</button></div>`;
+  if(!actsOf(S.mode).length)b+=`<div class="notice blue"><span>Create your first ${S.mode==="trade"?"trade fair":"event"} to start capturing leads.</span><button data-act="new-activity">Create</button></div>`;
+  if(!S.set.name)b+=`<div class="notice blue"><span>Add your name so every lead shows who met them.</span><button data-act="settings">Add name</button></div>`;
+  if(!S.set.api||!S.set.code)b+=`<div class="notice"><span>Leads are saved on this phone only. Set up team sync to share them.</span><button data-act="settings">Set up</button></div>`;
+  if(!standalone()&&(installEvt||isIOS)&&!LS.get("hl2.noinstall",false))b+=`<div class="notice blue"><span>Install the app for full-screen, one-tap access.</span><button data-act="settings">How</button></div>`;
   $("#banners").innerHTML=b;
-  $("#actchip").innerHTML=`<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-    <span style="flex:1"><b>${esc(a?a.name:`All ${sch.list}`)}</b><small>${esc(a?[actStatus(a)==="live"?"Live now":"",actDates(a),a.city].filter(Boolean).join(" · "):`${actsOf(S.mode).length} activities`)}</small></span><span class="chev">Change ›</span>`;
-  $("#stats").innerHTML=`<button class="tile" data-filter=""><b>${all.length}</b><small>Leads</small></button><button class="tile hot" data-filter="Hot"><b>${all.filter(l=>l.temperature==="Hot").length}</b><small>Hot</small></button><div class="tile"><b>${all.filter(l=>l.date===t).length}</b><small>Today</small></div><button class="tile now" data-filter="__now"><b>${all.filter(l=>timingLabel(l)==="Immediate").length}</b><small>Act now</small></button>`;
+  $("#tally").innerHTML=`<button data-tab="leads" data-f=""><b>${all.length}</b><small>Total Leads</small></button><button class="h" data-tab="leads" data-f="Hot"><b>${all.filter(l=>l.temperature==="Hot").length}</b><small>Hot <span style="color:var(--hot)">${IC.Hot}</span></small></button><button data-tab="leads" data-f="__today"><b>${todays.length}</b><small>Today</small></button>`;
+  $("#prog-sub").textContent=a?a.name:"All events";
+  $("#prog").innerHTML=`<div><b>${todays.length}</b><small>Captured</small></div><div><b>${todays.filter(l=>l.temperature==="Hot").length}</b><small>Hot leads</small></div><div><b>${dueNow.length}</b><small>Follow-ups due</small></div>`;
+  if(!all.length){$("#insights").innerHTML="";return}
+  const pf=fieldsOf(S.mode).find(x=>x.k==="products");
+  const hrs=todays.map(l=>new Date(l.createdAt).getHours()),h0=Math.min(8,...hrs),h1=Math.max(20,...hrs),hours=[];for(let h=h0;h<=h1;h++)hours.push([h,todays.filter(l=>new Date(l.createdAt).getHours()===h).length]);
+  const hmax=Math.max(1,...hours.map(x=>x[1]));
+  $("#insights").innerHTML=`<h2 class="sh">Insights</h2><p class="shsub">${esc(a?a.name:"All events")}</p>
+    <div class="hours">${hours.map(([h,n])=>`<div style="height:${Math.round(n/hmax*100)}%">${n?`<b>${n}</b>`:""}<span>${h%12||12}${h<12?"a":"p"}</span></div>`).join("")}</div>
+    <h2 class="sh" style="font-size:15px">By team member</h2>${barList(countBy(all,l=>l.attendedBy||"Not set"))}
+    <h2 class="sh" style="font-size:15px">Top products</h2>${barList(pf.options.map(o=>[o.l,all.filter(l=>(l.products||[]).includes(o.k)).length]).filter(r=>r[1]).sort((x,y)=>y[1]-x[1]).slice(0,6),"#e07b0a")}
+    <h2 class="sh" style="font-size:15px">Capture method</h2>${barList(countBy(all,l=>srcLabel(l.source)))}
+    <h2 class="sh" style="font-size:15px">Follow-up status</h2>${barList(STATUSES.map(x=>[x,all.filter(l=>(l.status||"New")===x).length]).filter(r=>r[1]),"#16a34a")}`;
+}
+function renderLeads(){
+  const sch=SCHEMAS[S.mode],sel=S.sel[S.mode]||"all",all=leadsOf(sel),a=curAct();
+  $("#leads-sub").textContent=`${a?a.name:"All events"} · ${all.length} lead${all.length===1?"":"s"}`;
   const nq=all.filter(l=>l.quick===1).length;
-  $("#fchips").innerHTML=[["","All"],...(nq?[["__quick",`Incomplete (${nq})`]]:[]),["Hot","Hot"],["Warm","Warm"],["Cold","Cold"],["__now","Act now"]].map(([v,l])=>`<button class="chip p-${v}" data-filter="${v}" aria-pressed="${S.filter===v}">${l}</button>`).join("");
-  const prodField=fieldsOf(S.mode).find(f=>f.k==="products"),v=visible();
+  $("#fbtn").setAttribute("aria-pressed",String(S.showFilters||!!S.filter));
+  $("#fchips").classList.toggle("hide",!(S.showFilters||S.filter));
+  $("#fchips").innerHTML=[["","All"],...(nq?[["__quick",`Incomplete (${nq})`]]:[]),["Hot","Hot"],["Warm","Warm"],["Cold","Cold"],["__now","Act now"],["__today","Today"]].map(([v,l])=>`<button class="chip" data-filter="${v}" aria-pressed="${S.filter===v}">${l}</button>`).join("");
+  const v=visible().filter(l=>S.filter!=="__today"||l.date===today());
   $("#cards").innerHTML=v.map(l=>{
-    const c=PCOL[l.temperature]||"var(--muted)",d=due(l),wa=waLink(l);
-    const prods=(l.products||[]).map(k=>optLabel(prodField,k));
-    const sub=sch.sub.map(k=>{const f=fieldsOf(S.mode).find(x=>x.k===k);return f&&f.type==="single"?optLabel(f,l[k]):l[k]}).filter(Boolean).join(" · ");
-    return`<div class="card" data-lead="${esc(l.id)}" role="button" tabindex="0"><div class="crow"><span class="av" style="background:color-mix(in srgb,${c} 15%,transparent);color:${c}">${esc(initials(l.name||l.mobile))}</span>
-      <div style="flex:1"><div class="cname">${esc(l.name||"(no name)")}${l.temperature?`<span class="pill" style="background:color-mix(in srgb,${c} 14%,transparent);color:${c}">${esc(l.temperature)}</span>`:""}${l.quick===1?`<span class="pill or">Incomplete</span>`:""}${l.status&&l.status!=="New"?`<span class="stpill">${esc(l.status)}</span>`:""}</div>
-      <div class="csub">${esc(sub)}</div><div class="csub">${esc([l.mobile,l.attendedBy&&("by "+l.attendedBy)].filter(Boolean).join("  ·  "))}</div></div>
-      ${wa?`<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener" data-stop="1" aria-label="WhatsApp">${WA_ICON}</a>`:""}</div>
-      ${prods.length||d?`<div class="cfoot">${prods.slice(0,3).map(p=>`<span class="pill or">${esc(p)}</span>`).join("")}${prods.length>3?`<span class="pill">+${prods.length-3}</span>`:""}<span class="sp"></span>${d?`<span class="due" style="color:${timingLabel(l)==="Immediate"?"var(--orange)":"var(--muted)"}">Due ${esc(pretty(d))}</span>`:""}</div>`:""}</div>`}).join("");
-  $("#empty").innerHTML=v.length?"":all.length?`<div class="empty"><b>No matches</b>Try another search or filter.</div>`:
-    actsOf(S.mode).length?`<div class="empty"><b>No ${esc(sch.list)} yet</b>Tap the orange + to capture the first one.</div>`:`<div class="empty"><b>Create an activity first</b>Open Activities and add your next ${S.mode==="trade"?"trade fair":"conference"}.</div>`;
+    const sub=sch.sub.map(k=>{const f=fieldsOf(S.mode).find(x=>x.k===k);return f&&f.type==="single"?optLabel(f,l[k]):l[k]}).filter(Boolean).slice(0,2).join(" · ");
+    return`<button class="lcard" data-lead="${esc(l.id)}"><span class="l"><b>${esc(l.name||l.mobile||"(no name)")}</b><small>${esc(sub||l.email||l.mobile||"")}</small>
+      <small style="margin-top:4px">${IC.card}${esc(srcLabel(l.source))}${l.requirement?` &nbsp;${IC.note}`:""}${l.status&&l.status!=="New"?` <span class="tag st">${esc(l.status)}</span>`:""}${l.quick===1?` <span class="tag inc">Incomplete</span>`:""}</small></span>
+      <span class="r">${tempPill(l.temperature)||"<span></span>"}<time>${esc(when(l.createdAt))}</time></span></button>`}).join("");
+  $("#empty").innerHTML=v.length?"":all.length?`<div class="empty"><b>No matches</b>Try another search or filter.</div>`:`<div class="empty"><b>No leads yet</b>Tap the blue Capture button to add the first one.</div>`;
 }
 const renderList=renderLeads;
 function renderActs(){
-  const acts=sortActs(actsOf(S.mode)),sel=S.sel[S.mode]||"all";
-  const card=a=>{const n=leadsOf(a.id),hot=n.filter(l=>l.temperature==="Hot").length;
-    return`<div class="acard" data-pickact="${esc(a.id)}" role="button" tabindex="0" aria-current="${a.id===sel}"><div class="acount">${n.length}<small style="display:block;color:var(--muted)">leads</small></div>
-      <div style="flex:1"><b>${esc(a.name)}</b><small>${esc([a.type,actDates(a)].filter(Boolean).join(" · "))}</small><small>${esc([a.booth&&("Booth "+a.booth),a.venue,a.city].filter(Boolean).join(", "))}${hot?` · <span style="color:var(--hot);font-weight:600">${hot} hot</span>`:""}</small></div>
-      <button class="editbtn" data-editact="${esc(a.id)}" aria-label="Edit ${esc(a.name)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>`};
-  let h=`<div class="acard" data-pickact="all" role="button" tabindex="0" aria-current="${sel==="all"}"><div class="acount">${leadsOf("all").length}<small style="display:block;color:var(--muted)">leads</small></div><div style="flex:1"><b>All ${esc(SCHEMAS[S.mode].list)}</b><small>Every activity</small></div></div>`;
-  [["live","Happening now"],["up","Upcoming"],["past","Past"]].forEach(([k,t])=>{const g=acts.filter(a=>actStatus(a)===k);if(g.length)h+=`<div class="glabel ${k==="live"?"live":""}">${t}</div>`+g.map(card).join("")});
-  if(!acts.length)h+=`<div class="empty"><b>No ${S.mode==="trade"?"trade fairs":"activities"} yet</b>Add one for each ${S.mode==="trade"?"trade fair or exhibition":"conference, CME or visit"}.</div>`;
-  $("#actlist").innerHTML=h;
+  const q=S.aq.trim().toLowerCase(),sel=S.sel[S.mode]||"all";
+  const acts=sortActs(actsOf(S.mode)).filter(a=>!q||[a.name,a.city,a.venue,a.type].some(x=>String(x||"").toLowerCase().includes(q)));
+  $("#acts-sub").textContent=`${actsOf(S.mode).length} ${S.mode==="trade"?"trade fairs":"events"}`;
+  $("#actlist").innerHTML=acts.map(a=>{const st=actStatus(a),n=leadsOf(a.id).length,team=teamOf(a.id).length;
+    return`<div class="ecard" data-pickact="${esc(a.id)}" role="button" tabindex="0" aria-current="${a.id===sel}"><div class="top"><b>${esc(a.name)}</b>
+      <span class="badge ${st==="live"?"b-cur":st==="up"?"b-up":"b-past"}">${st==="live"?"Current":st==="up"?"Upcoming":"Past"}</span>${a.id===sel?`<span class="badge b-sel">Selected</span>`:""}
+      <button class="eedit" data-editact="${esc(a.id)}" aria-label="Edit ${esc(a.name)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div>
+      <div class="meta">${IC.cal}${esc(actDates(a)||"No dates")}</div>
+      <div class="meta">${IC.pin}${esc([String(a.city||a.venue||"").toUpperCase(),a.booth&&("Booth "+a.booth)].filter(Boolean).join(" · ")||a.type||"")}</div>
+      <div class="nums"><div><b>${n}</b><small>LEADS</small></div><div><b>${team}</b><small>TEAM</small></div><div><b>${esc(a.booth||"–")}</b><small>BOOTH</small></div></div></div>`}).join("")+
+    (actsOf(S.mode).length?`<button class="chip" data-pickact="all" aria-pressed="${sel==="all"}" style="width:100%;margin-top:4px">Show leads from all ${S.mode==="trade"?"trade fairs":"events"}</button>`:`<div class="empty"><b>No ${S.mode==="trade"?"trade fairs":"events"} yet</b>Tap + New to add one.</div>`);
 }
 function render(){
-  ensureSel();
-  $$("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===S.mode)));
+  ensureSel();renderHeader();
   $$(".nav [data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===S.tab)));
-  $("#screen-leads").classList.toggle("hide",S.tab!=="leads");$("#screen-acts").classList.toggle("hide",S.tab!=="acts");$("#screen-dash").classList.toggle("hide",S.tab!=="dash");
-  $("#screen-title").textContent=S.tab==="acts"?(S.mode==="trade"?"Trade fairs":"Activities"):S.tab==="dash"?"Dashboard":(S.mode==="trade"?"Trade fair leads":"Surgeon leads");
-  if(S.tab==="leads")renderLeads();else if(S.tab==="acts")renderActs();else renderDash();showSync();
+  ["home","leads","acts"].forEach(t=>$("#screen-"+t).classList.toggle("hide",S.tab!==t));
+  if(S.tab==="home")renderHome();else if(S.tab==="leads")renderLeads();else renderActs();showSync();
+}
+function ensureLead(){
+  if(F)return true;
+  const id=curAct()?curAct().id:(sortActs(actsOf(S.mode)).find(a=>actStatus(a)==="live")||sortActs(actsOf(S.mode))[0]||{}).id;
+  if(!id){toast(`Create ${S.mode==="trade"?"a trade fair":"an event"} first`);openActivity();return false}
+  openLead(blankLead(id));return true;
+}
+function renderCCard(){
+  if(!F)return;const a=S.acts.find(x=>x.id===F.activityId);
+  $("#s-sub").textContent=[F.source&&F.source!=="Manual"?"Via "+srcLabel(F.source):"",a&&a.name].filter(Boolean).join(" · ");
+  const org=F.company||F.hospital||"",title=F.designation||F.specialty||"";
+  $("#ccard").innerHTML=F.name||F.email||F.mobile?`<div class="ccard"><span class="av">${esc(initials(F.name||F.mobile))}</span><div style="min-width:0"><b>${esc(F.name||"(no name)")}</b><small>${esc([title,org].filter(Boolean).join(" · "))}</small><small>${esc(F.email||F.mobile||"")}</small></div></div>`:"";
+}
+
+// ---------------------------------------------------------------------- in-app scanner: card (single or double side), QR code, LinkedIn
+const SC={mode:"card",sides:1,stream:null,timer:null,shots:[],openedForm:false};
+async function openScanner(){
+  SC.openedForm=!F;if(!ensureLead())return;
+  SC.shots=[];$("#scanner").classList.remove("hide");setScMode(SC.mode);
+  $("#sc-nfc").classList.toggle("hide",!("NDEFReader" in window));
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("no camera");
+    SC.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1920},height:{ideal:1080}},audio:false});
+    const v=$("#sc-video");v.srcObject=SC.stream;await v.play();setScMode(SC.mode);
+  }catch(e){$("#sc-sub").textContent="The live camera isn't available here. Use the photo button to take or choose a picture."}
+}
+function stopCam(){clearInterval(SC.timer);SC.timer=null;if(SC.stream)SC.stream.getTracks().forEach(t=>t.stop());SC.stream=null;const v=$("#sc-video");if(v)v.srcObject=null}
+function closeScanner(cancelled){
+  stopCam();$("#scanner").classList.add("hide");
+  if(cancelled&&SC.openedForm&&F&&!F.name&&!F.mobile&&!F.email)closeLead(true);
+}
+function setScMode(m){
+  SC.mode=m;$$("[data-scmode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scmode===m)));
+  $$("[data-scside]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.scside)===SC.sides)));
+  const card=m==="card";$("#sc-frame").classList.toggle("qr",!card);$("#sc-sides").classList.toggle("hide",!card);$("#sc-shutter").classList.toggle("hide",!card);
+  $("#sc-title").textContent=card?"Scan Business Card":m==="qr"?"Scan QR Code":"Scan LinkedIn QR";
+  $("#sc-hint").textContent=card?(SC.shots.length?"Now flip the card":"Position the business card within the frame"):m==="qr"?"Point the camera at a QR code or badge":"Open the visitor's LinkedIn QR code and point the camera at it";
+  $("#sc-sub").textContent=card?(SC.shots.length?"Capture the back side":"Tap the shutter when the card is in focus"):"It scans automatically";
+  clearInterval(SC.timer);SC.timer=null;
+  if(!card&&SC.stream){
+    if(!("BarcodeDetector" in window)){$("#sc-sub").textContent="Live QR scanning needs Chrome on Android. On iPhone, use Card mode or the photo button.";return}
+    const det=new BarcodeDetector({formats:["qr_code","pdf417","aztec","data_matrix"]}),v=$("#sc-video");
+    SC.timer=setInterval(async()=>{try{const codes=await det.detect(v);if(codes.length){const raw=codes[0].rawValue,src=/linkedin\.com/i.test(raw)?"LinkedIn":"QR code";closeScanner(false);openReview(parseAny(raw),src,raw,null,false)}}catch{}},350);
+  }
+}
+function shoot(){
+  const v=$("#sc-video");if(!SC.stream||!v.videoWidth){$("#galfile").click();return}
+  const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);
+  c.toBlob(b=>{if(!b)return;SC.shots.push(b);
+    if(SC.sides===2&&SC.shots.length===1){setScMode("card");toast("Front captured. Now the back side.");return}
+    const shots=SC.shots;SC.shots=[];closeScanner(false);ocrShots(shots)},"image/jpeg",.92);
+}
+async function ocrShots(blobs){
+  busy("Opening card reader…",5);
+  try{
+    await loadTess();const texts=[];
+    for(let i=0;i<blobs.length;i++){const canvas=await prepImage(blobs[i]);const base=10+i*(85/blobs.length),span=85/blobs.length;
+      const {data}=await Tesseract.recognize(canvas,"eng",{logger:m=>{if(m.status==="recognizing text")busy(blobs.length>1?`Reading ${i?"back":"front"} side…`:"Reading card…",base+Math.round(m.progress*span))}});
+      texts.push((data&&data.text||"").trim())}
+    const text=texts.join("\n");
+    if(text.length<8){toast("Couldn't read the card. Try again in good light, holding the phone flat above it.");return}
+    openReview(parseCard(text),"Visiting card",texts.join("\n\n— Back side —\n"),URL.createObjectURL(blobs[0]),blobs.length===1);
+  }catch(e){toast(e.message||"Card reading failed")}
+  finally{busy(null)}
 }
 
 // ---------------------------------------------------------------------- contact parsing (vCard, MECARD, WhatsApp text)
@@ -610,7 +797,8 @@ function fieldHTML(f){
   const lab=`<label for="${id}">${esc(f.l)}</label>`;
   switch(f.type){
    case"textarea":return lab+`<div class="tawrap"><textarea class="f" id="${id}" data-k="${f.k}">${esc(v||"")}</textarea>${SR?`<button class="mic${micKey===f.k?" on":""}" data-mic="${f.k}" aria-label="Dictate notes" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>`:""}</div>`;
-   case"priority":return`<div class="prio">${["Hot","Warm","Cold"].map(t=>{const on=v===t,c=PCOL[t];return`<button data-pick="${f.k}|${t}" aria-pressed="${on}" style="background:${on?c:`color-mix(in srgb,${c} 12%,transparent)`};color:${on?"#fff":c}">${t}</button>`}).join("")}</div>`;
+   case"priority":return`<div class="prio">${["Hot","Warm","Cold"].map(t=>`<button data-t="${t}" data-pick="${f.k}|${t}" aria-pressed="${v===t}">${IC[t].replace(/width="13" height="13"/,'width="24" height="24"')}${t}</button>`).join("")}</div>`;
+   case"tags":return`<div class="tagin"><input class="f" id="f-tagin" placeholder="Add tag" aria-label="Add tag" autocomplete="off"><button class="gbtn" data-act="tag-add" type="button">Add</button></div>${(v||[]).length?`<div class="tagset">${v.map(x=>`<button data-tagdel="${esc(x)}" aria-label="Remove tag ${esc(x)}">${esc(x)} ×</button>`).join("")}</div>`:""}`;
    case"multi":case"single":{let h="",g=null;const sel=f.type==="multi"?(v||[]):[v];
      const chip=o=>`<button class="chip" data-pick="${f.k}|${esc(o.k)}" aria-pressed="${sel.includes(o.k)}">${esc(o.l)}</button>`;
      if(f.options.some(o=>o.g)){f.options.forEach(o=>{if(o.g!==g){if(g!==null)h+="</div>";g=o.g;h+=`<div class="grp">${esc(g)}</div><div class="chips">`}h+=chip(o)});h+="</div>"}
@@ -636,13 +824,13 @@ function renderForm(){
       if(F.id)inner+=`<div class="hint">Captured ${esc(stamp(F.createdAt))} · ${esc(F.source||"")}${F.cardLink?` · <a href="${esc(/^https:\/\//.test(F.cardLink)?F.cardLink:"#")}" target="_blank" rel="noopener">card link</a>`:""}</div>`}
     if(s.fields.some(f=>f.k==="timing")){const d=due(F);if(d)inner+=`<div class="hint">Follow-up due ${esc(pretty(d))}</div>`}
     return`<div class="sec-card"><h3><i class="${s.dot||""}"></i>${esc(s.t)}</h3>${inner}</div>`}).join("");
-  const wa=F.id?waLink(F):"";$("#b-wa").classList.toggle("hide",!wa);if(wa)$("#b-wa").href=wa;
+  renderCCard();const wa=F.id?waLink(F):"";$("#b-wa").classList.toggle("hide",!wa);if(wa)$("#b-wa").href=wa;
 }
 function readForm(){if(!F)return;$$("#fields [data-k]").forEach(el=>F[el.dataset.k]=el.value);const a=$("#f-activity");if(a&&a.value)F.activityId=a.value}
 function openLead(l){
   F=JSON.parse(JSON.stringify(l));F.quickView=!F.id&&LS.get("hl2.quick",false);orig=JSON.stringify(F);force=false;stopMic();
   const a=S.acts.find(x=>x.id===F.activityId);
-  $("#s-title").firstChild.textContent=F.id?(F.name||"Edit lead"):(F.mode==="trade"?"New trade fair lead":"New surgeon lead");
+  $("#s-title").firstChild.textContent=F.id?"Edit Lead":"Lead Details";
   $("#s-sub").textContent=a?a.name:"";
   $("#b-del").classList.toggle("hide",!F.id);$("#b-next").classList.toggle("hide",!!F.id);
   $("#b-nfc").classList.toggle("hide",!("NDEFReader" in window));$("#b-voice").classList.toggle("hide",!SR);$("#b-qr").classList.toggle("hide",!("BarcodeDetector" in window&&navigator.mediaDevices));
@@ -676,7 +864,7 @@ function saveLead(next){
     const el=$("#f-name");if(el){el.classList.add("err");if(!$("#f-name-err"))el.insertAdjacentHTML("afterend",'<div class="ferr" id="f-name-err">Add a name, mobile or email to save this lead</div>');el.focus();el.scrollIntoView({block:"center"});
       el.addEventListener("input",()=>{el.classList.remove("err");const m=$("#f-name-err");if(m)m.remove()},{once:true})}
     return}
-  if(!F.activityId){toast("Choose an activity first");return}
+  if(!F.activityId){toast("Choose an event first");return}
   const mob=String(F.mobile||"").trim(),em=String(F.email||"").trim();
   if(mob&&(digits(mob).length<8||digits(mob).length>15)){fieldError("mobile","Check the mobile number: it should have 8 to 15 digits");return}
   if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){fieldError("email","Check the email address");return}
@@ -689,7 +877,7 @@ function saveLead(next){
   if(lead.attendedBy&&lead.attendedBy!==S.set.name){S.set.name=lead.attendedBy;LS.set("hl2.settings",S.set)}
   const n=leadsOf(lead.activityId).length;
   if(next){openLead(blankLead(lead.activityId));toast(`Saved ${lead.name||lead.mobile}. Ready for the next one (${n} so far)`)}
-  else{closeLead(true);toast(`Saved ${lead.name||lead.mobile} · ${n} lead${n===1?"":"s"} in this activity`)}
+  else{closeLead(true);toast(`Saved ${lead.name||lead.mobile} · ${n} lead${n===1?"":"s"} in this event`)}
 }
 function fieldError(k,msg){
   if(F.quickView&&!QUICK[F.mode].includes(k)){F.quickView=false;renderForm()}
@@ -741,7 +929,7 @@ const closeModals=()=>{["#m-act","#m-set"].forEach(id=>$(id).classList.add("hide
 function openActivity(a){
   const sch=SCHEMAS[S.mode];
   A=Object.assign({id:"",mode:S.mode,name:"",type:sch.actTypes[0],venue:"",booth:"",team:S.set.name||"",city:"",startDate:today(),endDate:today(),region:S.set.region,notes:""},a||{});
-  $("#a-title").textContent=(A.id?"Edit ":"New ")+(S.mode==="trade"?"trade fair":"activity");
+  $("#a-title").textContent=(A.id?"Edit ":"New ")+(S.mode==="trade"?"trade fair":"event");
   [["#a-name","name"],["#a-start","startDate"],["#a-end","endDate"],["#a-venue","venue"],["#a-booth","booth"],["#a-team","team"],["#a-city","city"],["#a-region","region"],["#a-notes","notes"]].forEach(([s,k])=>$(s).value=A[k]||"");
   const locked=A.id&&S.leads.some(l=>live(l)&&l.activityId===A.id);
   $("#a-type").innerHTML=TYPE_GROUPS.filter(([, ,m])=>!locked||m===A.mode).map(([g,ts])=>`<div class="grp" style="color:var(--muted);width:100%;margin:6px 0 2px">${esc(g)}</div>`+ts.map(t=>`<button class="chip" data-atype="${esc(t)}" aria-pressed="${t===A.type}">${esc(t)}</button>`).join("")).join("")+
@@ -757,8 +945,8 @@ function saveActivity(){
   const switched=a.mode!==S.mode;if(switched){S.mode=a.mode;LS.set("hl2.mode",S.mode)}
   put("acts",a);
   if(!isNew)S.leads.filter(l=>l.activityId===a.id&&l.event!==a.name).forEach(l=>put("leads",Object.assign({},l,{event:a.name})));
-  S.sel[S.mode]=a.id;LS.set("hl2.sel",S.sel);S.tab="leads";closeModals();render();
-  toast((isNew?"Activity created":"Activity updated")+(switched?` · switched to ${SCHEMAS[S.mode].label}`:""));
+  S.sel[S.mode]=a.id;LS.set("hl2.sel",S.sel);S.tab="home";closeModals();render();
+  toast((isNew?"Event created":"Event updated")+(switched?` · switched to ${SCHEMAS[S.mode].label}`:""));
 }
 let cfn=null;
 function confirmBox(msg,yes,fn){$("#c-msg").textContent=msg;$("#c-yes").textContent=yes;cfn=fn;$("#m-confirm").classList.remove("hide");$("#scrim").classList.remove("hide")}
@@ -922,22 +1110,38 @@ function useReview(){
 }
 
 // ---------------------------------------------------------------------- speak the lead: dictate details, the app sorts them into fields
-let vrec=null,vText="",vInterim="";
-function startVoiceCapture(){
+// ---------------------------------------------------------------------- audio capture (step 1: record, step 2: review)
+let vrec=null,vText="",vInterim="",vOn=false,vOpenedForm=false;
+function openVoice(){
   if(!SR){toast("Voice capture isn't available in this browser. Try Chrome on Android or Safari on iPhone.");return}
-  stopMic();vText="";vInterim="";$("#v-text").textContent="";$("#voice").classList.remove("hide");
+  vOpenedForm=!F;if(!ensureLead())return;
+  stopMic();vText="";vInterim="";vOn=false;updateVoiceUI();$("#voice").classList.remove("hide");
+}
+const startVoiceCapture=openVoice;
+function startRec(){
   try{vrec=new SR();vrec.lang="en-IN";vrec.continuous=true;vrec.interimResults=true;
-    vrec.onresult=e=>{vInterim="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)vText+=(vText?" ":"")+r[0].transcript.trim();else vInterim+=r[0].transcript}
-      $("#v-text").textContent=(vText+" "+vInterim).trim()};
-    vrec.onerror=e=>{if(e.error==="not-allowed"){toast("Allow the microphone for this site");stopVoice(false)}};
-    vrec.onend=()=>{if(vrec){try{vrec.start()}catch{}}};vrec.start();
-  }catch(e){stopVoice(false);toast("Voice capture couldn't start")}
+    vrec.onresult=e=>{vInterim="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)vText+=(vText?" ":"")+r[0].transcript.trim();else vInterim+=r[0].transcript}updateVoiceUI()};
+    vrec.onerror=e=>{if(e.error==="not-allowed"){toast("Allow the microphone for this site");stopRec()}};
+    vrec.onend=()=>{if(vOn&&vrec){try{vrec.start()}catch{}}};
+    vrec.start();vOn=true;updateVoiceUI();
+  }catch(e){vOn=false;toast("Recording couldn't start")}
+}
+function stopRec(){vOn=false;const r=vrec;vrec=null;if(r){try{r.stop()}catch{}}updateVoiceUI()}
+function updateVoiceUI(){
+  const text=(vText+" "+vInterim).trim();$("#v-text").textContent=text;
+  const b=$("#v-rec");b.classList.toggle("on",vOn);b.querySelector("span").textContent=vOn?"Stop Recording":text?"Continue Recording":"Start Recording";
+  if(!text){$("#v-ex").textContent="Details will appear here as you speak…";return}
+  const c=parseSpoken(text),pf=fieldsOf(F?F.mode:S.mode).find(x=>x.k==="products");
+  const rows=[["Name",c.name],["Company",c.org],["Title",c.title],["Phone",c.phones[0]],["Email",c.emails[0]],["Products",(c.products||[]).map(k=>optLabel(pf,k)).join(", ")],["Priority",c.temperature]].filter(r=>r[1]);
+  $("#v-ex").innerHTML=rows.length?rows.map(([k,v])=>`<div>${esc(k)}: <b>${esc(v)}</b></div>`).join(""):"Keep talking: say the name, company and phone number.";
 }
 function stopVoice(use){
-  const r=vrec;vrec=null;if(r){try{r.stop()}catch{}}$("#voice").classList.add("hide");
+  stopRec();$("#voice").classList.add("hide");
   const text=(vText+" "+vInterim).trim();
-  if(use){if(text.length<4){toast("Didn't catch anything. Try again a little closer to the phone.");return}openReview(parseSpoken(text),"Voice",text,null,false)}
+  if(use){if(text.length<4){toast("Didn't catch anything. Tap Start Recording and speak close to the phone.");return}openReview(parseSpoken(text),"Voice",text,null,false)}
+  else if(vOpenedForm&&F&&!F.name&&!F.mobile&&!F.email)closeLead(true);
 }
+
 const NUMW={zero:"0",oh:"0",o:"0",one:"1",two:"2",to:"2",three:"3",four:"4",for:"4",five:"5",six:"6",seven:"7",eight:"8",nine:"9"};
 function spokenDigits(t){
   return t.replace(/\b(double|triple)\s+(zero|oh|one|two|three|four|five|six|seven|eight|nine|\d)\b/gi,(m,k,d)=>{const n=NUMW[d.toLowerCase()]||d;return n.repeat(k.toLowerCase()==="double"?2:3)})
@@ -962,39 +1166,6 @@ function parseSpoken(raw){
   const temperature=/\bhot\b/.test(low)?"Hot":/\bwarm\b/.test(low)?"Warm":/\bcold\b/.test(low)?"Cold":"";
   return Object.assign(C({name,org,title:tm?tm[1].replace(/\b[a-z]/g,c=>c.toUpperCase()):"",phones,emails}),{products,temperature,requirement:"Said at the booth: "+raw.trim()});
 }
-
-// ---------------------------------------------------------------------- lead profile with one-tap actions and follow-up status
-let P=null;
-function openProfile(l){
-  P=l.id;const sch=SCHEMAS[l.mode||"surgeon"],fs=fieldsOf(l.mode||"surgeon"),c=PCOL[l.temperature]||"var(--muted)";
-  $("#pf-title").firstChild.textContent=l.name||l.mobile||"Lead";
-  const a=S.acts.find(x=>x.id===l.activityId);$("#pf-sub").textContent=a?a.name:"";
-  const wa=waLink(l),tel=digits(l.mobile).length>=7?"tel:"+String(l.mobile).replace(/[^\d+]/g,""):"";
-  const mail=l.email?`mailto:${encodeURIComponent(l.email)}?subject=${encodeURIComponent("Healthium – following up"+(a?" from "+a.name:""))}`:"";
-  const show=(k)=>{const f=fs.find(x=>x.k===k);if(!f||!l[k]||(Array.isArray(l[k])&&!l[k].length))return"";
-    const v=f.type==="multi"?l[k].map(o=>optLabel(f,o)).join(", "):f.type==="single"?optLabel(f,l[k]):l[k];
-    const val=k==="linkedin"&&/^https:\/\//.test(l[k])?`<a href="${esc(l[k])}" target="_blank" rel="noopener">${esc(l[k])}</a>`:esc(v);
-    return`<div><dt>${esc(f.l)}</dt><dd>${val}</dd></div>`};
-  const keys=fs.map(f=>f.k).filter(k=>!["name","temperature","date","attendedBy","region"].includes(k));
-  const d=due(l),stt=l.status||"New";
-  $("#pf-body").innerHTML=`
-    <div class="crow" style="margin-top:14px"><span class="av" style="width:56px;height:56px;font-size:18px;background:color-mix(in srgb,${c} 15%,transparent);color:${c}">${esc(initials(l.name||l.mobile))}</span>
-      <div style="flex:1"><div class="cname" style="font-size:18px">${esc(l.name||"(no name)")}${l.temperature?`<span class="pill" style="background:color-mix(in srgb,${c} 14%,transparent);color:${c}">${esc(l.temperature)}</span>`:""}</div>
-      <div class="csub">${esc(sch.sub.map(k=>{const f=fs.find(x=>x.k===k);return f&&f.type==="single"?optLabel(f,l[k]):l[k]}).filter(Boolean).join(" · "))}</div></div></div>
-    <div class="acts">
-      <a href="${esc(tel||"#")}" class="${tel?"":"off"}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
-      <a href="${esc(wa||"#")}" target="_blank" rel="noopener" class="${wa?"":"off"}" style="color:#1a9e4b">${WA_ICON}WhatsApp</a>
-      <a href="${esc(mail||"#")}" class="${mail?"":"off"}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
-      <button data-act="profile-edit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</button>
-    </div>
-    <div class="sec-card"><h3><i class="or"></i>Follow-up status</h3><div class="chips">${STATUSES.map(x=>`<button class="chip" data-status="${x}" aria-pressed="${x===stt}">${x}</button>`).join("")}</div>
-      <div class="hint">${d?`Follow-up due ${esc(pretty(d))}${d<=today()&&!["Won","Lost"].includes(stt)?" · <b style='color:var(--orange)'>due now</b>":""}`:"No follow-up timing set"}${l.statusAt?` · updated ${esc(stamp(l.statusAt))}`:""}</div></div>
-    <dl class="pf">${keys.map(show).join("")}
-      <div><dt>Captured</dt><dd>${esc([l.date&&pretty(l.date),l.attendedBy&&("by "+l.attendedBy),l.source&&("via "+l.source)].filter(Boolean).join(" · "))}</dd></div>
-      ${l.region?`<div><dt>Region</dt><dd>${esc(l.region)}</dd></div>`:""}</dl>`;
-  $("#m-profile").classList.remove("hide");document.body.style.overflow="hidden";
-}
-function closeProfile(){P=null;$("#m-profile").classList.add("hide");if(!F)document.body.style.overflow=""}
 
 // ---------------------------------------------------------------------- dashboard
 function barList(rows,color){const max=Math.max(1,...rows.map(r=>r[1]));
@@ -1037,51 +1208,104 @@ function toggleMic(k){
   }catch(e){stopMic();toast("Voice typing couldn't start")}
 }
 
+// ---------------------------------------------------------------------- lead detail
+let P=null,PTAB="info";
+const IR={mail:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+ phone:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+ org:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M8 7h4M8 11h4M8 15h4M3 21h18"/></svg>',
+ user:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+ pin:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ link:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+ ev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ clock:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
+function openProfile(l){P=l.id;PTAB="info";renderProfile();$("#m-profile").classList.remove("hide");document.body.style.overflow="hidden"}
+function renderProfile(){
+  const l=S.leads.find(x=>x.id===P);if(!l)return closeProfile();
+  const fs=fieldsOf(l.mode||"surgeon"),a=S.acts.find(x=>x.id===l.activityId);
+  const org=l.company||l.hospital||"",title=l.designation||l.specialty||"";
+  const wa=waLink(l),tel=digits(l.mobile).length>=7?"tel:"+String(l.mobile).replace(/[^\d+]/g,""):"";
+  const mail=l.email?`mailto:${encodeURIComponent(l.email)}?subject=${encodeURIComponent("Healthium – following up"+(a?" from "+a.name:""))}`:"";
+  const row=(ic,k,v,href)=>v?`<div>${ic}<span style="flex:1"><small>${esc(k)}</small><span>${href?`<a href="${esc(href)}"${/^https/.test(href)?' target="_blank" rel="noopener"':""}>${esc(v)}</a>`:esc(v)}</span></span></div>`:"";
+  const opt=k=>{const f=fs.find(x=>x.k===k);return f&&l[k]?(f.type==="single"?optLabel(f,l[k]):Array.isArray(l[k])?l[k].map(o=>optLabel(f,o)).join(", "):l[k]):""};
+  let body=`<div class="hero"><span class="av">${esc(initials(l.name||l.mobile))}</span>${tempPill(l.temperature)}<b>${esc(l.name||"(no name)")}</b><small>${esc([title,org].filter(Boolean).join(" · "))}</small><span class="src">${esc(srcLabel(l.source))}</span></div>
+    <div class="tabs" role="tablist">${[["info","Info"],["notes","Conversation Notes"],["follow","Follow-up"]].map(([k,t])=>`<button role="tab" data-ptab="${k}" aria-selected="${PTAB===k}">${t}</button>`).join("")}</div>`;
+  if(PTAB==="info"){
+    body+=`<div class="cta"><a class="e ${mail?"":"off"}" href="${esc(mail||"#")}">${IR.mail}Send email</a>${wa?`<a class="w" href="${esc(wa)}" target="_blank" rel="noopener" style="color:#16a34a">${WA_ICON}WhatsApp</a>`:`<span class="w off">No WhatsApp</span>`}</div>
+    <div class="info">${row(IR.mail,"Email",l.email,mail)}${row(IR.phone,"Phone",l.mobile,tel)}${row(IR.org,l.mode==="trade"?"Company":"Hospital / institution",org)}${row(IR.user,l.mode==="trade"?"Designation":"Specialty",title)}
+      ${row(IR.user,"Visitor type",opt("visitorType"))}${row(IR.pin,"Location",[l.city,l.country].filter(Boolean).join(", ")||l.hospitalAddress||l.region)}${row(IR.link,"LinkedIn",l.linkedin,/^https:\/\//.test(l.linkedin||"")?l.linkedin:"")}
+      ${row(IR.ev,"Event",a?a.name:l.event)}${row(IR.clock,"Captured",[when(l.createdAt),l.attendedBy&&("by "+l.attendedBy)].filter(Boolean).join(" · "))}</div>`;
+  }else if(PTAB==="notes"){
+    body+=`<div class="sec-card"><h3>Conversation notes</h3><div style="white-space:pre-wrap;font-size:14.5px">${l.requirement?esc(l.requirement):'<span style="color:var(--muted)">No notes yet. Tap edit to add them.</span>'}</div></div>
+      ${(l.tags||[]).length?`<div class="sec-card"><h3>Tags</h3><div class="tagset">${l.tags.map(t=>`<button tabindex="-1">${esc(t)}</button>`).join("")}</div></div>`:""}
+      <div class="info">${row(IR.card||IR.org,"Products of interest",opt("products"))}${row(IR.org,"Currently using",l.currentBrand)}${row(IR.org,"Business potential",opt("potential"))}${row(IR.pin,"Territory",l.territory)}${row(IR.org,"Other products",[l.woundOther,l.awcOther].filter(Boolean).join(", "))}</div>`;
+  }else{
+    const d=due(l),stt=l.status||"New";
+    body+=`<div class="sec-card"><h3>Follow-up status</h3><div class="chips">${STATUSES.map(x=>`<button class="chip" data-status="${x}" aria-pressed="${x===stt}">${x}</button>`).join("")}</div>
+      <div class="hint">${l.statusAt?"Updated "+esc(when(l.statusAt)):""}</div></div>
+      <div class="info">${row(IR.clock,"Timing",opt("timing"))}${row(IR.ev,"Due",d?pretty(d)+(d<=today()&&!["Won","Lost"].includes(stt)?" · due now":""):"")}${row(IR.mail,"Actions",opt("followUps"))}</div>`;
+  }
+  $("#pf-body").innerHTML=body;
+}
+function closeProfile(){P=null;$("#m-profile").classList.add("hide");if(!F)document.body.style.overflow=""}
+
 // ---------------------------------------------------------------------- events
 document.addEventListener("click",e=>{
   const t=e.target;if(t.closest("[data-stop]"))return;
   const md=t.closest("[data-mode]");if(md){S.mode=md.dataset.mode;S.filter="";LS.set("hl2.mode",S.mode);render();window.scrollTo({top:0});return}
-  const tb=t.closest("[data-tab]");if(tb){S.tab=tb.dataset.tab;render();window.scrollTo({top:0});return}
   const ea=t.closest("[data-editact]");if(ea){openActivity(S.acts.find(a=>a.id===ea.dataset.editact));return}
-  const pa=t.closest("[data-pickact]");if(pa){S.sel[S.mode]=pa.dataset.pickact;LS.set("hl2.sel",S.sel);S.tab="leads";S.filter="";render();window.scrollTo({top:0});return}
+  const tb=t.closest("[data-tab]");if(tb){S.tab=tb.dataset.tab;if(tb.dataset.f!==undefined){S.filter=tb.dataset.f;S.showFilters=!!tb.dataset.f}render();window.scrollTo({top:0});return}
+  const pa=t.closest("[data-pickact]");if(pa){S.sel[S.mode]=pa.dataset.pickact;LS.set("hl2.sel",S.sel);S.tab="home";S.filter="";render();window.scrollTo({top:0});return}
   const card=t.closest("[data-lead]");if(card){const l=S.leads.find(x=>x.id===card.dataset.lead);if(l)openProfile(l);return}
-  const st=t.closest("[data-status]");if(st&&P){const l=S.leads.find(x=>x.id===P);if(l){put("leads",Object.assign({},l,{status:st.dataset.status,statusAt:Date.now()}));openProfile(S.leads.find(x=>x.id===P));toast("Marked "+st.dataset.status)}return}
+  const pt=t.closest("[data-ptab]");if(pt){PTAB=pt.dataset.ptab;renderProfile();return}
+  const st=t.closest("[data-status]");if(st&&P){const l=S.leads.find(x=>x.id===P);if(l){put("leads",Object.assign({},l,{status:st.dataset.status,statusAt:Date.now()}));renderProfile();toast("Marked "+st.dataset.status)}return}
   const fl=t.closest("[data-filter]");if(fl){S.filter=S.filter===fl.dataset.filter?"":fl.dataset.filter;renderLeads();return}
+  const scm=t.closest("[data-scmode]");if(scm){SC.shots=[];setScMode(scm.dataset.scmode);return}
+  const scs=t.closest("[data-scside]");if(scs){SC.sides=Number(scs.dataset.scside);SC.shots=[];setScMode("card");return}
   if(F){
     const pk=t.closest("[data-pick]");if(pk){readForm();const[k,v]=pk.dataset.pick.split("|");const f=fieldsOf(F.mode).find(x=>x.k===k);
       if(f.type==="multi"){const cur=F[k]||[];F[k]=cur.includes(v)?cur.filter(x=>x!==v):[...cur,v]}else F[k]=F[k]===v?"":v;renderForm();return}
     const qv=t.closest("[data-qv]");if(qv){readForm();const[k,v]=qv.dataset.qv.split("|");F[k]=v;renderForm();return}
     const h=t.closest("[data-hosp]");if(h){readForm();F.hospital=h.dataset.hosp;F.hospitalAddress=h.dataset.addr;renderForm();return}
+    const td=t.closest("[data-tagdel]");if(td){readForm();F.tags=(F.tags||[]).filter(x=>x!==td.dataset.tagdel);renderForm();return}
   }
   const qm=t.closest("[data-quickmode]");if(qm&&F){readForm();F.quickView=qm.dataset.quickmode==="1";if(!F.id)LS.set("hl2.quick",F.quickView);renderForm();return}
   const mic=t.closest("[data-mic]");if(mic&&F){toggleMic(mic.dataset.mic);return}
   const at=t.closest("[data-atype]");if(at&&A){A.type=at.dataset.atype;if(at.dataset.atype!=="Other")A.mode=modeOfType(A.type,A.mode);$$("[data-atype]").forEach(b=>b.setAttribute("aria-pressed",String(b===at)));return}
+  if(t.closest("#fbtn")){S.showFilters=!S.showFilters;if(!S.showFilters)S.filter="";renderLeads();return}
   const b=t.closest("[data-act]");if(!b)return;
   switch(b.dataset.act){
    case"new-activity":openActivity();break;
    case"save-activity":saveActivity();break;
-   case"delete-activity":{const n=leadsOf(A.id).length;if(n){toast(`This activity has ${n} leads. Delete or move them first.`);break}const a=A;confirmBox("Delete this activity?","Delete",()=>{put("acts",Object.assign({},a,{deleted:1}));S.sel[S.mode]="";closeModals();render();toast("Activity deleted")});break}
+   case"delete-activity":{const n=leadsOf(A.id).length;if(n){toast(`This event has ${n} leads. Delete or move them first.`);break}const a=A;confirmBox("Delete this event?","Delete",()=>{put("acts",Object.assign({},a,{deleted:1}));S.sel[S.mode]="";closeModals();render();toast("Event deleted")});break}
    case"close-modal":closeModals();break;
-   case"new-lead":{const id=curAct()?curAct().id:(sortActs(actsOf(S.mode)).find(a=>actStatus(a)==="live")||sortActs(actsOf(S.mode))[0]||{}).id;if(!id){toast(`Create ${S.mode==="trade"?"a trade fair":"an activity"} first`);openActivity();break}openLead(blankLead(id));break}
+   case"new-lead":if(ensureLead())renderForm();break;
+   case"open-scanner":openScanner();break;
+   case"scan-in-form":openScanner();break;
+   case"close-scanner":closeScanner(true);break;
+   case"sc-shoot":shoot();break;
+   case"sc-gallery":$("#galfile").click();break;
+   case"open-voice":case"voice-capture":openVoice();break;
+   case"voice-toggle":vOn?stopRec():startRec();break;
+   case"voice-done":stopVoice(true);break;
+   case"voice-cancel":stopVoice(false);break;
+   case"open-paste":if(ensureLead()){$("#pastebox").classList.remove("hide");setTimeout(()=>$("#f-paste").focus(),60)}break;
    case"close-lead":closeLead(false);break;
    case"save-lead":saveLead(false);break;
    case"save-next":saveLead(true);break;
    case"delete-lead":{const l=Object.assign({},F);confirmBox("Delete this lead?","Delete",()=>{put("leads",Object.assign({},S.leads.find(x=>x.id===l.id)||l,{deleted:1}));closeLead(true);toast("Lead deleted")});break}
+   case"tag-add":{readForm();const i=$("#f-tagin");const v=(i&&i.value||"").trim();if(!v)break;F.tags=[...new Set([...(F.tags||[]),v])];renderForm();setTimeout(()=>{const n=$("#f-tagin");if(n)n.focus()},30);break}
    case"paste-open":$("#pastebox").classList.toggle("hide");if(!$("#pastebox").classList.contains("hide"))$("#f-paste").focus();break;
    case"parse-paste":fillContact(parseAny($("#f-paste").value),"Pasted text");$("#f-paste").value="";$("#pastebox").classList.add("hide");break;
    case"pick-vcf":case"import":$("#file").click();break;
    case"nfc":startNfc();break;
-   case"qr":startQr();break;
+   case"qr":openScanner().then(()=>setScMode("qr"));break;
    case"scan-card":scanningBack=false;$("#cardfile").click();break;
    case"scan-back":scanningBack=true;$("#cardfile").click();break;
    case"review-use":useReview();break;
    case"review-cancel":$("#m-review").classList.add("hide");RV=null;break;
-   case"voice-capture":startVoiceCapture();break;
-   case"voice-done":stopVoice(true);break;
-   case"voice-cancel":stopVoice(false);break;
    case"close-profile":closeProfile();break;
    case"profile-edit":{const l=S.leads.find(x=>x.id===P);closeProfile();if(l)openLead(l);break}
-   case"close-scan":stopQr();break;
+   case"profile-delete":{const id=P;confirmBox("Delete this lead?","Delete",()=>{const l=S.leads.find(x=>x.id===id);if(l)put("leads",Object.assign({},l,{deleted:1}));closeProfile();toast("Lead deleted")});break}
    case"export":exportExcel();break;
    case"settings":openSettings();break;
    case"save-settings":saveSettings();break;
@@ -1089,15 +1313,19 @@ document.addEventListener("click",e=>{
   }
 });
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){if(!$("#voice").classList.contains("hide"))stopVoice(false);else if(!$("#m-review").classList.contains("hide")){$("#m-review").classList.add("hide");RV=null}else if(!$("#m-profile").classList.contains("hide"))closeProfile();else if(!$("#scan").classList.contains("hide"))stopQr();else if(!$("#m-confirm").classList.contains("hide"))$('#m-confirm [data-c="no"]').click();else if(!$("#m-act").classList.contains("hide")||!$("#m-set").classList.contains("hide"))closeModals();else if(F)closeLead(false)}
-  if(e.key==="Enter"&&e.target.matches(".card,.acard"))e.target.click()});
+  if(e.key==="Escape"){if(!$("#scanner").classList.contains("hide"))closeScanner(true);else if(!$("#voice").classList.contains("hide"))stopVoice(false);else if(!$("#m-review").classList.contains("hide")){$("#m-review").classList.add("hide");RV=null}
+    else if(!$("#m-confirm").classList.contains("hide"))$('#m-confirm [data-c="no"]').click();else if(!$("#m-profile").classList.contains("hide"))closeProfile();else if(!$("#m-act").classList.contains("hide")||!$("#m-set").classList.contains("hide"))closeModals();else if(F)closeLead(false)}
+  if(e.key==="Enter"&&e.target.id==="f-tagin"){e.preventDefault();$('[data-act="tag-add"]').click()}
+  if(e.key==="Enter"&&e.target.matches(".ecard"))e.target.click()});
 $("#q").addEventListener("input",e=>{S.q=e.target.value;renderLeads()});
-$("#fields").addEventListener("input",e=>{if(!F)return;readForm();LS.set("hl2.draft",F);
+$("#aq").addEventListener("input",e=>{S.aq=e.target.value;renderActs()});
+$("#fields").addEventListener("input",e=>{if(!F)return;readForm();LS.set("hl2.draft",F);renderCCard();
   if(e.target.id==="f-hospital"){F.hospitalAddress="";const h=$("#h-addr");if(h)h.textContent="";hospitalSuggest()}
-  const qk=e.target.dataset&&e.target.dataset.k!=="attendedBy"&&$(`[data-quick="${e.target.dataset.k}"]`);if(qk)qk.classList.toggle("hide",!!e.target.value)});
-$("#fields").addEventListener("change",e=>{if(F&&(e.target.id==="f-date"||e.target.id==="f-activity")){readForm();const a=S.acts.find(x=>x.id===F.activityId);$("#s-sub").textContent=a?a.name:"";renderForm()}});
+  const qk=e.target.dataset&&e.target.dataset.k&&e.target.dataset.k!=="attendedBy"&&$(`[data-quick="${e.target.dataset.k}"]`);if(qk)qk.classList.toggle("hide",!!e.target.value)});
+$("#fields").addEventListener("change",e=>{if(F&&(e.target.id==="f-date"||e.target.id==="f-activity")){readForm();renderForm()}});
 $("#a-start").addEventListener("change",e=>{const end=$("#a-end");if(!end.value||end.value<e.target.value)end.value=e.target.value});
 $("#cardfile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f&&F)scanCard(f,scanningBack);scanningBack=false});
+$("#galfile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const back=SC.shots.length?SC.shots:[];SC.shots=[];closeScanner(false);ocrShots([...back,f])});
 $("#file").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{await importFile(f)}catch(err){toast("Couldn't read that file: "+err.message)}});
 document.addEventListener("paste",e=>{if(!F||e.target.closest("input,textarea"))return;const t=e.clipboardData&&e.clipboardData.getData("text");if(t){e.preventDefault();fillContact(parseAny(t),"Pasted text")}});
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;render()});
@@ -1110,8 +1338,8 @@ render();
 const draft=LS.get("hl2.draft",null);
 if(draft&&draft.activityId&&S.acts.some(a=>a.id===draft.activityId)){S.mode=draft.mode||"surgeon";render();openLead(draft);orig="";toast("Restored your unsaved lead")}
 flush().then(pull);
-// Offline support and home-screen install (only on the real https site, not inside previews)
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window.top===window)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch{}
+
 }
 </script>
 </body>

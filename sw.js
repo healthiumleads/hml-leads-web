@@ -1,6 +1,6 @@
 // Healthium Leads offline support: the app opens without signal; lead data itself lives in the
 // browser's storage and syncs through the Google script, which this worker never touches.
-const CACHE = "hl-app-v6";
+const CACHE = "hl-app-v7";
 const APP = ["./", "index.html", "dashboard.html", "logo.svg", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(APP)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
